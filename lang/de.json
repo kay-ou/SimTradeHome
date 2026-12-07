@@ -159,5 +159,34 @@
     "docs": "Dokumentation",
     "contact": "Kontakt"
   },
-  "backToTop": "Nach oben"
+  "backToTop": "Nach oben",
+  "home": {
+    "skip": "Zum Inhalt",
+    "language": "Sprache",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "heroLine1": "Deine nächste Trading-Idee.",
+    "heroLine2": "Auf dem Prüfstand.",
+    "heroDescription": "Mach aus Marktdaten testbare Strategien. Ein Open-Source-Kern für Daten, Backtesting und Machine Learning. Ein Desktop-Arbeitsplatz, der alles verbindet.",
+    "start": "Jetzt starten",
+    "heroNote": "Open-Source-Kern. Deine Ideen, dein Workflow.",
+    "preview": "Konzeptvorschau",
+    "illustration": "Illustration · keine realen Handelsergebnisse",
+    "previewNote": "Entdecke die Werkzeuge für deine nächste Strategie.",
+    "builtFor": "EIN VERNETZTES ÖKOSYSTEM",
+    "overviewTitle": "Weniger Hürden. Mehr Möglichkeiten.",
+    "modulesTitle": "Finde deinen Einstieg.",
+    "modulesDescription": "Ein Werkzeug für eine konkrete Aufgabe. Oder das gesamte Ökosystem für deinen Forschungsworkflow.",
+    "explore": "Entdecken",
+    "workflowTitle": "Von Rohdaten zu fundierten Ideen.",
+    "workflowDescription": "Entwickle einen wiederholbaren Forschungsprozess: Daten einlesen, Modelle erkunden, Strategien testen und Schritt für Schritt verbessern.",
+    "optional": "optional",
+    "iteration": "Analysieren. Verbessern. Erneut testen.",
+    "featuresTitle": "Für deine Art zu forschen.",
+    "ctaTitle": "Ideen sind der Anfang. Testen ist der nächste Schritt.",
+    "ctaDescription": "Entdecke die Dokumentation und starte dein erstes Strategieexperiment mit SimTradeLab.",
+    "preferDesktop": "Lieber eine Desktop-App? Entdecke SimTradeDesk",
+    "footerNote": "Vernetzte Werkzeuge für neugierige Köpfe.",
+    "backTop": "Nach oben ↑"
+  }
 }
