@@ -218,6 +218,37 @@ footer { padding-bottom: 32px; }
 @media (min-width: 901px) { .navigation { gap: 20px; } .desktop-links { gap: 18px; font-size: 12px; } .nav-actions { gap: 12px; font-size: 12px; } }
 @media (max-width: 600px) { .desktop-theme { display: none; } }
 
+/* Keep native selection and keyboard behavior with a softer, themed picker. */
+#language-selector, .theme-control select { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted); padding: 8px 10px; transition: background .18s, border-color .18s, color .18s; }
+#language-selector:hover, .theme-control select:hover { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); color: var(--text); }
+@supports (appearance: base-select) {
+    #language-selector, .theme-control select,
+    #language-selector::picker(select), .theme-control select::picker(select) { appearance: base-select; }
+    #language-selector, .theme-control select { align-items: center; gap: 10px; }
+    #language-selector::picker-icon, .theme-control select::picker-icon { color: var(--muted); transition: rotate .2s; }
+    #language-selector:open::picker-icon, .theme-control select:open::picker-icon { rotate: 180deg; }
+    #language-selector:open, .theme-control select:open { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    #language-selector::picker(select), .theme-control select::picker(select) {
+        min-width: 140px; margin-top: 8px; padding: 5px; border: 1px solid var(--border); border-radius: 14px;
+        background: var(--surface); color: var(--text); box-shadow: 0 12px 32px color-mix(in srgb, var(--text) 12%, transparent);
+        opacity: 0; transform: translateY(-4px); transform-origin: top;
+        transition: opacity .18s ease, transform .18s ease, display .18s allow-discrete, overlay .18s allow-discrete;
+    }
+    #language-selector:open::picker(select), .theme-control select:open::picker(select) { opacity: 1; transform: translateY(0); }
+    @starting-style {
+        #language-selector:open::picker(select), .theme-control select:open::picker(select) { opacity: 0; transform: translateY(-4px); }
+    }
+    #language-selector option, .theme-control select option { min-height: 36px; padding: 7px 10px; gap: 12px; border-radius: 9px; font-size: 13px; cursor: pointer; transition: background .15s, color .15s; }
+    #language-selector option:hover, #language-selector option:focus,
+    .theme-control select option:hover, .theme-control select option:focus { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); outline: none; }
+    #language-selector option:checked, .theme-control select option:checked { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+    #language-selector option::checkmark, .theme-control select option::checkmark { order: 1; margin-left: auto; color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #language-selector::picker(select), .theme-control select::picker(select),
+    #language-selector::picker-icon, .theme-control select::picker-icon { transition: none; }
+}
+
 /* The light palette keeps the same hierarchy and chart semantics. */
 :root[data-theme="light"] { color-scheme: light; --bg: #fff8fa; --surface: #fffdfd; --text: #352b30; --muted: #796670; --accent: #a24d6b; --border: #ead7df; --module-data: #a24d6b; --module-lab: #48698f; --module-ml: #80638f; --module-desk: #956640; }
 [data-theme="light"] #navbar { background: #fff8faec; border-bottom-color: #ead7df; }
