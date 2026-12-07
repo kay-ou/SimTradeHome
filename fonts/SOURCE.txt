@@ -1,0 +1,9 @@
+HarmonyOS Sans SC, original unmodified files from Huawei.
+Official package: https://developer.huawei.com/images/download/general/HarmonyOS-Sans.zip
+Official resources: https://developer.huawei.com/consumer/en/design/resource/
+Retrieved: 2026-12-07
+
+HarmonyOS_Sans_SC_Regular.ttf SHA-256: 297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1
+HarmonyOS_Sans_SC_Medium.ttf SHA-256: 6ed1553edccddc48eb27ff25d134a4a715cf54211238d4840b3038576cba1944
+
+LICENSE.txt preserves the original notice and agreement; only trailing archive NUL padding was removed.

@@ -284,6 +284,7 @@
     "recoverySame": "Erholung dauert genauso lange wie bei vollständiger Investition.",
     "recoveryUnfinished": "Der frühere Kapitalhöchststand wurde im Szenario nicht wieder erreicht.",
     "recoverySucceeded": "Der Kapitalhöchststand wurde wieder erreicht, während die vollständige Investition noch darunter liegt.",
-    "recoveryMarker": "Hoch erreicht"
+    "recoveryMarker": "Hoch erreicht",
+    "fontCredit": "Schrift: HarmonyOS Sans · Schriftlizenz"
   }
 }

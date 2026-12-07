@@ -283,6 +283,7 @@
     "recoverySame": "恢复时间与持续持有相同。",
     "recoveryUnfinished": "这段情境结束时，仍未回到此前净值高点。",
     "recoverySucceeded": "已重新达到净值高点，而持续持有尚未恢复。",
-    "recoveryMarker": "回到高点"
+    "recoveryMarker": "回到高点",
+    "fontCredit": "本页使用 HarmonyOS Sans（鸿蒙字体）· 字体许可"
   }
 }

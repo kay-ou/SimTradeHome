@@ -283,6 +283,7 @@
     "recoverySame": "Recovery takes the same number of bars as staying invested.",
     "recoveryUnfinished": "The previous equity high was not regained in this scenario.",
     "recoverySucceeded": "The equity high was regained while staying invested remained underwater.",
-    "recoveryMarker": "High regained"
+    "recoveryMarker": "High regained",
+    "fontCredit": "Typeset with HarmonyOS Sans · Font license"
   }
 }

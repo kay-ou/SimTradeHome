@@ -1,0 +1,15 @@
+/* Original HarmonyOS Sans SC files; redistribution terms are in fonts/LICENSE.txt. */
+@font-face {
+    font-family: "HarmonyOS Sans SC";
+    src: url("../fonts/HarmonyOS_Sans_SC_Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "HarmonyOS Sans SC";
+    src: url("../fonts/HarmonyOS_Sans_SC_Medium.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}

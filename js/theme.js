@@ -11,7 +11,7 @@
         const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
         document.documentElement.dataset.theme = theme;
         document.documentElement.dataset.themePreference = preference;
-        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#090d12' : '#ffffff';
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1a1518' : '#fff8fa';
         document.querySelectorAll('[data-theme-selector]').forEach(selector => { selector.value = preference; });
     }
 
