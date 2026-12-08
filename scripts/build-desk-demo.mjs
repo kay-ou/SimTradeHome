@@ -16,7 +16,7 @@ await mkdir('_site/demo', { recursive: true });
 await Promise.all(['css', 'js', 'lang', 'fonts', 'img'].map(path => cp(path, `_site/${path}`, { recursive: true })));
 await Promise.all([
     cp('index.html', '_site/index.html'),
-    writeFile('_site/demo/desk.html', deskHtml.replace('assets/app.js', `assets/app.js?v=${deskVersion}`).replace(/href="style\.css(?:\?[^"]*)?"/, `href="style.css?v=${deskStyleVersion}"`)),
+    writeFile('_site/demo/desk.html', deskHtml.replace(/src="assets\/app\.js(?:\?[^"]*)?"/, `src="assets/app.js?v=${deskVersion}"`).replace(/href="assets\/app\.css(?:\?[^"]*)?"/, `href="assets/app.css?v=${deskVersion}"`).replace(/href="style\.css(?:\?[^"]*)?"/, `href="style.css?v=${deskStyleVersion}"`)),
     cp('demo/style.css', '_site/demo/style.css'),
     cp('demo/assets', '_site/demo/assets', { recursive: true }),
     writeFile('_site/.nojekyll', '')
@@ -26,4 +26,4 @@ const homepage = await build({ entryPoints: ['js/main.js'], bundle: true, minify
 const mainAsset = Object.entries(homepage.metafile.outputs).find(([, output]) => output.entryPoint === 'js/main.js')[0].replace('_site/', '');
 const html = await readFile('index.html', 'utf8');
 const styleVersion = createHash('sha256').update(await readFile('css/styles.css')).digest('hex').slice(0, 12);
-await writeFile('_site/index.html', html.replace('src="js/main.js"', `src="${mainAsset}"`).replace('href="css/styles.css"', `href="css/styles.css?v=${styleVersion}"`).replace('data-src="demo/desk.html"', `data-src="demo/desk.html?v=${deskVersion}"`));
+await writeFile('_site/index.html', html.replace(/src="js\/main\.js(?:\?[^"]*)?"/, `src="${mainAsset}"`).replace(/href="css\/styles\.css(?:\?[^"]*)?"/, `href="css/styles.css?v=${styleVersion}"`).replace(/data-src="demo\/desk\.html(?:\?[^"]*)?"/, `data-src="demo/desk.html?v=${deskVersion}"`));

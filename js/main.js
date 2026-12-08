@@ -1,5 +1,8 @@
 import { resolveLanguage } from './language.mjs';
-import { initDeskDemo } from './desk-demo.mjs';
+import { initDeskDemo } from './desk-demo.mjs?v=mobile-guide-v2';
+import { initDeferredFonts } from './fonts.mjs?v=mobile-guide-v2';
+
+initDeferredFonts();
 
 const menuToggle = document.getElementById('menu-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
