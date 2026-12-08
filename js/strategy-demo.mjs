@@ -43,7 +43,7 @@ export function analyzeEquity(equity) {
     };
 }
 
-export function runScenario(prices, strategy, fee = .001) {
+export function runScenario(prices, strategy, fee = .001, { window = 10, shortWindow = 1, exposure = 1 } = {}) {
     // Hold/control buy once at the first close; control retains 50% in cash.
     const allocation = strategy === 'hold' ? 1 : strategy === 'control' ? .5 : 0;
     let cash = 1 - allocation;
@@ -51,16 +51,17 @@ export function runScenario(prices, strategy, fee = .001) {
     const equity = [cash + shares * prices[0]];
     const changes = allocation > 0 ? [{ index: 0, side: 'buy' }] : [];
     for (let index = 1; index < prices.length; index++) {
-        if (strategy === 'trend' && index >= 10) {
-            const average = prices.slice(index - 10, index).reduce((sum, price) => sum + price, 0) / 10;
-            const shouldHold = prices[index - 1] > average;
+        if (strategy === 'trend' && index >= window) {
+            const average = prices.slice(index - window, index).reduce((sum, price) => sum + price, 0) / window;
+            const signal = prices.slice(index - shortWindow, index).reduce((sum, price) => sum + price, 0) / shortWindow;
+            const shouldHold = signal > average;
             // A previous-close signal executes at the next close, without lookahead.
             if (shouldHold && shares === 0) {
-                shares = cash / (prices[index] * (1 + fee));
-                cash = 0;
+                shares = cash * exposure / (prices[index] * (1 + fee));
+                cash *= 1 - exposure;
                 changes.push({ index, side: 'buy' });
             } else if (!shouldHold && shares > 0) {
-                cash = shares * prices[index] * (1 - fee);
+                cash += shares * prices[index] * (1 - fee);
                 shares = 0;
                 changes.push({ index, side: 'sell' });
             }

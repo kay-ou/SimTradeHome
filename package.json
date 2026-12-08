@@ -1,0 +1,19 @@
+{
+  "name": "simtrade-home",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-desk-demo.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@ant-design/icons": "6.1.0",
+    "antd": "6.3.0",
+    "dayjs": "1.11.19",
+    "echarts": "6.0.0",
+    "esbuild": "0.28.1",
+    "monaco-editor": "0.55.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  }
+}

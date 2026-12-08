@@ -1,0 +1,90 @@
+# -*- coding: utf-8 -*-
+"""
+简单双均线测试策略
+
+用于快速验证回测框架功能
+- 测试数据加载
+- 测试订单执行
+- 测试持仓管理
+- 测试统计报告生成
+"""
+
+
+def initialize(context):
+    """初始化策略"""
+    # 设置基准
+    set_benchmark('000300.SS')
+
+    # 策略参数
+    context.short_window = 5   # 短期均线
+    context.long_window = 20   # 长期均线
+    context.max_stocks = 5     # 最大持仓数
+
+    # 股票池：选择几只流动性好的股票用于测试
+    context.test_stocks = [
+        '600519.SS',  # 贵州茅台
+        '000858.SZ',  # 五粮液
+        '601318.SS',  # 中国平安
+        '600036.SS',  # 招商银行
+        '000651.SZ',  # 格力电器
+    ]
+
+    log.info("=" * 60)
+    log.info("简单双均线测试策略")
+    log.info("=" * 60)
+    log.info("短期均线: %d 日", context.short_window)
+    log.info("长期均线: %d 日", context.long_window)
+    log.info("最大持仓: %d 只", context.max_stocks)
+    log.info("=" * 60)
+
+
+def before_trading_start(context, data):
+    """盘前处理"""
+    pass
+
+
+def handle_data(context, data):
+    """主策略逻辑"""
+
+    # 获取当前持仓
+    positions = context.portfolio.positions
+    current_stocks = [stock for stock, pos in positions.items() if pos.amount > 0]
+
+    # 遍历测试股票
+    for stock in context.test_stocks:
+        # 获取历史数据
+        hist = get_history(
+            context.long_window + 1,
+            '1d',
+            'close',
+            [stock],
+            fq=None,
+        )
+
+        if stock not in hist.columns or hist[stock].count() < context.long_window:
+            continue
+
+        prices = hist[stock].dropna()
+
+        # 计算均线
+        short_ma = prices.iloc[-context.short_window:].mean()
+        long_ma = prices.iloc[-context.long_window:].mean()
+
+        # 金叉：买入信号
+        if short_ma > long_ma and stock not in current_stocks:
+            if len(current_stocks) < context.max_stocks:
+                target_value = context.portfolio.portfolio_value / context.max_stocks
+                order_value(stock, target_value)
+
+        # 死叉：卖出信号
+        elif short_ma < long_ma and stock in current_stocks:
+            order_target(stock, 0)
+
+
+def after_trading_end(context, data):
+    """盘后处理"""
+    positions = context.portfolio.positions
+    position_count = sum(1 for pos in positions.values() if pos.amount > 0)
+
+    log.info("日终总资产: %.2f | 持仓数: %d | 现金: %.2f",
+             context.portfolio.portfolio_value, position_count, context.portfolio.cash)

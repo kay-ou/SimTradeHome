@@ -1,0 +1,29 @@
+{
+  "zh": {
+    "example": "示例结果 · 等待你的第一次运行",
+    "complete": "模拟完成 · 可修改参数再次运行",
+    "history": "正在查看历史模拟结果",
+    "simulatedBalance": "模拟期末资产",
+    "parameters": "模拟均线参数 / 仓位",
+    "simulationNote": "仅模拟均线参数与仓位；不执行 Python。120 个合成行情点映射到所选日期；频率与券商用于操作示意。",
+    "versionSaved": "演示版本已保存"
+  },
+  "en": {
+    "example": "Example result · ready for your first run",
+    "complete": "Complete · change parameters and try again",
+    "history": "Viewing a previous simulation",
+    "simulatedBalance": "Simulated final balance",
+    "parameters": "Demo MA parameters / exposure",
+    "simulationNote": "Only MA parameters and exposure are simulated; Python is not executed. 120 synthetic points span the selected dates. Frequency and broker illustrate configuration only.",
+    "versionSaved": "Demo version saved"
+  },
+  "de": {
+    "example": "Beispielergebnis · bereit für den ersten Lauf",
+    "complete": "Fertig · Parameter ändern und erneut testen",
+    "history": "Frühere Simulation anzeigen",
+    "simulatedBalance": "Simulierter Endsaldo",
+    "parameters": "Demo-MA-Parameter / Investitionsanteil",
+    "simulationNote": "Nur MA-Parameter und Investitionsanteil werden simuliert; Python wird nicht ausgeführt. 120 synthetische Punkte bilden den Zeitraum ab. Frequenz und Broker dienen der Bedienungsdemo.",
+    "versionSaved": "Demo-Version gespeichert"
+  }
+}
