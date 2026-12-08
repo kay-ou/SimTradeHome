@@ -6,6 +6,8 @@ export function initDeskDemo(translate, getLanguage) {
     const previews = [...document.querySelectorAll('[data-preview-image]')];
     const language = document.getElementById('desk-language-selector');
     const loading = document.getElementById('desk-loading');
+    const mobileHint = dialog.querySelector('.desk-mobile-hint');
+    let guideState;
     let loaded = false;
     let ready = false;
     const configure = (revealGuide = true) => {
@@ -13,6 +15,10 @@ export function initDeskDemo(translate, getLanguage) {
     };
     viewport.addEventListener('scroll', () => configure(false), { passive: true });
     new ResizeObserver(() => configure(false)).observe(viewport);
+    const renderHint = () => {
+        const key = guideState && (guideState.guiding || guideState.step === 3) ? (guideState.running ? 'deskMobileRunning' : ['deskMobileEdit', 'deskMobileSave', 'deskMobileRun', 'deskMobileResult'][guideState.step]) : 'deskPan';
+        mobileHint.textContent = translate(`home.${key}`) || translate('home.deskPan') || 'Swipe to explore the workspace.';
+    };
     function render() {
         const source = `img/desk-demo-${document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'}.webp`;
         previews.forEach(preview => {
@@ -23,6 +29,7 @@ export function initDeskDemo(translate, getLanguage) {
         frame.title = translate('home.deskIframeTitle') || 'SimTradeDesk interactive demo';
         language.value = getLanguage();
         language.setAttribute('aria-label', translate('home.language') || 'Language');
+        renderHint();
         configure();
     }
     entries.forEach(entry => entry.addEventListener('click', event => {
@@ -48,10 +55,19 @@ export function initDeskDemo(translate, getLanguage) {
     addEventListener('message', event => {
         if (event.source !== frame.contentWindow || event.origin !== location.origin) return;
         if (event.data?.type === 'desk-demo-ready') { ready = true; loading.hidden = true; render(); }
-        if (event.data?.type === 'desk-demo-guide-target' && dialog.open && frame.clientWidth > viewport.clientWidth) {
-            const { left, width } = event.data;
-            if (!Number.isFinite(left) || !Number.isFinite(width)) return;
-            viewport.scrollTo({ left: Math.max(0, left - (viewport.clientWidth - Math.min(width, viewport.clientWidth - 32)) / 2), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        if (event.data?.type === 'desk-demo-guide-step' && Number.isInteger(event.data.step) && event.data.step >= 0 && event.data.step <= 3) {
+            guideState = event.data;
+            renderHint();
+        }
+        if (event.data?.type === 'desk-demo-guide-target' && dialog.open && (frame.clientWidth > viewport.clientWidth || frame.clientHeight > viewport.clientHeight)) {
+            const { left, top, width, height } = event.data;
+            if (![left, top, width, height].every(Number.isFinite)) return;
+            const offset = (current, extent, start, size) => {
+                if (size + 24 >= extent) return Math.max(0, start - 12);
+                if (start - 12 < current || start + size + 12 > current + extent) return Math.max(0, start - (extent - size) / 2);
+                return current;
+            };
+            viewport.scrollTo({ left: offset(viewport.scrollLeft, viewport.clientWidth, left, width), top: offset(viewport.scrollTop, viewport.clientHeight, top, height), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         }
         if (event.data?.type === 'desk-demo-close' && dialog.open) dialog.close();
     });

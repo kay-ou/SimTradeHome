@@ -9,8 +9,9 @@
     "versionSaved": "演示版本已保存",
     "guideEdit": "① 修改框内 short_window / long_window 的数值（1–60），完成后保存。",
     "guideEditMA": "① 修改框内 ma_period 的数值（1–60），完成后保存。",
-    "guideRun": "② 点击框内的「运行」，执行这次模拟。",
-    "guideResult": "③ 在框内查看收益、回撤和净值曲线。"
+    "guideRun": "③ 点击框内的「运行」，执行这次模拟。",
+    "guideResult": "④ 在框内查看收益、回撤和净值曲线。",
+    "guideSave": "② 参数已修改。点击框内的「保存」，保存这次修改。"
   },
   "en": {
     "example": "Example result · ready for your first run",
@@ -22,8 +23,9 @@
     "versionSaved": "Demo version saved",
     "guideEdit": "① Change short_window / long_window inside the box (1–60), then save.",
     "guideEditMA": "① Change ma_period inside the box (1–60), then save.",
-    "guideRun": "② Click Run inside the box to start this simulation.",
-    "guideResult": "③ Review return, drawdown and the equity curve inside the box."
+    "guideRun": "③ Click Run inside the box to start this simulation.",
+    "guideResult": "④ Review return, drawdown and the equity curve inside the box.",
+    "guideSave": "② Parameters changed. Click Save inside the box to keep your edits."
   },
   "de": {
     "example": "Beispielergebnis · bereit für den ersten Lauf",
@@ -35,7 +37,8 @@
     "versionSaved": "Demo-Version gespeichert",
     "guideEdit": "① short_window / long_window im Rahmen ändern (1–60), dann speichern.",
     "guideEditMA": "① ma_period im Rahmen ändern (1–60), dann speichern.",
-    "guideRun": "② Auf Ausführen im Rahmen klicken, um die Simulation zu starten.",
-    "guideResult": "③ Rendite, Drawdown und Kapitalkurve im Rahmen ansehen."
+    "guideRun": "③ Auf Ausführen im Rahmen klicken, um die Simulation zu starten.",
+    "guideResult": "④ Rendite, Drawdown und Kapitalkurve im Rahmen ansehen.",
+    "guideSave": "② Parameter geändert. Auf Speichern im Rahmen klicken, um die Änderungen zu speichern."
   }
 }

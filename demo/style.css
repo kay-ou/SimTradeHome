@@ -27,7 +27,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .terminal-dot { width: 6px; height: 6px; background: #52c41a; border-radius: 50%; }
 .center-pane { display: grid; min-width: 0; overflow: hidden; border-right: 1px solid var(--line); }
 .editor-panel { display: flex; flex-direction: column; position: relative; min-height: 0; }
-.editor-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+.editor-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; padding: 4px 8px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
 .editor-toolbar strong { font-weight: 600; }
 .editor-toolbar label { display: inline-flex; align-items: center; gap: 4px; }
 .secondary { color: var(--secondary); font-size: 12px; }
@@ -60,10 +60,13 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 /* Draw guidance above the workbench, so Monaco cannot cover the lower border. */
 .guide-frame { position: absolute; z-index: 20; pointer-events: none; }
 .guide-frame::before { content: ''; position: absolute; inset: 0; border: 2px solid #f63b83; border-radius: 6px; animation: guide-blink 1.4s ease-in-out infinite; }
-.guide-copy { position: absolute; bottom: calc(100% + 8px); left: 0; width: 320px; padding: 9px 12px; border: 1px solid #f63b83; border-radius: 8px; background: #fff; color: #9f174b; box-shadow: 0 4px 16px #0002; font-size: 13px; line-height: 1.6; }
+.guide-copy { position: absolute; bottom: calc(100% + 8px); left: 0; width: var(--guide-copy-width, 320px); padding: 9px 12px; border: 1px solid #f63b83; border-radius: 8px; background: #fff; color: #9f174b; box-shadow: 0 4px 16px #0002; font-size: 13px; line-height: 1.6; }
 .dark .guide-copy { background: #281820; color: #ffb3cf; }
-.guide-step-1 .guide-copy { top: calc(100% + 8px); bottom: auto; left: 50%; transform: translateX(-50%); width: 280px; }
-.guide-step-2 .guide-copy { top: 10px; bottom: auto; left: 10px; }
+.guide-step-1 .guide-copy, .guide-step-2 .guide-copy { top: calc(100% + 8px); bottom: auto; left: 50%; transform: translateX(-50%); width: var(--guide-copy-width, 280px); }
+.guide-step-3 .guide-copy { top: 10px; bottom: auto; left: 10px; }
 @keyframes guide-blink { 50% { opacity: .2; box-shadow: 0 0 12px #f63b8370; } }
 [hidden] { display: none !important; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    .guide-frame::before { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+}

@@ -418,6 +418,11 @@
     "resultTradesDescription": "Trades mit Protokollen verbinden und nachvollziehen, wie die Regeln das Ergebnis geprägt haben.",
     "setupSteps": "Erste Schritte ansehen",
     "deskLoading": "Beispiel-Arbeitsbereich wird geladen…",
-    "copyCommand": "Installationsbefehl kopieren"
+    "copyCommand": "Installationsbefehl kopieren",
+    "deskMobileEdit": "1/4 Parameter ändern · MA-Werte im blinkenden Rahmen anpassen.",
+    "deskMobileSave": "2/4 Änderungen speichern · Speichern im blinkenden Rahmen anklicken.",
+    "deskMobileRun": "3/4 Simulation starten · Ausführen im blinkenden Rahmen anklicken.",
+    "deskMobileRunning": "3/4 Simulation läuft · Ergebnisse werden danach automatisch angezeigt.",
+    "deskMobileResult": "4/4 Ergebnisse · Rendite und Drawdown prüfen; für Kurven und Trades nach unten scrollen."
   }
 }

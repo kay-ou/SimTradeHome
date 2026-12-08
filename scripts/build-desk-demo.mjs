@@ -7,14 +7,16 @@ await Promise.all([
     build({ entryPoints: ['demo/src/app.jsx'], bundle: true, minify: true, format: 'esm', splitting: true, jsx: 'automatic', outdir: 'demo/assets', entryNames: 'app', chunkNames: 'chunk-[hash]', assetNames: '[name]-[hash]', loader: { '.ttf': 'file', '.txt': 'text' }, define: { 'process.env.NODE_ENV': '"production"' } }),
     build({ entryPoints: ['node_modules/monaco-editor/esm/vs/editor/editor.worker.js'], bundle: true, minify: true, format: 'esm', outfile: 'demo/assets/editor.worker.js' })
 ]);
-const deskVersion = createHash('sha256').update(await readFile('demo/assets/app.js')).digest('hex').slice(0, 12);
 const deskHtml = await readFile('demo/desk.html', 'utf8');
+const deskStyle = await readFile('demo/style.css');
+const deskStyleVersion = createHash('sha256').update(deskStyle).digest('hex').slice(0, 12);
+const deskVersion = createHash('sha256').update(await readFile('demo/assets/app.js')).update(deskStyle).update(deskHtml).digest('hex').slice(0, 12);
 await rm('_site', { recursive: true, force: true });
 await mkdir('_site/demo', { recursive: true });
 await Promise.all(['css', 'js', 'lang', 'fonts', 'img'].map(path => cp(path, `_site/${path}`, { recursive: true })));
 await Promise.all([
     cp('index.html', '_site/index.html'),
-    writeFile('_site/demo/desk.html', deskHtml.replace('assets/app.js', `assets/app.js?v=${deskVersion}`)),
+    writeFile('_site/demo/desk.html', deskHtml.replace('assets/app.js', `assets/app.js?v=${deskVersion}`).replace(/href="style\.css(?:\?[^"]*)?"/, `href="style.css?v=${deskStyleVersion}"`)),
     cp('demo/style.css', '_site/demo/style.css'),
     cp('demo/assets', '_site/demo/assets', { recursive: true }),
     writeFile('_site/.nojekyll', '')
