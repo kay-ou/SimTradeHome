@@ -24,9 +24,18 @@ export default function Editor({ value, onChange, onSave, dark, fontSize, guidin
     useEffect(() => { monaco.editor.setTheme(dark ? 'vs-dark' : 'vs-light'); }, [dark]);
     useEffect(() => { instance.current?.updateOptions({ fontSize }); }, [fontSize]);
     useEffect(() => {
-        if (!guiding) return;
-        const line = value.split('\n').findIndex(text => text.includes('context.short_window =')) + 1;
-        if (line > 0) instance.current?.revealLineInCenter(line);
+        if (!guiding || !instance.current) return;
+        const lines = value.split('\n').flatMap((text, index) => /^\s*context\.(short_window|long_window|ma_period)\s*=/.test(text) ? [index + 1] : []);
+        const decorations = instance.current.createDecorationsCollection(lines.map(line => ({
+            range: new monaco.Range(line, 1, line, 1),
+            options: { isWholeLine: true, className: 'guide-parameter-line' }
+        })));
+        if (lines.length) instance.current.revealLineInCenter(lines[0]);
+        const notify = () => container.current.dispatchEvent(new Event('desk-guide-layout', { bubbles: true }));
+        const scroll = instance.current.onDidScrollChange(notify);
+        const layout = instance.current.onDidLayoutChange(notify);
+        notify();
+        return () => { decorations.clear(); scroll.dispose(); layout.dispose(); };
     }, [guiding, value]);
     return <div className="python-editor" ref={container} />;
 }

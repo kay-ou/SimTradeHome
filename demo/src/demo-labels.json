@@ -6,7 +6,11 @@
     "simulatedBalance": "模拟期末资产",
     "parameters": "模拟均线参数 / 仓位",
     "simulationNote": "仅模拟均线参数与仓位；不执行 Python。120 个合成行情点映射到所选日期；频率与券商用于操作示意。",
-    "versionSaved": "演示版本已保存"
+    "versionSaved": "演示版本已保存",
+    "guideEdit": "① 修改框内 short_window / long_window 的数值（1–60），完成后保存。",
+    "guideEditMA": "① 修改框内 ma_period 的数值（1–60），完成后保存。",
+    "guideRun": "② 点击框内的「运行」，执行这次模拟。",
+    "guideResult": "③ 在框内查看收益、回撤和净值曲线。"
   },
   "en": {
     "example": "Example result · ready for your first run",
@@ -15,7 +19,11 @@
     "simulatedBalance": "Simulated final balance",
     "parameters": "Demo MA parameters / exposure",
     "simulationNote": "Only MA parameters and exposure are simulated; Python is not executed. 120 synthetic points span the selected dates. Frequency and broker illustrate configuration only.",
-    "versionSaved": "Demo version saved"
+    "versionSaved": "Demo version saved",
+    "guideEdit": "① Change short_window / long_window inside the box (1–60), then save.",
+    "guideEditMA": "① Change ma_period inside the box (1–60), then save.",
+    "guideRun": "② Click Run inside the box to start this simulation.",
+    "guideResult": "③ Review return, drawdown and the equity curve inside the box."
   },
   "de": {
     "example": "Beispielergebnis · bereit für den ersten Lauf",
@@ -24,6 +32,10 @@
     "simulatedBalance": "Simulierter Endsaldo",
     "parameters": "Demo-MA-Parameter / Investitionsanteil",
     "simulationNote": "Nur MA-Parameter und Investitionsanteil werden simuliert; Python wird nicht ausgeführt. 120 synthetische Punkte bilden den Zeitraum ab. Frequenz und Broker dienen der Bedienungsdemo.",
-    "versionSaved": "Demo-Version gespeichert"
+    "versionSaved": "Demo-Version gespeichert",
+    "guideEdit": "① short_window / long_window im Rahmen ändern (1–60), dann speichern.",
+    "guideEditMA": "① ma_period im Rahmen ändern (1–60), dann speichern.",
+    "guideRun": "② Auf Ausführen im Rahmen klicken, um die Simulation zu starten.",
+    "guideResult": "③ Rendite, Drawdown und Kapitalkurve im Rahmen ansehen."
   }
 }

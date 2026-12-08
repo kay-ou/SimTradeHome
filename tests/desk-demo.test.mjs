@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { simulateDeskRun } from '../demo/src/model.mjs';
+import { readDemoParameters, simulateDeskRun } from '../demo/src/model.mjs';
+
+test('guided edits use the same supported parameter values as the simulation', () => {
+    const baseline = readDemoParameters('simple');
+    for (const source of ['# context.short_window = 10', 'context.short_window = 999', 'context.short_window = 2 + 3', 'context.max_stocks = 10']) {
+        assert.deepEqual(readDemoParameters('simple', source), baseline);
+    }
+    for (const [strategy, source] of [['simple', 'context.short_window = 10\ncontext.long_window = 30'], ['5mv', 'context.ma_period = 10'], ['random', 'context.ma_period = 15']]) {
+        const parameters = readDemoParameters(strategy, source);
+        assert.notDeepEqual(parameters, readDemoParameters(strategy));
+        assert.deepEqual(parameters, simulateDeskRun(strategy, 100000, '2023-01-01', '2025-12-31', { source }).parameters);
+    }
+});
 
 test('capital changes simulated balances and P&L without changing percentage returns', () => {
     const small = simulateDeskRun('simple', 100000, '2023-01-01', '2025-12-31');

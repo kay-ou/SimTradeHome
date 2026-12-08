@@ -63,7 +63,8 @@
     "result.series.strategyNav": "Strategy NAV",
     "result.table.trades": "Simulated trades",
     "result.table.date": "Date",
-    "result.table.side": "Side"
+    "result.table.side": "Side",
+    "result.table.close": "Close"
   },
   "zh": {
     "tab.backtest": "回测",
@@ -129,7 +130,8 @@
     "result.series.strategyNav": "策略净值",
     "result.table.trades": "模拟交易记录",
     "result.table.date": "日期",
-    "result.table.side": "方向"
+    "result.table.side": "方向",
+    "result.table.close": "收盘价"
   },
   "de": {
     "tab.backtest": "Backtest",
@@ -195,6 +197,7 @@
     "result.series.strategyNav": "Strategie NAV",
     "result.table.trades": "Simulierte Trades",
     "result.table.date": "Datum",
-    "result.table.side": "Seite"
+    "result.table.side": "Seite",
+    "result.table.close": "Schlusskurs"
   }
 }

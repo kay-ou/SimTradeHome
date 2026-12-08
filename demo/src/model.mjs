@@ -1,7 +1,6 @@
 import { runScenario, scenarioPrices } from '../../js/strategy-demo.mjs';
 
-// All inputs and outputs belong to the local demonstration, never a real account.
-export function simulateDeskRun(strategy, capital, start, end, { source = '', benchmark: benchmarkCode = '000300.SS', frequency = '1d', broker = 'auto', exposure = strategy === 'random' ? .5 : 1 } = {}) {
+export function readDemoParameters(strategy, source = '', exposure = strategy === 'random' ? .5 : 1) {
     // Read only literal demo parameters; source is never evaluated as Python or JS.
     const parameter = (name, fallback) => {
         const match = source.match(new RegExp(`^\\s*context\\.${name}\\s*=\\s*(\\d+)\\s*(?:#.*)?$`, 'm'));
@@ -11,6 +10,12 @@ export function simulateDeskRun(strategy, capital, start, end, { source = '', be
     const dual = strategy !== '5mv' && strategy !== 'random';
     const window = dual ? parameter('long_window', 20) : parameter('ma_period', 5);
     const shortWindow = dual ? Math.min(parameter('short_window', 5), window) : 1;
+    return { window, shortWindow, exposure };
+}
+
+// All inputs and outputs belong to the local demonstration, never a real account.
+export function simulateDeskRun(strategy, capital, start, end, { source = '', benchmark: benchmarkCode = '000300.SS', frequency = '1d', broker = 'auto', exposure = strategy === 'random' ? .5 : 1 } = {}) {
+    const { window, shortWindow } = readDemoParameters(strategy, source, exposure);
     const result = runScenario(scenarioPrices, 'trend', .001, { window, shortWindow, exposure });
     const benchmarkPrices = benchmarkCode === '000905.SS' ? scenarioPrices.map(price => 100 + (price - 100) * 1.15) : scenarioPrices;
     const benchmark = runScenario(benchmarkPrices, 'hold');

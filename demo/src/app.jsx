@@ -48,7 +48,9 @@ import sampleSource from './sample-strategy.txt';
 import sample5mv from './sample-5mv.txt';
 import sampleRandom from './sample-random.txt';
 import demoLabels from './demo-labels.json';
-import { simulateDeskRun } from './model.mjs';
+import { readDemoParameters, simulateDeskRun } from './model.mjs';
+import Guide from './guide.jsx';
+import { localizeComments } from './localize-comments.mjs';
 import 'antd/dist/reset.css';
 
 const Editor = lazy(() => import('./editor.jsx'));
@@ -85,7 +87,8 @@ function DeskDemo() {
     const [sell, setSell] = useState(true);
     const [panels, setPanels] = useState({ left: true, editor: true, log: true, right: true });
     const [step, setStep] = useState(0);
-    const [guiding, setGuiding] = useState(false);
+    const [guiding, setGuiding] = useState(true);
+    const [guideViewport, setGuideViewport] = useState(null);
     const [modal, setModal] = useState(null);
     const [name, setName] = useState('');
     const [creating, setCreating] = useState(false);
@@ -106,12 +109,22 @@ function DeskDemo() {
         en: { deskPreview: 'Example result', deskRunning: 'Simulating backtest…', deskComplete: 'Simulation complete', deskSaved: 'Strategy saved (demo)', deskData: 'Sample market · 120 points', invalid: 'Check dates and initial capital.', data: 'Data Management', version: 'Version message', terminal: 'Demo terminal: type help', terminalReply: 'Demo mode: Python commands are not executed here.' },
         de: { deskPreview: 'Beispielergebnis', deskRunning: 'Backtest wird simuliert…', deskComplete: 'Simulation abgeschlossen', deskSaved: 'Strategie gespeichert (Demo)', deskData: 'Beispielmarkt · 120 Punkte', invalid: 'Zeitraum und Startkapital prüfen.', data: 'Datenverwaltung', version: 'Versionsbeschreibung', terminal: 'Demo-Terminal: help eingeben', terminalReply: 'Demo-Modus: Python-Befehle werden hier nicht ausgeführt.' }
     }[language][key] || demoLabels[language][key]);
-    const interact = nextStep => { setStep(nextStep); setGuiding(false); post({ type: 'desk-demo-interaction', step: nextStep }); };
+    const interact = nextStep => { post({ type: 'desk-demo-interaction', step: nextStep }); };
+    const revealGuide = () => {
+        if (!guiding) return;
+        const target = document.querySelector(step === 0 ? '.editor-panel' : step === 1 ? '.demo-run' : '.result-panel');
+        if (!target || target.hidden) return;
+        const bounds = target.getBoundingClientRect();
+        post({ type: 'desk-demo-guide-target', left: bounds.left + (step === 0 ? 70 * scale : 0), width: step === 0 ? 300 * scale : bounds.width });
+    };
     const chooseStrategy = (strategy, manual = true) => {
         setSelected(strategy); setSource(sources[strategy]); setDirty(false);
-        if (manual) interact(0);
+        if (manual) { interact(0); setStep(0); }
     };
     const save = () => {
+        const before = readDemoParameters(selected, sources[selected]);
+        const after = readDemoParameters(selected, source);
+        if (guiding && step === 0 && (after.window !== before.window || after.shortWindow !== before.shortWindow)) setStep(1);
         setSources(current => ({ ...current, [selected]: source })); setDirty(false);
         setLogs(current => [...current, { level: 'SYSTEM', key: 'deskSaved' }]);
     };
@@ -125,7 +138,7 @@ function DeskDemo() {
         if (!start || !end || start.isAfter(end) || !Number.isFinite(capital) || capital < 10000) {
             setModal('invalid'); return;
         }
-        if (manual) interact(1);
+        if (manual) { interact(1); setStep(1); }
         setRunning(true); setProgress(0);
         const snapshot = simulateDeskRun(selected, capital, start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'), { source, benchmark, frequency, broker });
         setLogs([{ level: 'SYSTEM', key: 'deskRunning' }, { level: 'INFO', text: `${demoText('parameters')}: ${snapshot.parameters.shortWindow} / ${snapshot.parameters.window} · ${snapshot.parameters.exposure * 100}%` }, { level: 'SYSTEM', key: 'simulationNote' }]);
@@ -148,7 +161,7 @@ function DeskDemo() {
     };
     handlers.current = {
         overlayOpen: modal !== null || dataOpen,
-        configure: data => { if (['en', 'zh', 'de'].includes(data.language)) setLanguage(data.language); setDark(data.theme === 'dark'); },
+        configure: data => { if (['en', 'zh', 'de'].includes(data.language)) setLanguage(data.language); setDark(data.theme === 'dark'); if (data.guideViewport) setGuideViewport(data.guideViewport); if (data.revealGuide) requestAnimationFrame(revealGuide); },
         guide: data => {
             if (Number.isInteger(data.step) && data.step >= 0 && data.step <= 2) setStep(data.step);
             setGuiding(Boolean(data.playing || data.focus));
@@ -180,6 +193,7 @@ function DeskDemo() {
         return () => { removeEventListener('resize', resize); removeEventListener('message', receive); removeEventListener('keydown', escape); timers.current.forEach(clearTimeout); };
     }, []);
     useEffect(() => { document.documentElement.lang = language; dayjs.locale(language === 'zh' ? 'zh-cn' : language); }, [language]);
+    useEffect(() => { revealGuide(); }, [step, guiding, scale, selected]);
     useEffect(() => { logLines.current?.scrollTo({ top: logLines.current.scrollHeight }); }, [logs, logTab]);
     const number = value => new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(value);
     const toggle = key => { interact(step); setPanels(current => ({ ...current, [key]: !current[key] })); };
@@ -221,10 +235,14 @@ function DeskDemo() {
                 <section className="terminal-panel"><div className="pane-heading"><span>{t('terminal.title')}</span><span className="terminal-dot" /></div><div className="terminal-text">Python 3.12.0<br />SimTradeDesk — demo<br /><br />{demoText('terminal')}</div><Input size="small" variant="borderless" prefix="$" onPressEnter={event => { interact(0); setLogs(current => [...current, { level: 'SYSTEM', text: demoText('terminalReply') }]); event.currentTarget.value = ''; }} aria-label={t('terminal.title')} /></section></aside>
                 <div className="center-pane" hidden={!panels.editor && !panels.log} style={{ gridTemplateRows: `${panels.editor ? (panels.log ? '75%' : '100%') : '0px'} ${panels.log ? '1fr' : '0px'}` }}>
                     <section className="editor-panel" hidden={!panels.editor}><div className="editor-toolbar"><Space size={8}><strong>{selected}</strong><span className="secondary">backtest.py</span><Button type="text" size="small" icon={<PlusOutlined />} disabled>live.py</Button>{dirty ? <Tag color="orange">{t('editor.unsaved')}</Tag> : null}</Space><Space size={8}><label>{t('editor.fontSize')} <InputNumber size="small" min={10} max={24} value={fontSize} style={{ width: 48 }} onChange={value => value && setFontSize(value)} /></label><Button size="small" icon={<TagOutlined />} onClick={() => { interact(0); setName(''); setModal('version'); }}>{t('version.btn.create')}</Button><Button className="demo-save" size="small" type={dirty ? 'primary' : 'default'} icon={<SaveOutlined />} onClick={() => { interact(0); save(); }}>{t('editor.btn.save')}</Button></Space></div>
-                    <Suspense fallback={<div className="loading-editor"><Spin size="small" /></div>}><Editor value={source} dark={dark} fontSize={fontSize} guiding={guiding && step === 0} onSave={() => { interact(0); save(); }} onChange={value => { interact(0); setSource(value); setDirty(true); }} /></Suspense></section>
+                    <Suspense fallback={<div className="loading-editor"><Spin size="small" /></div>}><Editor value={localizeComments(source, language)} dark={dark} fontSize={fontSize} guiding={guiding && step === 0} onSave={() => { interact(0); save(); }} onChange={value => {
+                        interact(0);
+                        const updated = localizeComments(value, 'zh');
+                        setSource(updated); setDirty(true);
+                    }} /></Suspense></section>
                     <section className="log-panel" hidden={!panels.log}><div className="log-tabs"><button className={logTab === 'all' ? 'active' : ''} onClick={() => setLogTab('all')}>{t('log.tab.all')}</button><button className={logTab === 'errors' ? 'active' : ''} onClick={() => setLogTab('errors')}>{t('log.tab.errors')}</button>{running ? <span>{progress}% · {Math.round(progress * 1.2)}/120</span> : null}</div>{running ? <div className="run-progress"><span style={{ width: `${progress}%` }} /></div> : null}<div ref={logLines} className="log-lines">{logs.filter(log => logTab === 'all' || log.level === 'ERROR').map((log, i) => <div className={`log-${log.level}`} key={i}>[{log.level}] {log.key ? demoText(log.key) : log.text}</div>)}</div></section>
                 </div>
-                <section ref={resultPanel} className="result-panel" hidden={!panels.right} aria-busy={running}><div className="result-export"><span className="result-status" role="status" aria-live="polite">{demoText(running ? 'deskRunning' : resultState)}</span><Button size="small" icon={<DownloadOutlined />} onClick={exportResult}>{t('result.export.btn')}</Button></div><Alert type="info" showIcon title={`${result.start} → ${result.end} · ${demoText('deskData')}`} style={{ marginBottom: 6, padding: '3px 8px', fontSize: 11 }} /><div className="result-rating"><span className="secondary">{demoText('simulatedBalance')}</span><strong>{result.strategy} · {number(result.finalCapital)}</strong></div>
+                <section ref={resultPanel} className="result-panel" hidden={!panels.right} aria-busy={running} onPointerDown={() => { if (step === 2) setGuiding(false); }} onFocusCapture={() => { if (step === 2) setGuiding(false); }}><div className="result-export"><span className="result-status" role="status" aria-live="polite">{demoText(running ? 'deskRunning' : resultState)}</span><Button size="small" icon={<DownloadOutlined />} onClick={exportResult}>{t('result.export.btn')}</Button></div><Alert type="info" showIcon title={`${result.start} → ${result.end} · ${demoText('deskData')}`} style={{ marginBottom: 6, padding: '3px 8px', fontSize: 11 }} /><div className="result-rating"><span className="secondary">{demoText('simulatedBalance')}</span><strong>{result.strategy} · {number(result.finalCapital)}</strong></div>
                     <Row gutter={[6, 6]}>{metricKeys.map(key => <Col span={6} key={key}><Card size="small" styles={{ body: { padding: '6px 8px' } }}><Statistic title={t(`result.metric.${key}`)} value={percentageMetrics.has(key) ? `${number(result.metrics[key] * 100)}%` : number(result.metrics[key])} styles={{ content: { fontSize: 15, fontVariantNumeric: 'tabular-nums', color: ['totalReturn', 'maxDrawdown', 'alpha'].includes(key) ? '#cf1322' : undefined }, title: { fontSize: 12, fontWeight: 400 } }} /></Card></Col>)}</Row>
                     <Divider style={{ margin: '10px 0', fontSize: 12 }}>{t('result.chart.nav', { benchmark: result.benchmarkCode })}</Divider><div className="trade-toggles"><Checkbox checked={buy} onChange={event => setBuy(event.target.checked)}><span style={{ color: '#ef5350' }}>{t('result.series.buy')}</span></Checkbox><Checkbox checked={sell} onChange={event => setSell(event.target.checked)}><span style={{ color: '#26a69a' }}>{t('result.series.sell')}</span></Checkbox></div>
                     <Suspense fallback={<div className="result-chart" />}><Chart result={result} dark={dark} buy={buy} sell={sell} t={t} /></Suspense><Divider style={{ margin: '10px 0', fontSize: 12 }}>{t('result.chart.pnl')}</Divider><Suspense fallback={<div className="result-chart" />}><Chart result={result} kind="pnl" dark={dark} t={t} /></Suspense>
@@ -234,10 +252,11 @@ function DeskDemo() {
                     <p className="simulation-note">{demoText('simulationNote')}</p>
                 </section>
             </main>
+            {guiding && !running ? <Guide step={step} scale={scale} viewport={guideViewport} text={demoText(step === 0 ? (selected === '5mv' || selected === 'random' ? 'guideEditMA' : 'guideEdit') : step === 1 ? 'guideRun' : 'guideResult')} /> : null}
             <Modal open={modal !== null} getContainer={popupContainer} title={modal === 'invalid' ? demoText('invalid') : t('version.btn.create')} onCancel={() => setModal(null)} onOk={() => {
                 if (modal === 'version') { save(); setLogs(current => [...current, { level: 'SYSTEM', text: `${demoText('versionSaved')}: ${name.trim() || selected}` }]); } setModal(null);
             }}>{modal !== 'invalid' ? <Input value={name} onChange={event => setName(event.target.value)} placeholder={demoText('version')} /> : null}</Modal>
-            <Drawer open={dataOpen} getContainer={popupContainer} title={demoText('data')} onClose={() => setDataOpen(false)} width={520}><Alert type="info" showIcon title={demoText('deskData')} /><Table size="small" pagination={{ pageSize: 12 }} dataSource={result.dates.map((date, i) => ({ key: i, date, close: (result.benchmark[i] * 100).toFixed(2) }))} columns={[{ title: 'Date', dataIndex: 'date' }, { title: 'Close', dataIndex: 'close' }]} /></Drawer>
+            <Drawer open={dataOpen} getContainer={popupContainer} title={demoText('data')} onClose={() => setDataOpen(false)} width={520}><Alert type="info" showIcon title={demoText('deskData')} /><Table size="small" pagination={{ pageSize: 12 }} dataSource={result.dates.map((date, i) => ({ key: i, date, close: (result.benchmark[i] * 100).toFixed(2) }))} columns={[{ title: t('result.table.date'), dataIndex: 'date' }, { title: t('result.table.close'), dataIndex: 'close' }]} /></Drawer>
         </div>
     </ConfigProvider>;
 }

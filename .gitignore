@@ -1,2 +1,17 @@
 node_modules/
 _site/
+
+# Local code indexes
+.codegraph/
+.semble/
+
+# Local credentials and environment settings
+.aws/
+.env
+.env.*
+!.env.example
+
+# Local logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db

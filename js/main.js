@@ -1,11 +1,12 @@
 import { resolveLanguage } from './language.mjs';
-import { initStrategyExperiment } from './strategy-experiment.mjs';
+import { initDeskDemo } from './desk-demo.mjs';
 
 const menuToggle = document.getElementById('menu-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
 const languageSelector = document.getElementById('language-selector');
 let currentLanguage = 'en';
 let translations = {};
+const languageCache = new Map();
 let languageRequest = 0;
 let copied = false;
 mobileMenu.inert = mobileMenu.hidden;
@@ -13,15 +14,7 @@ mobileMenu.inert = mobileMenu.hidden;
 function getTranslation(key) {
     return key.split('.').reduce((value, part) => value?.[part], translations);
 }
-const renderExperiment = initStrategyExperiment(getTranslation, () => currentLanguage);
-function renderProductPreview() {
-    const preview = document.querySelector('[data-preview-image]');
-    const source = `img/desk-demo-${document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'}.webp`;
-    if (preview.getAttribute('src') !== source) preview.src = source;
-    preview.alt = getTranslation('home.previewAlt') || 'SimTradeDesk strategy editor and backtest results';
-    document.querySelector('[data-preview-link]').setAttribute('aria-label', getTranslation('home.previewEnter') || 'Try the strategy experiment');
-}
-new MutationObserver(renderProductPreview).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+const renderDeskDemo = initDeskDemo(getTranslation, () => currentLanguage);
 
 function setMenu(open) {
     mobileMenu.hidden = !open;
@@ -58,9 +51,13 @@ async function changeLanguage(lang, savePreference = false) {
     if (!['en', 'zh', 'de'].includes(lang)) lang = 'en';
     const request = ++languageRequest;
     try {
-        const response = await fetch(`lang/${lang}.json`, { cache: 'no-store' });
-        if (!response.ok) throw new Error(`Translation request failed: ${response.status}`);
-        const data = await response.json();
+        let data = languageCache.get(lang);
+        if (!data) {
+            const response = await fetch(`lang/${lang}.json`, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`Translation request failed: ${response.status}`);
+            data = await response.json();
+            languageCache.set(lang, data);
+        }
         if (request !== languageRequest) return;
         translations = data;
         currentLanguage = lang;
@@ -70,8 +67,9 @@ async function changeLanguage(lang, savePreference = false) {
             if (typeof value === 'string') element.textContent = value;
         });
         languageSelector.value = lang;
-        renderProductPreview();
-        renderExperiment();
+        document.querySelector('meta[name="description"]').content = getTranslation('home.heroDescription');
+        copyButton.setAttribute('aria-label', getTranslation('home.copyCommand'));
+        renderDeskDemo();
         setMenu(!mobileMenu.hidden);
         if (copied) {
             copyButton.textContent = getTranslation('home.copied');
