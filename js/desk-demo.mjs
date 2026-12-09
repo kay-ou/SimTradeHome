@@ -1,4 +1,5 @@
 import { handleAnalyticsClick, trackEvent } from './analytics.mjs';
+import { isSlowConnection } from './network.mjs';
 
 export function initDeskDemo(translate, getLanguage) {
     const dialog = document.getElementById('desk-dialog');
@@ -14,7 +15,7 @@ export function initDeskDemo(translate, getLanguage) {
     const finishInput = document.getElementById('finish-desk-input');
     const changeView = document.getElementById('change-desk-view');
     const retry = document.getElementById('retry-desk');
-    let view = matchMedia('(max-width: 900px)').matches ? 'compact' : 'full';
+    let view = matchMedia('(max-width: 900px)').matches || isSlowConnection() ? 'compact' : 'full';
     dialog.dataset.view = view;
     let loadTimer;
     let viewLoaded = false;

@@ -18,7 +18,15 @@ import LoadBoundary from './load-boundary.jsx';
 import { reportExperimentEvent } from './analytics.mjs';
 import { localizeStrategy } from './localize-strategy.mjs';
 
-const DesktopWorkspace = lazy(() => import('./desktop-workspace.jsx'));
+const DesktopWorkspace = lazy(() => {
+    const style = document.getElementById('desktop-style');
+    const ready = new Promise((resolve, reject) => {
+        style.addEventListener('load', resolve, { once: true });
+        style.addEventListener('error', () => reject(new Error('Unable to load workspace styles')), { once: true });
+        style.href = style.dataset.href;
+    });
+    return Promise.all([import('./desktop-workspace.jsx'), ready]).then(([workspace]) => workspace);
+});
 const query = new URLSearchParams(location.search);
 const initialLanguage = ['en', 'zh', 'de'].includes(query.get('lang')) ? query.get('lang') : 'en';
 const post = data => { if (parent !== window) parent.postMessage(data, location.origin); };

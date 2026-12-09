@@ -13,7 +13,7 @@ async function openWorkspace(page, touch = false, compact = false, confirmStrate
     if (touch) await page.locator('.product-preview').tap();
     else await page.locator('.product-preview').click();
     const frame = page.frameLocator('#desk-frame');
-    if (touch && !compact) {
+    if (!compact && await page.locator('#desk-dialog').getAttribute('data-view') === 'compact') {
         await expect(frame.locator('.mobile-experiment')).toBeVisible();
         await page.locator('#change-desk-view').click();
     }
@@ -244,6 +244,7 @@ test.describe('strategy localization', () => {
         await page.goto('/');
         await page.locator('.product-preview').click();
         const frame = page.frameLocator('#desk-frame');
+        if (await page.locator('#desk-dialog').getAttribute('data-view') === 'compact') await page.locator('#change-desk-view').click();
         await expect(frame.locator('.monaco-editor')).toBeVisible();
         await page.locator('#desk-language-selector').selectOption('en');
         await frame.locator('.monaco-editor').click();
@@ -271,6 +272,60 @@ test.describe('strategy localization', () => {
                 await frame.locator('.demo-save').click();
             }
         }
+    });
+});
+
+test.describe('slow network loading', () => {
+    test.use({ viewport: { width: 1440, height: 1000 }, locale: 'en-US' });
+
+    test('fast desktop connections still open the full workspace with its stylesheet', async ({ page }) => {
+        await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: false, effectiveType: '4g', downlink: 10 }, configurable: true }));
+        await page.goto('/');
+        await page.locator('.product-preview').click();
+        await expect(page.locator('#desk-dialog')).toHaveAttribute('data-view', 'full');
+        const frame = page.frameLocator('#desk-frame');
+        await expect(frame.locator('.monaco-editor')).toBeVisible();
+        await expect(frame.locator('#desktop-style')).toHaveAttribute('href', /app\.css\?v=[a-f0-9]+/);
+        await expect(page.locator('#desk-loading')).toBeHidden();
+    });
+
+    test('slow desktop connections open a working simple experiment and defer desktop styles', async ({ page }) => {
+        test.setTimeout(45000);
+        await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, effectiveType: '3g', downlink: .5 }, configurable: true }));
+        const client = await page.context().newCDPSession(page);
+        await client.send('Network.enable');
+        await client.send('Network.setCacheDisabled', { cacheDisabled: true });
+        await client.send('Network.emulateNetworkConditions', { offline: false, latency: 200, downloadThroughput: 64 * 1024, uploadThroughput: 32 * 1024, connectionType: 'cellular3g' });
+        const requests = [];
+        page.on('request', request => requests.push(new URL(request.url()).pathname));
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        await page.locator('.product-preview').click();
+        const frame = page.frameLocator('#desk-frame');
+        await expect(frame.locator('.strategy-choices')).toBeVisible({ timeout: 15000 });
+        expect(requests.some(path => path.endsWith('/app.css') || /codicon|\.ttf$/.test(path))).toBe(false);
+        const resources = await frame.locator('.mobile-experiment').evaluate(() => performance.getEntriesByType('resource').filter(entry => /\.(?:css|js)$/.test(new URL(entry.name).pathname)).map(entry => ({ bytes: entry.decodedBodySize, start: entry.startTime })));
+        expect(resources.reduce((sum, entry) => sum + entry.bytes, 0)).toBeLessThan(330000);
+        await frame.locator('.strategy-continue').click();
+        await frame.locator('input[name="short_window"]').fill('10');
+        await page.locator('#finish-desk-input').click();
+        await frame.locator('.demo-save').click();
+        await frame.locator('.demo-run').click();
+        await expect(frame.locator('.result-comparison')).toBeVisible();
+        await page.screenshot({ path: '/tmp/simtrade-slow-network-experiment.png' });
+        await client.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+        let release;
+        const gate = new Promise(resolve => { release = resolve; });
+        await page.route('**/assets/app.css?*', async route => { await gate; await route.continue(); });
+        try {
+            await page.locator('#change-desk-view').click();
+            await expect.poll(() => requests.some(path => path.endsWith('/app.css'))).toBe(true);
+            await expect(page.locator('#desk-loading')).toBeVisible();
+            await expect(frame.locator('.app-desktop')).toHaveCount(0);
+            release();
+            await expect(frame.locator('.monaco-editor')).toBeVisible();
+            await expect(page.locator('#desk-loading')).toBeHidden();
+            await expect(frame.locator('.result-comparison')).toBeVisible();
+        } finally { release(); }
     });
 });
 
@@ -672,12 +727,12 @@ test.describe('drafts, snapshots and lightweight loading', () => {
 
     test('simple experiment stays below 400KB of JavaScript until the desktop view is opened', async ({ page }) => {
         const frame = await openWorkspace(page, true, true, false);
-        const bytes = await frame.locator('.mobile-experiment').evaluate(() => performance.getEntriesByType('resource').filter(entry => entry.initiatorType === 'script').reduce((total, entry) => total + entry.decodedBodySize, 0));
+        const bytes = await frame.locator('.mobile-experiment').evaluate(() => performance.getEntriesByType('resource').filter(entry => new URL(entry.name).pathname.endsWith('.js')).reduce((total, entry) => total + entry.decodedBodySize, 0));
         expect(bytes).toBeGreaterThan(0);
         expect(bytes).toBeLessThan(400000);
         await page.locator('#change-desk-view').click();
         await expect(frame.locator('.monaco-editor')).toBeVisible();
-        const fullBytes = await frame.locator('.app-desktop').evaluate(() => performance.getEntriesByType('resource').filter(entry => entry.initiatorType === 'script').reduce((total, entry) => total + entry.decodedBodySize, 0));
+        const fullBytes = await frame.locator('.app-desktop').evaluate(() => performance.getEntriesByType('resource').filter(entry => new URL(entry.name).pathname.endsWith('.js')).reduce((total, entry) => total + entry.decodedBodySize, 0));
         expect(fullBytes).toBeGreaterThan(bytes + 800000);
     });
 
