@@ -122,6 +122,7 @@ body:has(.mobile-experiment), body:has(.mobile-experiment) #root { height: auto;
 .mobile-experiment .summary-metrics > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .mobile-experiment .summary-metrics dt { flex: 1; }
 .mobile-experiment .summary-metrics dd { flex-shrink: 0; }
+.mobile-experiment .result-overview dd { font-size: 13px; font-weight: 500; }
 .mobile-experiment .result-details > summary { min-height: 44px; }
 .mobile-experiment .result-next button, .mobile-experiment .result-next a { width: 100%; margin-right: 0; font-size: 14px; }
 .experiment-code { max-height: 360px; overflow: auto; padding: 10px; border: 1px solid var(--line); font: 12px/1.7 Consolas, monospace; }
