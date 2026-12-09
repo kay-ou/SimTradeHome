@@ -40,3 +40,20 @@ SimTradeHome 是 SimTrade 生态的官方展示入口。你可以在这里了解
 ## 项目与许可
 
 各生态项目的许可与使用条件，请以对应项目说明为准。SimTradeDesk 的商业版本信息可在其项目页面查看。
+
+## 本地验证与发布
+
+安装依赖后运行完整检查：
+
+```bash
+npm ci
+npm run check
+```
+
+完整检查依次运行模型与参数校验测试、生成 `_site/`，再验证真实浏览器中的桌面和手机交互。浏览器检查包含首次编辑时的视野稳定性、参数错误提示、保存与运行引导、结果对比，以及跳过和重看引导。
+
+本地优先使用已安装的 Google Chrome；其他环境可先运行 `npx playwright install chromium`，或通过 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` 指定浏览器。测试输出保存在临时目录，失败时包含截图。
+
+在仓库的 **Settings → Pages → Build and deployment** 中，将 **Source** 设为 **GitHub Actions**。默认分支更新后，`.github/workflows/pages.yml` 会先完成全部检查，通过后仅发布 `_site/`；拉取请求只运行检查。
+
+构建产物包含自定义域名配置、`.nojekyll` 和带版本标识的资源。发布时使用完整构建产物，避免主页与工作台脚本版本不一致。

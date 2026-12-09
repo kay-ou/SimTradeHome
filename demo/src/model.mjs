@@ -1,5 +1,24 @@
 import { runScenario, scenarioPrices } from '../../js/strategy-demo.mjs';
 
+export function validateDemoParameters(strategy, source) {
+    const names = strategy === '5mv' || strategy === 'random' ? ['ma_period'] : ['short_window', 'long_window'];
+    const errors = [];
+    const values = {};
+    for (const name of names) {
+        const declarations = [...source.matchAll(new RegExp(`^\\s*context\\.${name}\\s*=([^\\n]*)`, 'gm'))];
+        if (declarations.length !== 1) {
+            errors.push({ key: declarations.length ? 'parameterDuplicate' : 'parameterMissing', name });
+            continue;
+        }
+        const literal = declarations[0][1].match(/^\s*(\d+)\s*(?:#.*)?$/);
+        const value = literal ? Number(literal[1]) : NaN;
+        if (!Number.isInteger(value) || value < 1 || value > 60) errors.push({ key: 'parameterRange', name });
+        else values[name] = value;
+    }
+    if (values.short_window > values.long_window) errors.push({ key: 'parameterOrder' });
+    return { errors, parameters: readDemoParameters(strategy, source) };
+}
+
 export function readDemoParameters(strategy, source = '', exposure = strategy === 'random' ? .5 : 1) {
     // Read only literal demo parameters; source is never evaluated as Python or JS.
     const parameter = (name, fallback) => {

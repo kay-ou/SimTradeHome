@@ -7,17 +7,42 @@ export function initDeskDemo(translate, getLanguage) {
     const language = document.getElementById('desk-language-selector');
     const loading = document.getElementById('desk-loading');
     const mobileHint = dialog.querySelector('.desk-mobile-hint');
+    const skipGuide = document.getElementById('skip-desk-guide');
+    const restartGuide = document.getElementById('restart-desk-guide');
     let guideState;
+    let lastNavigation;
+    let interactedStep;
+    let pendingTarget;
+    let navigationTimer;
+    const cancelNavigation = () => {
+        clearTimeout(navigationTimer);
+        pendingTarget = null;
+    };
+    const pauseNavigation = state => {
+        const current = Number.isInteger(state?.step) ? state : guideState;
+        interactedStep = current ? `${current.session || 0}:${current.step}` : undefined;
+        cancelNavigation();
+        viewport.scrollTo({ left: viewport.scrollLeft, top: viewport.scrollTop, behavior: 'instant' });
+    };
+    viewport.addEventListener('pointerdown', pauseNavigation);
     let loaded = false;
     let ready = false;
-    const configure = (revealGuide = true) => {
+    const configure = (revealGuide = false) => {
+        if (revealGuide) { lastNavigation = undefined; interactedStep = undefined; }
         if (ready) frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'configure', language: getLanguage(), theme: document.documentElement.dataset.theme, revealGuide, guideViewport: { left: viewport.scrollLeft, top: viewport.scrollTop, width: viewport.clientWidth, height: viewport.clientHeight } }, location.origin);
     };
     viewport.addEventListener('scroll', () => configure(false), { passive: true });
-    new ResizeObserver(() => configure(false)).observe(viewport);
+    let viewportWidth = 0;
+    new ResizeObserver(() => {
+        const rotated = viewportWidth > 0 && viewportWidth !== viewport.clientWidth;
+        viewportWidth = viewport.clientWidth;
+        configure(rotated);
+    }).observe(viewport);
     const renderHint = () => {
         const key = guideState && (guideState.guiding || guideState.step === 3) ? (guideState.running ? 'deskMobileRunning' : ['deskMobileEdit', 'deskMobileSave', 'deskMobileRun', 'deskMobileResult'][guideState.step]) : 'deskPan';
         mobileHint.textContent = translate(`home.${key}`) || translate('home.deskPan') || 'Swipe to explore the workspace.';
+        skipGuide.disabled = !guideState?.guiding;
+        restartGuide.disabled = Boolean(guideState?.running);
     };
     function render() {
         const source = `img/desk-demo-${document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'}.webp`;
@@ -44,9 +69,20 @@ export function initDeskDemo(translate, getLanguage) {
             frame.src = url.href;
             loaded = true;
         }
-        configure();
+        lastNavigation = undefined;
+        interactedStep = undefined;
+        configure(true);
     }));
     document.getElementById('close-desk').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', cancelNavigation);
+    skipGuide.addEventListener('click', () => {
+        pauseNavigation();
+        if (ready) frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'skip-guide' }, location.origin);
+    });
+    restartGuide.addEventListener('click', () => {
+        cancelNavigation(); lastNavigation = undefined; interactedStep = undefined;
+        if (ready) frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'restart-guide' }, location.origin);
+    });
     language.addEventListener('change', () => {
         const siteLanguage = document.getElementById('language-selector');
         siteLanguage.value = language.value;
@@ -54,9 +90,15 @@ export function initDeskDemo(translate, getLanguage) {
     });
     addEventListener('message', event => {
         if (event.source !== frame.contentWindow || event.origin !== location.origin) return;
-        if (event.data?.type === 'desk-demo-ready') { ready = true; loading.hidden = true; render(); }
+        if (event.data?.type === 'desk-demo-ready') {
+            ready = true; loading.hidden = true;
+            frame.contentDocument.addEventListener('pointerdown', pauseNavigation, true);
+            frame.contentDocument.addEventListener('keydown', pauseNavigation, true);
+            render();
+        }
         if (event.data?.type === 'desk-demo-guide-step' && Number.isInteger(event.data.step) && event.data.step >= 0 && event.data.step <= 3) {
             guideState = event.data;
+            if (!guideState.guiding) pauseNavigation();
             renderHint();
         }
         if (event.data?.type === 'desk-demo-guide-target' && dialog.open && (frame.clientWidth > viewport.clientWidth || frame.clientHeight > viewport.clientHeight)) {
@@ -67,8 +109,19 @@ export function initDeskDemo(translate, getLanguage) {
                 if (start - 12 < current || start + size + 12 > current + extent) return Math.max(0, start - (extent - size) / 2);
                 return current;
             };
-            viewport.scrollTo({ left: offset(viewport.scrollLeft, viewport.clientWidth, left, width), top: offset(viewport.scrollTop, viewport.clientHeight, top, height), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+            const key = `${event.data.session || 0}:${event.data.step}`;
+            if (lastNavigation === key || interactedStep === key) return;
+            pendingTarget = { key, left, top, width, height };
+            clearTimeout(navigationTimer);
+            navigationTimer = setTimeout(() => {
+                if (!pendingTarget || !dialog.open) return;
+                const target = pendingTarget;
+                pendingTarget = null;
+                lastNavigation = target.key;
+                viewport.scrollTo({ left: offset(viewport.scrollLeft, viewport.clientWidth, target.left, target.width), top: offset(viewport.scrollTop, viewport.clientHeight, target.top, target.height), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+            }, 80);
         }
+        if (event.data?.type === 'desk-demo-user-input') pauseNavigation(event.data);
         if (event.data?.type === 'desk-demo-close' && dialog.open) dialog.close();
     });
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

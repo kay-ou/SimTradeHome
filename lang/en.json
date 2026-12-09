@@ -422,6 +422,8 @@
     "deskMobileSave": "2/4 Save edits · Click Save inside the flashing box.",
     "deskMobileRun": "3/4 Run · Click Run inside the flashing box.",
     "deskMobileRunning": "3/4 Simulating · Results will move into view when complete.",
-    "deskMobileResult": "4/4 Results · Review return and drawdown, then scroll down for charts and records."
+    "deskMobileResult": "4/4 Results · Review return and drawdown, then scroll down for charts and records.",
+    "deskGuideSkip": "Skip guide",
+    "deskGuideRestart": "Replay guide"
   }
 }

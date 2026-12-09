@@ -423,6 +423,8 @@
     "deskMobileSave": "2/4 Änderungen speichern · Speichern im blinkenden Rahmen anklicken.",
     "deskMobileRun": "3/4 Simulation starten · Ausführen im blinkenden Rahmen anklicken.",
     "deskMobileRunning": "3/4 Simulation läuft · Ergebnisse werden danach automatisch angezeigt.",
-    "deskMobileResult": "4/4 Ergebnisse · Rendite und Drawdown prüfen; für Kurven und Trades nach unten scrollen."
+    "deskMobileResult": "4/4 Ergebnisse · Rendite und Drawdown prüfen; für Kurven und Trades nach unten scrollen.",
+    "deskGuideSkip": "Überspringen",
+    "deskGuideRestart": "Anleitung erneut"
   }
 }

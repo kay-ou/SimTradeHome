@@ -4,9 +4,10 @@ import 'monaco-editor/esm/vs/basic-languages/python/python.contribution.js';
 
 self.MonacoEnvironment = { getWorker: () => new Worker(new URL('./editor.worker.js', import.meta.url), { type: 'module' }) };
 
-export default function Editor({ value, onChange, onSave, dark, fontSize, guiding }) {
+export default function Editor({ value, onChange, onSave, dark, fontSize, guiding, strategy, guideSession }) {
     const container = useRef(null);
     const instance = useRef(null);
+    const revealed = useRef(null);
     const callbacks = useRef({ onChange, onSave });
     callbacks.current = { onChange, onSave };
     useEffect(() => {
@@ -30,12 +31,16 @@ export default function Editor({ value, onChange, onSave, dark, fontSize, guidin
             range: new monaco.Range(line, 1, line, 1),
             options: { isWholeLine: true, className: 'guide-parameter-line' }
         })));
-        if (lines.length) instance.current.revealLineInCenter(lines[0]);
+        const key = `${strategy}:${guideSession}`;
+        if (lines.length && revealed.current !== key) {
+            revealed.current = key;
+            instance.current.revealLineInCenter(lines[0]);
+        }
         const notify = () => container.current.dispatchEvent(new Event('desk-guide-layout', { bubbles: true }));
         const scroll = instance.current.onDidScrollChange(notify);
         const layout = instance.current.onDidLayoutChange(notify);
         notify();
         return () => { decorations.clear(); scroll.dispose(); layout.dispose(); };
-    }, [guiding, value]);
+    }, [guiding, value, strategy, guideSession]);
     return <div className="python-editor" ref={container} />;
 }

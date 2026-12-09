@@ -1,0 +1,177 @@
+import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+
+const sample = await readFile(new URL('../../demo/src/sample-strategy.txt', import.meta.url), 'utf8');
+
+async function openWorkspace(page) {
+    await page.goto('/');
+    await expect(page.locator('h1')).toBeVisible();
+    await page.locator('.product-preview').click();
+    const frame = page.frameLocator('#desk-frame');
+    await expect(frame.locator('.guide-step-0')).toBeVisible();
+    return frame;
+}
+
+async function visibleTarget(page, selector) {
+    let previous;
+    let settled = 0;
+    await expect.poll(() => page.locator('#desk-frame').evaluate((iframe, selector) => {
+        const viewport = document.querySelector('.desk-viewport');
+        const target = iframe.contentDocument.querySelector(selector);
+        if (!target) return false;
+        const bounds = target.getBoundingClientRect();
+        return { position: `${viewport.scrollLeft}:${viewport.scrollTop}`, visible: bounds.left >= viewport.scrollLeft - 1 && bounds.top >= viewport.scrollTop - 1 && bounds.right <= viewport.scrollLeft + viewport.clientWidth + 1 && bounds.bottom <= viewport.scrollTop + viewport.clientHeight + 1 };
+    }, selector).then(state => {
+        if (!state) return false;
+        settled = state.position === previous ? settled + 1 : 0;
+        previous = state.position;
+        return state.visible && settled >= 2;
+    })).toBe(true);
+}
+
+async function replaceSource(page, frame, source) {
+    await frame.locator('.monaco-editor').click();
+    await page.keyboard.press('Control+a');
+    await page.keyboard.insertText(source);
+}
+
+async function saveAndRun(frame) {
+    await expect(frame.locator('.guide-step-1')).toBeVisible();
+    await frame.locator('.demo-save').click();
+    await expect(frame.locator('.guide-step-2')).toBeVisible();
+    await frame.locator('.demo-run').click();
+    await expect(frame.locator('.guide-step-3')).toBeVisible();
+    await expect(frame.locator('.result-comparison')).toBeVisible();
+}
+
+test.beforeEach(async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
+    page.errors = errors;
+});
+test.afterEach(async ({ page }) => { expect(page.errors).toEqual([]); });
+
+test.describe('desktop', () => {
+    test.use({ viewport: { width: 1440, height: 1000 }, locale: 'en-US' });
+
+    test('invalid parameters explain the problem; runs compare with example and previous run', async ({ page }) => {
+        const frame = await openWorkspace(page);
+        await expect(frame.locator('.parameter-help')).toContainText('not executed');
+        await replaceSource(page, frame, sample.replace('short_window = 5', 'short_window = 61'));
+        await expect(frame.locator('.parameter-errors')).toContainText('short_window');
+        await expect(frame.locator('.demo-save')).toBeDisabled();
+        await expect(frame.locator('.demo-version')).toBeDisabled();
+        await expect(frame.locator('.demo-run')).toBeDisabled();
+        await replaceSource(page, frame, sample.replace('short_window = 5', 'short_window = 10'));
+        await expect(frame.locator('.parameter-errors')).toHaveCount(0);
+        await saveAndRun(frame);
+        const firstCells = await frame.locator('.result-comparison tbody tr').first().locator('td').allTextContents();
+        const [reference, current, delta] = firstCells.map(parseFloat);
+        expect(reference).not.toBe(current);
+        expect(Math.abs(current - reference - delta)).toBeLessThan(0.02);
+        await expect(frame.locator('.result-comparison')).toContainText('Example');
+        await replaceSource(page, frame, sample.replace('short_window = 5', 'short_window = 12'));
+        // A new edit after the first run can be saved and run independently of the completed tour.
+        await frame.locator('.demo-save').click();
+        await frame.locator('.demo-run').click();
+        await expect(frame.locator('.result-comparison')).toContainText('Previous');
+        const secondCells = await frame.locator('.result-comparison tbody tr').first().locator('td').allTextContents();
+        expect(parseFloat(secondCells[0])).toBe(current);
+    });
+
+    test('skip and replay preserve the strategy and restart the guide', async ({ page }) => {
+        const frame = await openWorkspace(page);
+        await frame.locator('.guide-skip').click();
+        await expect(frame.locator('.guide-frame')).toHaveCount(0);
+        await frame.locator('.guide-restart').click();
+        await expect(frame.locator('.guide-step-0')).toBeVisible();
+        await expect(frame.locator('.strategy-item.selected')).toHaveText('simple');
+    });
+});
+
+test.describe('mobile focus regression', () => {
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'zh-CN' });
+
+    test('first editor highlight does not take the view back while typing or when fonts finish', async ({ page }) => {
+        let release;
+        const fontGate = new Promise(resolve => { release = resolve; });
+        await page.route('**/fonts/*.ttf', async route => { await fontGate; await route.continue(); });
+        try {
+            const frame = await openWorkspace(page);
+            await visibleTarget(page, '.guide-frame');
+            await visibleTarget(page, '.guide-copy');
+            const line = frame.locator('.view-line').filter({ hasText: 'context.short_window' });
+            await line.getByText('5', { exact: true }).click();
+            await page.keyboard.press('Control+Home');
+            await page.keyboard.insertText('# note\n');
+            await expect.poll(() => frame.locator('.view-line').filter({ hasText: '# note' }).evaluate(element => {
+                const note = element.getBoundingClientRect();
+                const editor = document.querySelector('.python-editor').getBoundingClientRect();
+                return note.top >= editor.top - 1 && note.bottom <= editor.bottom + 1;
+            })).toBe(true);
+            await page.locator('.desk-viewport').evaluate(element => { element.scrollLeft = 0; });
+            await page.locator('.desk-mobile-hint').evaluate(element => { element.style.paddingBottom = '35px'; });
+            release();
+            await expect(page.locator('html')).toHaveClass(/fonts-ready/);
+            await page.waitForTimeout(700);
+            await expect.poll(() => frame.locator('.view-line').filter({ hasText: '# note' }).evaluate(element => {
+                const note = element.getBoundingClientRect();
+                const editor = document.querySelector('.python-editor').getBoundingClientRect();
+                return note.top >= editor.top - 1 && note.bottom <= editor.bottom + 1;
+            })).toBe(true);
+            expect(await page.locator('.desk-viewport').evaluate(element => element.scrollLeft)).toBe(0);
+            await page.locator('#restart-desk-guide').click();
+            await visibleTarget(page, '.guide-frame');
+            await visibleTarget(page, '.guide-copy');
+        } finally { release(); }
+    });
+});
+
+for (const profile of [
+    { name: 'narrow phone', viewport: { width: 320, height: 740 }, locale: 'en-US' },
+    { name: 'landscape phone', viewport: { width: 844, height: 390 }, locale: 'de-DE' }
+]) {
+    test.describe(profile.name, () => {
+        test.use({ viewport: profile.viewport, locale: profile.locale, isMobile: true, hasTouch: true });
+        test('four steps locate targets; mobile controls skip and replay without losing results', async ({ page }) => {
+            const frame = await openWorkspace(page);
+            await visibleTarget(page, '.guide-frame');
+            await visibleTarget(page, '.guide-copy');
+            const line = frame.locator('.view-line').filter({ hasText: 'context.short_window' });
+            await line.getByText('5', { exact: true }).click();
+            await page.keyboard.press('Home');
+            await page.keyboard.press('Shift+End');
+            await page.keyboard.insertText('context.short_window = 10');
+            await expect(frame.locator('.guide-step-1')).toBeVisible();
+            await visibleTarget(page, '.demo-save');
+            await visibleTarget(page, '.guide-copy');
+            await frame.locator('.demo-save').click();
+            await expect(frame.locator('.guide-step-2')).toBeVisible();
+            await visibleTarget(page, '.demo-run');
+            await frame.locator('.demo-run').click();
+            await expect(frame.locator('.guide-step-3')).toBeVisible();
+            await visibleTarget(page, '.guide-frame');
+            await visibleTarget(page, '.result-guide-message');
+            await expect(frame.locator('.result-comparison')).toBeVisible();
+            await page.locator('#skip-desk-guide').click();
+            await expect(frame.locator('.guide-frame')).toHaveCount(0);
+            await expect(frame.locator('.result-comparison')).toBeVisible();
+            await page.locator('#restart-desk-guide').click();
+            await expect(frame.locator('.guide-step-0')).toBeVisible();
+            await visibleTarget(page, '.guide-frame');
+            await expect(frame.locator('.result-comparison')).toBeVisible();
+        });
+    });
+}
+
+test('published artifact uses hashed entry and versioned workspace assets', async () => {
+    const html = await readFile('_site/index.html', 'utf8');
+    expect(html).toMatch(/src="js\/main-[^"]+\.js"/);
+    expect(html).toMatch(/data-src="demo\/desk\.html\?v=[a-f0-9]+"/);
+    const desk = await readFile('_site/demo/desk.html', 'utf8');
+    expect(desk).toMatch(/src="assets\/app\.js\?v=[a-f0-9]+"/);
+    expect(desk).toMatch(/href="style\.css\?v=[a-f0-9]+"/);
+    expect((await readFile('_site/CNAME', 'utf8')).trim()).toBe((await readFile('CNAME', 'utf8')).trim());
+});

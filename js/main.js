@@ -1,6 +1,6 @@
 import { resolveLanguage } from './language.mjs';
-import { initDeskDemo } from './desk-demo.mjs?v=mobile-guide-v2';
-import { initDeferredFonts } from './fonts.mjs?v=mobile-guide-v2';
+import { initDeskDemo } from './desk-demo.mjs?v=home-review-v3';
+import { initDeferredFonts } from './fonts.mjs?v=home-review-v3';
 
 initDeferredFonts();
 

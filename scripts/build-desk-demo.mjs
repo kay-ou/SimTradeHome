@@ -16,6 +16,7 @@ await mkdir('_site/demo', { recursive: true });
 await Promise.all(['css', 'js', 'lang', 'fonts', 'img'].map(path => cp(path, `_site/${path}`, { recursive: true })));
 await Promise.all([
     cp('index.html', '_site/index.html'),
+    cp('CNAME', '_site/CNAME'),
     writeFile('_site/demo/desk.html', deskHtml.replace(/src="assets\/app\.js(?:\?[^"]*)?"/, `src="assets/app.js?v=${deskVersion}"`).replace(/href="assets\/app\.css(?:\?[^"]*)?"/, `href="assets/app.css?v=${deskVersion}"`).replace(/href="style\.css(?:\?[^"]*)?"/, `href="style.css?v=${deskStyleVersion}"`)),
     cp('demo/style.css', '_site/demo/style.css'),
     cp('demo/assets', '_site/demo/assets', { recursive: true }),

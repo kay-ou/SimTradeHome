@@ -283,3 +283,12 @@ footer { padding-bottom: 32px; }
     #mobile-menu { background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(16px) saturate(115%); }
 }
 
+
+.desk-mobile-guide { display: none; }
+@media (max-width: 900px) {
+    .desk-mobile-guide { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .desk-mobile-guide .desk-mobile-hint { flex: 1; min-width: 0; margin-bottom: 0; }
+    .desk-guide-actions { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+    .desk-guide-actions button { padding: 5px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 11px; cursor: pointer; }
+    .desk-guide-actions button:disabled { opacity: .5; cursor: default; }
+}

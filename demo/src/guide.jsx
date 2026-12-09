@@ -41,5 +41,5 @@ export default function Guide({ step, text, scale, viewport }) {
     }, [step, scale, viewport]);
     useEffect(() => { if (bounds) document.querySelector('.app-desktop').dispatchEvent(new Event('desk-guide-layout', { bubbles: true })); }, [bounds, text]);
     const copyWidth = Math.min(step === 0 || step === 3 ? 320 : 280, viewport ? Math.max(0, (viewport.width - 24) / scale) : 320);
-    return bounds ? <div className={`guide-frame guide-step-${step}`} style={{ ...bounds, '--guide-copy-width': `${copyWidth}px` }}><span className="guide-copy" role="status">{text}</span></div> : null;
+    return bounds ? <div className={`guide-frame guide-step-${step}`} style={{ ...bounds, '--guide-copy-width': `${copyWidth}px` }}>{step !== 3 ? <span className="guide-copy" role="status">{text}</span> : null}</div> : null;
 }
