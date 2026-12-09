@@ -425,6 +425,8 @@
     "deskMobileRunning": "3/4 Simulation läuft · Ergebnisse werden danach automatisch angezeigt.",
     "deskMobileResult": "4/4 Ergebnisse · Rendite und Drawdown prüfen; für Kurven und Trades nach unten scrollen.",
     "deskGuideSkip": "Überspringen",
-    "deskGuideRestart": "Anleitung erneut"
+    "deskGuideRestart": "Anleitung erneut",
+    "deskFinishInput": "Eingabe fertig",
+    "deskMobileEditing": "Eingabe aktiv · Danach Eingabe fertig antippen und die Änderungen speichern."
   }
 }

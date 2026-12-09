@@ -4,12 +4,12 @@ import 'monaco-editor/esm/vs/basic-languages/python/python.contribution.js';
 
 self.MonacoEnvironment = { getWorker: () => new Worker(new URL('./editor.worker.js', import.meta.url), { type: 'module' }) };
 
-export default function Editor({ value, onChange, onSave, dark, fontSize, guiding, strategy, guideSession }) {
+export default function Editor({ value, onChange, onSave, onEditingChange, dark, fontSize, guiding, strategy, guideSession }) {
     const container = useRef(null);
     const instance = useRef(null);
     const revealed = useRef(null);
-    const callbacks = useRef({ onChange, onSave });
-    callbacks.current = { onChange, onSave };
+    const callbacks = useRef({ onChange, onSave, onEditingChange });
+    callbacks.current = { onChange, onSave, onEditingChange };
     useEffect(() => {
         const editor = monaco.editor.create(container.current, {
             value, language: 'python', theme: dark ? 'vs-dark' : 'vs-light', fontSize,
@@ -17,9 +17,21 @@ export default function Editor({ value, onChange, onSave, dark, fontSize, guidin
             wordWrap: 'on', scrollbar: { verticalScrollbarSize: 6, horizontalScrollbarSize: 6, useShadows: false }
         });
         instance.current = editor;
+        const reportCaret = () => {
+            const position = editor.getScrolledVisiblePosition(editor.getPosition());
+            const bounds = container.current.getBoundingClientRect();
+            const ratio = bounds.width / container.current.clientWidth;
+            const visible = position && position.top >= 0 && position.top + position.height <= editor.getLayoutInfo().height;
+            container.current.dispatchEvent(new CustomEvent('desk-editor-caret', { bubbles: true, detail: visible ? { left: bounds.left + position.left * ratio, top: bounds.top + position.top * ratio, width: 8 * ratio, height: position.height * ratio } : null }));
+        };
         const listener = editor.onDidChangeModelContent(event => { if (!event.isFlush) callbacks.current.onChange(editor.getValue()); });
+        const focus = editor.onDidFocusEditorText(() => { callbacks.current.onEditingChange(true); reportCaret(); });
+        const blur = editor.onDidBlurEditorText(() => callbacks.current.onEditingChange(false));
+        const cursor = editor.onDidChangeCursorPosition(reportCaret);
+        const caretScroll = editor.onDidScrollChange(reportCaret);
+        const caretLayout = editor.onDidLayoutChange(reportCaret);
         editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => callbacks.current.onSave());
-        return () => { listener.dispose(); editor.getModel()?.dispose(); editor.dispose(); };
+        return () => { listener.dispose(); focus.dispose(); blur.dispose(); cursor.dispose(); caretScroll.dispose(); caretLayout.dispose(); editor.getModel()?.dispose(); editor.dispose(); };
     }, []);
     useEffect(() => { if (instance.current && instance.current.getValue() !== value) instance.current.setValue(value); }, [value]);
     useEffect(() => { monaco.editor.setTheme(dark ? 'vs-dark' : 'vs-light'); }, [dark]);

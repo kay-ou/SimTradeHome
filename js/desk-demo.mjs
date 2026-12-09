@@ -9,6 +9,29 @@ export function initDeskDemo(translate, getLanguage) {
     const mobileHint = dialog.querySelector('.desk-mobile-hint');
     const skipGuide = document.getElementById('skip-desk-guide');
     const restartGuide = document.getElementById('restart-desk-guide');
+    const finishInput = document.getElementById('finish-desk-input');
+    let inputFocused = false;
+    let inputDocument;
+    let inputPosition;
+    let caret;
+    let caretFrame;
+    let pointerStart;
+    let panning = false;
+    const captureInputPosition = () => { inputPosition = { left: viewport.scrollLeft, top: viewport.scrollTop }; };
+    const keepCaretVisible = () => {
+        cancelAnimationFrame(caretFrame);
+        if (!inputFocused || !caret || panning || !inputPosition) return;
+        caretFrame = requestAnimationFrame(() => {
+            if (!inputFocused || !caret || panning) return;
+            const align = (current, extent, start, size) => {
+                if (start < current + 12) return Math.max(0, start - 12);
+                if (start + size > current + extent - 12) return Math.max(0, start + size - extent + 12);
+                return current;
+            };
+            inputPosition = { left: align(inputPosition.left, viewport.clientWidth, caret.left, caret.width), top: align(inputPosition.top, viewport.clientHeight, caret.top, caret.height) };
+            viewport.scrollTo({ ...inputPosition, behavior: 'instant' });
+        });
+    };
     let guideState;
     let lastNavigation;
     let interactedStep;
@@ -24,6 +47,28 @@ export function initDeskDemo(translate, getLanguage) {
         cancelNavigation();
         viewport.scrollTo({ left: viewport.scrollLeft, top: viewport.scrollTop, behavior: 'instant' });
     };
+    const offset = (current, extent, start, size) => {
+        if (size + 24 >= extent) return Math.max(0, start - 12);
+        if (start - 12 < current || start + size + 12 > current + extent) return Math.max(0, start - (extent - size) / 2);
+        return current;
+    };
+    const scheduleNavigation = () => {
+        clearTimeout(navigationTimer);
+        if (inputFocused) return;
+        navigationTimer = setTimeout(() => {
+            if (!pendingTarget || !dialog.open || inputFocused) return;
+            const target = pendingTarget;
+            pendingTarget = null;
+            lastNavigation = target.key;
+            viewport.scrollTo({ left: offset(viewport.scrollLeft, viewport.clientWidth, target.left, target.width), top: offset(viewport.scrollTop, viewport.clientHeight, target.top, target.height), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        }, 80);
+    };
+    const editable = element => element?.matches('input, textarea, select, [contenteditable="true"], [role="textbox"]');
+    const refreshInputFocus = () => {
+        inputFocused = Boolean(inputDocument?.hasFocus() && editable(inputDocument.activeElement));
+        renderHint();
+        if (!inputFocused) scheduleNavigation();
+    };
     viewport.addEventListener('pointerdown', pauseNavigation);
     let loaded = false;
     let ready = false;
@@ -31,16 +76,18 @@ export function initDeskDemo(translate, getLanguage) {
         if (revealGuide) { lastNavigation = undefined; interactedStep = undefined; }
         if (ready) frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'configure', language: getLanguage(), theme: document.documentElement.dataset.theme, revealGuide, guideViewport: { left: viewport.scrollLeft, top: viewport.scrollTop, width: viewport.clientWidth, height: viewport.clientHeight } }, location.origin);
     };
-    viewport.addEventListener('scroll', () => configure(false), { passive: true });
+    viewport.addEventListener('scroll', () => { if (panning) captureInputPosition(); configure(false); }, { passive: true });
     let viewportWidth = 0;
     new ResizeObserver(() => {
         const rotated = viewportWidth > 0 && viewportWidth !== viewport.clientWidth;
         viewportWidth = viewport.clientWidth;
         configure(rotated);
+        keepCaretVisible();
     }).observe(viewport);
     const renderHint = () => {
-        const key = guideState && (guideState.guiding || guideState.step === 3) ? (guideState.running ? 'deskMobileRunning' : ['deskMobileEdit', 'deskMobileSave', 'deskMobileRun', 'deskMobileResult'][guideState.step]) : 'deskPan';
+        const key = inputFocused ? 'deskMobileEditing' : guideState && (guideState.guiding || guideState.step === 3) ? (guideState.running ? 'deskMobileRunning' : ['deskMobileEdit', 'deskMobileSave', 'deskMobileRun', 'deskMobileResult'][guideState.step]) : 'deskPan';
         mobileHint.textContent = translate(`home.${key}`) || translate('home.deskPan') || 'Swipe to explore the workspace.';
+        finishInput.disabled = !inputFocused;
         skipGuide.disabled = !guideState?.guiding;
         restartGuide.disabled = Boolean(guideState?.running);
     };
@@ -74,7 +121,14 @@ export function initDeskDemo(translate, getLanguage) {
         configure(true);
     }));
     document.getElementById('close-desk').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', cancelNavigation);
+    dialog.addEventListener('close', () => { inputFocused = false; cancelAnimationFrame(caretFrame); cancelNavigation(); renderHint(); });
+    finishInput.addEventListener('click', () => {
+        cancelNavigation();
+        inputDocument?.activeElement?.blur();
+        inputFocused = false;
+        renderHint();
+        scheduleNavigation();
+    });
     skipGuide.addEventListener('click', () => {
         pauseNavigation();
         if (ready) frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'skip-guide' }, location.origin);
@@ -92,8 +146,27 @@ export function initDeskDemo(translate, getLanguage) {
         if (event.source !== frame.contentWindow || event.origin !== location.origin) return;
         if (event.data?.type === 'desk-demo-ready') {
             ready = true; loading.hidden = true;
-            frame.contentDocument.addEventListener('pointerdown', pauseNavigation, true);
-            frame.contentDocument.addEventListener('keydown', pauseNavigation, true);
+            inputDocument = frame.contentDocument;
+            inputDocument.addEventListener('focusin', event => {
+                if (editable(event.target)) {
+                    inputFocused = true;
+                    if (!event.target.closest('.python-editor')) caret = event.target.getBoundingClientRect();
+                    pauseNavigation(); renderHint(); keepCaretVisible();
+                }
+            }, true);
+            inputDocument.addEventListener('focusout', () => setTimeout(refreshInputFocus, 0), true);
+            inputDocument.addEventListener('desk-editor-caret', event => { caret = event.detail; keepCaretVisible(); });
+            inputDocument.addEventListener('pointerdown', event => {
+                captureInputPosition(); panning = false; pointerStart = { x: event.clientX, y: event.clientY };
+                pauseNavigation(event);
+            }, true);
+            inputDocument.addEventListener('pointermove', event => {
+                if (pointerStart && (Math.abs(event.clientX - pointerStart.x) > 8 || Math.abs(event.clientY - pointerStart.y) > 8)) panning = true;
+            }, true);
+            const endPointer = () => { if (panning) captureInputPosition(); pointerStart = null; panning = false; };
+            inputDocument.addEventListener('pointerup', endPointer, true);
+            inputDocument.addEventListener('pointercancel', endPointer, true);
+            inputDocument.addEventListener('keydown', event => { captureInputPosition(); pauseNavigation(event); }, true);
             render();
         }
         if (event.data?.type === 'desk-demo-guide-step' && Number.isInteger(event.data.step) && event.data.step >= 0 && event.data.step <= 3) {
@@ -104,22 +177,10 @@ export function initDeskDemo(translate, getLanguage) {
         if (event.data?.type === 'desk-demo-guide-target' && dialog.open && (frame.clientWidth > viewport.clientWidth || frame.clientHeight > viewport.clientHeight)) {
             const { left, top, width, height } = event.data;
             if (![left, top, width, height].every(Number.isFinite)) return;
-            const offset = (current, extent, start, size) => {
-                if (size + 24 >= extent) return Math.max(0, start - 12);
-                if (start - 12 < current || start + size + 12 > current + extent) return Math.max(0, start - (extent - size) / 2);
-                return current;
-            };
             const key = `${event.data.session || 0}:${event.data.step}`;
             if (lastNavigation === key || interactedStep === key) return;
             pendingTarget = { key, left, top, width, height };
-            clearTimeout(navigationTimer);
-            navigationTimer = setTimeout(() => {
-                if (!pendingTarget || !dialog.open) return;
-                const target = pendingTarget;
-                pendingTarget = null;
-                lastNavigation = target.key;
-                viewport.scrollTo({ left: offset(viewport.scrollLeft, viewport.clientWidth, target.left, target.width), top: offset(viewport.scrollTop, viewport.clientHeight, target.top, target.height), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-            }, 80);
+            scheduleNavigation();
         }
         if (event.data?.type === 'desk-demo-user-input') pauseNavigation(event.data);
         if (event.data?.type === 'desk-demo-close' && dialog.open) dialog.close();

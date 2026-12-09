@@ -424,6 +424,8 @@
     "deskMobileRunning": "3/4 Simulating · Results will move into view when complete.",
     "deskMobileResult": "4/4 Results · Review return and drawdown, then scroll down for charts and records.",
     "deskGuideSkip": "Skip guide",
-    "deskGuideRestart": "Replay guide"
+    "deskGuideRestart": "Replay guide",
+    "deskFinishInput": "Done editing",
+    "deskMobileEditing": "Editing · When finished, tap Done editing, then save your changes."
   }
 }

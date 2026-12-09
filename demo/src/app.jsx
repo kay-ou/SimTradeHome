@@ -71,6 +71,7 @@ function DeskDemo() {
     const [sources, setSources] = useState(sampleSources);
     const [source, setSource] = useState(sampleSource);
     const [dirty, setDirty] = useState(false);
+    const [editing, setEditing] = useState(false);
     const [fontSize, setFontSize] = useState(13);
     const [start, setStart] = useState(dayjs('2023-01-01'));
     const [end, setEnd] = useState(dayjs('2025-12-31'));
@@ -238,7 +239,7 @@ function DeskDemo() {
     }, []);
     useEffect(() => { document.documentElement.lang = language; dayjs.locale(language === 'zh' ? 'zh-cn' : language); }, [language]);
     useEffect(() => {
-        if (!guiding || running || step === 3 || validation.errors.length) return;
+        if (!guiding || running || step === 3 || validation.errors.length || (editing && matchMedia('(pointer: coarse)').matches)) return;
         const before = readDemoParameters(selected, sources[selected]);
         const after = readDemoParameters(selected, source);
         const changed = after.window !== before.window || after.shortWindow !== before.shortWindow;
@@ -247,7 +248,7 @@ function DeskDemo() {
             const timer = setTimeout(() => setStep(1), 600);
             return () => clearTimeout(timer);
         }
-    }, [source, sources, selected, guiding, running, step, validation]);
+    }, [source, sources, selected, guiding, running, step, validation, editing]);
     useEffect(() => { revealGuide(); }, [step, guiding, scale, selected, guideSession]);
     useEffect(() => { post({ type: 'desk-demo-guide-step', step, session: guideSession, guiding, running }); }, [step, guideSession, guiding, running]);
     useEffect(() => { logLines.current?.scrollTo({ top: logLines.current.scrollHeight }); }, [logs, logTab]);
@@ -293,7 +294,7 @@ function DeskDemo() {
                 <div className="center-pane" hidden={!panels.editor && !panels.log} style={{ gridTemplateRows: `${panels.editor ? (panels.log ? '75%' : '100%') : '0px'} ${panels.log ? '1fr' : '0px'}` }}>
                     <section className="editor-panel" hidden={!panels.editor}><div className="editor-toolbar"><Space size={8}><strong>{selected}</strong><span className="secondary">backtest.py</span><Button type="text" size="small" icon={<PlusOutlined />} disabled>live.py</Button>{dirty ? <Tag color="orange">{t('editor.unsaved')}</Tag> : null}</Space><Space size={8}><label>{t('editor.fontSize')} <InputNumber size="small" min={10} max={24} value={fontSize} style={{ width: 48 }} onChange={value => value && setFontSize(value)} /></label><Button className="demo-version" disabled={validation.errors.length > 0} size="small" icon={<TagOutlined />} onClick={() => { interact(0); setName(''); setModal('version'); }}>{t('version.btn.create')}</Button><Button className="demo-save" disabled={validation.errors.length > 0} size="small" type={dirty ? 'primary' : 'default'} icon={<SaveOutlined />} onClick={() => { interact(0); save(); }}>{t('editor.btn.save')}</Button></Space></div>
                     <div className="parameter-help"><p>{demoText(selected === '5mv' || selected === 'random' ? 'parameterHelpMA' : 'parameterHelp')}</p>{validation.errors.length ? <ul className="parameter-errors" role="alert">{validation.errors.map((error, index) => <li key={index}>{demoText(error.key).replace('{name}', error.name || '')}</li>)}</ul> : dirty && JSON.stringify(validation.parameters) === JSON.stringify(readDemoParameters(selected, sources[selected])) ? <p className="parameter-note" role="status">{demoText('parameterUnchanged')}</p> : null}</div>
-                    <Suspense fallback={<div className="loading-editor"><Spin size="small" /></div>}><Editor strategy={selected} guideSession={guideSession} value={localizeComments(source, language)} dark={dark} fontSize={fontSize} guiding={guiding && step === 0} onSave={() => { interact(0); save(); }} onChange={value => {
+                    <Suspense fallback={<div className="loading-editor"><Spin size="small" /></div>}><Editor onEditingChange={setEditing} strategy={selected} guideSession={guideSession} value={localizeComments(source, language)} dark={dark} fontSize={fontSize} guiding={guiding && step === 0} onSave={() => { interact(0); save(); }} onChange={value => {
                         interact(0);
                         const updated = localizeComments(value, 'zh');
                         setSource(updated); setDirty(true);

@@ -424,6 +424,8 @@
     "deskMobileRunning": "3/4 正在模拟 · 完成后将自动移到结果区。",
     "deskMobileResult": "4/4 查看结果 · 先看收益与回撤，向下滑动查看曲线和记录。",
     "deskGuideSkip": "跳过引导",
-    "deskGuideRestart": "重看引导"
+    "deskGuideRestart": "重看引导",
+    "deskFinishInput": "完成输入",
+    "deskMobileEditing": "正在输入 · 输入结束后点击「完成输入」，再保存修改。"
   }
 }

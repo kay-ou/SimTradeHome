@@ -3,10 +3,11 @@ import { readFile } from 'node:fs/promises';
 
 const sample = await readFile(new URL('../../demo/src/sample-strategy.txt', import.meta.url), 'utf8');
 
-async function openWorkspace(page) {
+async function openWorkspace(page, touch = false) {
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
-    await page.locator('.product-preview').click();
+    if (touch) await page.locator('.product-preview').tap();
+    else await page.locator('.product-preview').click();
     const frame = page.frameLocator('#desk-frame');
     await expect(frame.locator('.guide-step-0')).toBeVisible();
     return frame;
@@ -94,16 +95,48 @@ test.describe('desktop', () => {
 test.describe('mobile focus regression', () => {
     test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'zh-CN' });
 
+    test('touch focus keeps the viewport and editing waits for Done editing', async ({ page }) => {
+        const frame = await openWorkspace(page, true);
+        await visibleTarget(page, '.guide-frame');
+        await visibleTarget(page, '.guide-copy');
+        const before = await page.locator('.desk-viewport').evaluate(element => element.scrollLeft);
+        const line = frame.locator('.view-line').filter({ hasText: 'context.short_window' });
+        await line.getByText('5', { exact: true }).tap();
+        await page.waitForTimeout(300);
+        expect(await page.locator('.desk-viewport').evaluate(element => element.scrollLeft)).toBe(before);
+        await page.keyboard.press('Home');
+        await page.keyboard.press('Shift+End');
+        await page.keyboard.insertText('context.short_window = 10');
+        const editingPosition = await page.locator('.desk-viewport').evaluate(element => element.scrollLeft);
+        await page.waitForTimeout(900);
+        await expect(frame.locator('.app-desktop')).toHaveAttribute('data-step', '0');
+        expect(await page.locator('.desk-viewport').evaluate(element => element.scrollLeft)).toBe(editingPosition);
+        await expect(page.locator('#finish-desk-input')).toBeEnabled();
+        // Simulate the smaller viewport available when the software keyboard opens.
+        await page.setViewportSize({ width: 390, height: 420 });
+        await expect.poll(() => line.getByText('10', { exact: true }).evaluate(element => {
+            const bounds = element.getBoundingClientRect();
+            const viewport = parent.document.querySelector('.desk-viewport');
+            return bounds.top >= viewport.scrollTop - 1 && bounds.bottom <= viewport.scrollTop + viewport.clientHeight + 1;
+        })).toBe(true);
+        await expect(frame.locator('.app-desktop')).toHaveAttribute('data-step', '0');
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.locator('#finish-desk-input').tap();
+        await expect(frame.locator('.guide-step-1')).toBeVisible();
+        await visibleTarget(page, '.demo-save');
+    });
+
+
     test('first editor highlight does not take the view back while typing or when fonts finish', async ({ page }) => {
         let release;
         const fontGate = new Promise(resolve => { release = resolve; });
         await page.route('**/fonts/*.ttf', async route => { await fontGate; await route.continue(); });
         try {
-            const frame = await openWorkspace(page);
+            const frame = await openWorkspace(page, true);
             await visibleTarget(page, '.guide-frame');
             await visibleTarget(page, '.guide-copy');
             const line = frame.locator('.view-line').filter({ hasText: 'context.short_window' });
-            await line.getByText('5', { exact: true }).click();
+            await line.getByText('5', { exact: true }).tap();
             await page.keyboard.press('Control+Home');
             await page.keyboard.insertText('# note\n');
             await expect.poll(() => frame.locator('.view-line').filter({ hasText: '# note' }).evaluate(element => {
@@ -136,14 +169,17 @@ for (const profile of [
     test.describe(profile.name, () => {
         test.use({ viewport: profile.viewport, locale: profile.locale, isMobile: true, hasTouch: true });
         test('four steps locate targets; mobile controls skip and replay without losing results', async ({ page }) => {
-            const frame = await openWorkspace(page);
+            const frame = await openWorkspace(page, true);
             await visibleTarget(page, '.guide-frame');
             await visibleTarget(page, '.guide-copy');
             const line = frame.locator('.view-line').filter({ hasText: 'context.short_window' });
-            await line.getByText('5', { exact: true }).click();
+            await line.getByText('5', { exact: true }).tap();
             await page.keyboard.press('Home');
             await page.keyboard.press('Shift+End');
             await page.keyboard.insertText('context.short_window = 10');
+            await page.waitForTimeout(800);
+            await expect(frame.locator('.app-desktop')).toHaveAttribute('data-step', '0');
+            await page.locator('#finish-desk-input').tap();
             await expect(frame.locator('.guide-step-1')).toBeVisible();
             await visibleTarget(page, '.demo-save');
             await visibleTarget(page, '.guide-copy');
