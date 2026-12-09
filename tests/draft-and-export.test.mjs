@@ -4,7 +4,7 @@ import { readDemoDraft, writeDemoDraft } from '../demo/src/draft.mjs';
 import { exportDemoCSV, simulateDeskRun, snapshotSettings } from '../demo/src/model.mjs';
 
 const code = 'context.short_window = 5\ncontext.long_window = 20';
-const draft = { selected: 'simple', sources: { simple: code }, source: code.replace('= 5', '= 10'), strategyReady: true, start: '2023-01-01', end: '2025-12-31', capital: 250000, benchmark: '000905.SS', frequency: '1d', broker: 'auto' };
+const draft = { selected: 'simple', sources: { simple: code }, source: code.replace('= 5', '= 10'), start: '2023-01-01', end: '2025-12-31', capital: 250000, benchmark: '000905.SS', frequency: '1d', broker: 'auto' };
 
 test('drafts restore unsaved code separately from the saved strategy and retain run settings', () => {
     let value;

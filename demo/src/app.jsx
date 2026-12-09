@@ -30,7 +30,7 @@ function DeskDemo() {
     const [dark, setDark] = useState(query.get('theme') === 'dark');
     const [scale, setScale] = useState(innerWidth / 1280);
     const [compact, setCompact] = useState(query.get('view') === 'compact');
-    const [strategyReady, setStrategyReady] = useState(Boolean(draft?.strategyReady));
+    const [strategyReady, setStrategyReady] = useState(false);
     const [charts, setCharts] = useState(false);
     const [selected, setSelected] = useState(draft?.selected || 'simple');
     const [sources, setSources] = useState(draft?.sources || sampleSources);
@@ -182,6 +182,10 @@ function DeskDemo() {
             if (['en', 'zh', 'de'].includes(data.language)) setLanguage(data.language);
             setDark(data.theme === 'dark');
             if (data.view && (data.view === 'compact') !== compact) { setCompact(data.view === 'compact'); setEditing(false); }
+            if (data.view === 'compact' && (!compact || data.startAtStrategy)) {
+                setStrategyReady(false); setStep(0); setEditing(false); setPendingSwitch(null); setModal(null); setDataOpen(false);
+                setGuideSession(current => current + 1);
+            }
             if (data.guideViewport) setGuideViewport(data.guideViewport);
             if (data.revealGuide) requestAnimationFrame(() => handlers.current.revealGuide(true));
         },
@@ -232,7 +236,7 @@ function DeskDemo() {
             return () => clearTimeout(timer);
         }
     }, [source, sources, selected, guiding, running, step, validation, editing, compact, strategyReady, pendingSwitch]);
-    useEffect(() => { setStorageReady(writeDemoDraft({ selected, sources, source, strategyReady, start: start?.format('YYYY-MM-DD') || null, end: end?.format('YYYY-MM-DD') || null, capital, frequency, benchmark, broker })); }, [selected, sources, source, strategyReady, start, end, capital, frequency, benchmark, broker]);
+    useEffect(() => { setStorageReady(writeDemoDraft({ selected, sources, source, start: start?.format('YYYY-MM-DD') || null, end: end?.format('YYYY-MM-DD') || null, capital, frequency, benchmark, broker })); }, [selected, sources, source, start, end, capital, frequency, benchmark, broker]);
     useEffect(() => { requestAnimationFrame(() => handlers.current.revealGuide()); }, [step, guiding, scale, selected, guideSession, compact, strategyReady]);
     useEffect(() => { post({ type: 'desk-demo-guide-step', step, session: guideSession, guiding, running, choosing: compact && !strategyReady }); }, [step, guideSession, guiding, running, compact, strategyReady]);
     useEffect(() => { logLines.current?.scrollTo({ top: logLines.current.scrollHeight }); }, [logs, logTab]);

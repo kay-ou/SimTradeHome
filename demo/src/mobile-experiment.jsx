@@ -24,17 +24,18 @@ export default function MobileExperiment({ onReady, draftMessage, strategyReady,
         return () => observer.disconnect();
     }, [onReady]);
     const names = selected === '5mv' || selected === 'random' ? ['ma_period'] : ['short_window', 'long_window'];
+    const activeTab = strategyReady ? tab : 0;
     const highlight = target => guiding && !running && step === target ? ' mobile-guide-target' : '';
     return <main ref={root} className={`mobile-experiment ${dark ? 'dark' : ''}`} data-step={step} data-guiding={guiding}>
-        <nav className="experiment-tabs" aria-label={text('experimentSteps')}>{['strategyTab', 'parametersTab', 'runTab', 'resultsTab'].map((key, index) => <button type="button" key={key} disabled={!strategyReady && index > 0} aria-current={tab === index ? 'step' : undefined} onClick={() => setTab(index)}>{index + 1}. {text(key)}</button>)}</nav>
+        <nav className="experiment-tabs" aria-label={text('experimentSteps')}>{['strategyTab', 'parametersTab', 'runTab', 'resultsTab'].map((key, index) => <button type="button" key={key} disabled={!strategyReady && index > 0} aria-current={activeTab === index ? 'step' : undefined} onClick={() => setTab(index)}>{index + 1}. {text(key)}</button>)}</nav>
         <p className="experiment-note">{text('mobileIntro')}</p>
-        <section hidden={tab !== 0}>
+        <section hidden={activeTab !== 0}>
             <h2 className="strategy-heading">{text('chooseStrategy')}</h2>
             <div className={`strategy-choices${!strategyReady ? highlight(0) : ''}`} role="group" aria-label={t('strategy.title')}>{Object.keys(sources).map(strategy => <button type="button" key={strategy} disabled={running} className={`strategy-choice${selected === strategy ? ' selected' : ''}`} aria-pressed={selected === strategy} onClick={() => { if (strategy !== selected) onStrategy(strategy); }}><strong>{text(`strategy.${strategy === '5mv' ? 'price' : strategy === 'random' ? 'half' : 'dual'}.title`)}</strong><span>{strategy}</span></button>)}</div>
             <StrategyDescription strategy={selected} text={text} />
             <button className="experiment-primary strategy-continue" disabled={running} onClick={() => { onConfirmStrategy(); setTab(1); }}>{text('continueParameters')}</button>
         </section>
-        <section hidden={tab !== 1}>
+        <section hidden={activeTab !== 1}>
             <p className="experiment-note" role="status">{draftMessage}</p>
             <p className="selected-strategy">{text('selectedStrategy')}: {text(`strategy.${selected === '5mv' ? 'price' : selected === 'random' ? 'half' : 'dual'}.title`)} · {selected}</p>
             <div className={`mobile-parameters${highlight(0)}`}>
@@ -46,7 +47,7 @@ export default function MobileExperiment({ onReady, draftMessage, strategyReady,
             {!dirty ? <button className="experiment-secondary" onClick={() => setTab(2)}>{text('goRun')}</button> : null}
             <details className="result-details"><summary>{text('readonlyCode')}</summary><pre className="experiment-code">{localizeComments(source, language)}</pre></details>
         </section>
-        <section hidden={tab !== 2}>
+        <section hidden={activeTab !== 2}>
             <label className="experiment-field">{t('run.startDate')}<input type="date" value={start?.format('YYYY-MM-DD') || ''} max={end?.format('YYYY-MM-DD')} disabled={running} onChange={event => setStart(event.target.value)} /></label>
             <label className="experiment-field">{t('run.endDate')}<input type="date" value={end?.format('YYYY-MM-DD') || ''} min={start?.format('YYYY-MM-DD')} disabled={running} onChange={event => setEnd(event.target.value)} /></label>
             <p className="setting-help">{text('dateHelp')}</p>
@@ -60,7 +61,7 @@ export default function MobileExperiment({ onReady, draftMessage, strategyReady,
             <button className={`experiment-primary demo-run${highlight(2)}`} disabled={running || dirty || validation.errors.length > 0} onClick={() => run()}>{running ? `${text('deskRunning')} ${progress}%` : t('run.btn.run')}</button>
             {running ? <button className="experiment-secondary" onClick={cancel}>{t('run.btn.cancel')}</button> : null}
         </section>
-        <section className="result-panel" hidden={tab !== 3} aria-busy={running}>
+        <section className="result-panel" hidden={activeTab !== 3} aria-busy={running}>
             <p className="selected-strategy">{text('selectedStrategy')}: {text(`strategy.${result.strategy === '5mv' ? 'price' : result.strategy === 'random' ? 'half' : 'dual'}.title`)} · {result.strategy}</p>
             <p className="result-status" role="status">{text(running ? 'deskRunning' : resultState)}</p>
             <p>{result.start} → {result.end} · {text('deskData')}</p>

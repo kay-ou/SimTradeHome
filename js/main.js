@@ -1,6 +1,6 @@
 import { resolveLanguage } from './language.mjs';
-import { initDeskDemo } from './desk-demo.mjs?v=research-flow-v9';
-import { initDeferredFonts } from './fonts.mjs?v=research-flow-v9';
+import { initDeskDemo } from './desk-demo.mjs?v=strategy-start-v11';
+import { initDeferredFonts } from './fonts.mjs?v=strategy-start-v11';
 
 initDeferredFonts();
 
@@ -13,6 +13,8 @@ const languageCache = new Map();
 let languageRequest = 0;
 let copied = false;
 mobileMenu.inert = mobileMenu.hidden;
+let menuOpen = false;
+let menuAnimation;
 
 function getTranslation(key) {
     return key.split('.').reduce((value, part) => value?.[part], translations);
@@ -20,18 +22,31 @@ function getTranslation(key) {
 const renderDeskDemo = initDeskDemo(getTranslation, () => currentLanguage);
 
 function setMenu(open) {
-    mobileMenu.hidden = !open;
+    const changed = menuOpen !== open;
+    menuOpen = open;
     mobileMenu.inert = !open;
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', getTranslation(open ? 'home.closeMenu' : 'home.openMenu') || (open ? 'Close menu' : 'Open menu'));
+    if (!changed) return;
+    const current = mobileMenu.hidden ? { opacity: 0, transform: 'translateY(-6px)' } : { opacity: getComputedStyle(mobileMenu).opacity, transform: getComputedStyle(mobileMenu).transform };
+    menuAnimation?.cancel();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !mobileMenu.animate) { mobileMenu.hidden = !open; return; }
+    mobileMenu.hidden = false;
+    const animation = mobileMenu.animate([current, { opacity: open ? 1 : 0, transform: open ? 'translateY(0)' : 'translateY(-6px)' }], { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' });
+    menuAnimation = animation;
+    animation.finished.then(() => {
+        if (menuAnimation !== animation) return;
+        mobileMenu.hidden = !menuOpen;
+        animation.cancel(); menuAnimation = undefined;
+    }).catch(() => {});
 }
-menuToggle.addEventListener('click', () => setMenu(mobileMenu.hidden));
+menuToggle.addEventListener('click', () => setMenu(!menuOpen));
 mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 document.addEventListener('click', event => {
-    if (!mobileMenu.hidden && !event.target.closest('#navbar')) setMenu(false);
+    if (menuOpen && !event.target.closest('#navbar')) setMenu(false);
 });
 document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !mobileMenu.hidden) {
+    if (event.key === 'Escape' && menuOpen) {
         setMenu(false);
         menuToggle.focus();
     }
@@ -73,7 +88,7 @@ async function changeLanguage(lang, savePreference = false) {
         document.querySelector('meta[name="description"]').content = getTranslation('home.heroDescription');
         copyButton.setAttribute('aria-label', getTranslation('home.copyCommand'));
         renderDeskDemo();
-        setMenu(!mobileMenu.hidden);
+        setMenu(menuOpen);
         if (copied) {
             copyButton.textContent = getTranslation('home.copied');
             document.getElementById('copy-status').textContent = getTranslation('home.copySuccess');

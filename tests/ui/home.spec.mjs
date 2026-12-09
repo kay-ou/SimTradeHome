@@ -141,6 +141,8 @@ test.describe('desktop', () => {
         await expect(frame.locator('.multi-panel')).toHaveCount(0);
         await page.screenshot({ path: '/tmp/simtrade-workspace-without-combination.png' });
         await page.locator('#change-desk-view').click();
+        await expect(frame.locator('.strategy-choices')).toBeVisible();
+        await frame.locator('.strategy-continue').click();
         await expect(frame.locator('.mobile-parameters')).toBeVisible();
     });
 
@@ -156,6 +158,7 @@ test.describe('desktop', () => {
         await frame.locator('.strategy-item').filter({ hasText: '5mv' }).click();
         await expect(frame.getByRole('button', { name: 'Save and switch', exact: true })).toBeDisabled();
         await frame.getByRole('button', { name: 'Cancel switch', exact: true }).click();
+        await expect(frame.locator('.unsaved-dialog')).toBeHidden();
         await expect(frame.locator('.parameter-errors')).toContainText('short_window');
         await frame.locator('.strategy-panel .pane-heading button').click();
         await frame.locator('.strategy-panel input').fill('my-draft');
@@ -341,6 +344,43 @@ test.describe('simple phone experiment', () => {
         await expect(period).toHaveValue('7');
     });
 
+    test('legacy drafts, reopen and view switches always start at strategy without losing work', async ({ page }) => {
+        await page.addInitScript(code => {
+            localStorage.setItem('simtrade.demo.draft.v1', JSON.stringify({ version: 1, selected: 'simple', sources: { simple: code }, source: code.replace('short_window = 5', 'short_window = 12'), strategyReady: true, start: '2023-01-01', end: '2025-12-31', capital: 250000, frequency: '1d', benchmark: '000300.SS', broker: 'auto' }));
+        }, sample);
+        const frame = await openWorkspace(page, true, true, false);
+        await expect(frame.locator('.strategy-choices')).toBeVisible();
+        await expect(frame.locator('.mobile-parameters')).toBeHidden();
+        await expect(frame.locator('.experiment-tabs button').first()).toHaveAttribute('aria-current', 'step');
+        await frame.locator('.strategy-continue').tap();
+        const input = frame.locator('input[name="short_window"]');
+        await expect(input).toHaveValue('12');
+        await input.tap(); await input.fill('14');
+        await page.locator('#finish-desk-input').tap();
+        await frame.locator('.demo-save').tap();
+        await frame.locator('.demo-run').tap();
+        await expect(frame.locator('.result-comparison')).toBeVisible();
+        const balance = await frame.locator('.result-rating > strong').textContent();
+        await page.locator('#close-desk').tap();
+        await expect(page.locator('#desk-dialog')).toBeHidden();
+        await page.locator('.product-preview').tap();
+        await expect(frame.locator('.strategy-choices')).toBeVisible();
+        await expect(frame.locator('.mobile-parameters')).toBeHidden();
+        await frame.locator('.strategy-continue').tap();
+        await expect(input).toHaveValue('14');
+        await frame.getByRole('button', { name: '4. 结果', exact: true }).tap();
+        await expect(frame.locator('.result-rating > strong')).toHaveText(balance);
+        await page.locator('#change-desk-view').click();
+        await expect(frame.locator('.monaco-editor')).toBeVisible();
+        await page.locator('#change-desk-view').click();
+        await expect(frame.locator('.strategy-choices')).toBeVisible();
+        await frame.locator('.strategy-continue').tap();
+        await expect(input).toHaveValue('14');
+        await page.locator('#desk-language-selector').selectOption('en');
+        await expect(frame.locator('.mobile-parameters')).toBeVisible();
+        await expect(input).toHaveValue('14');
+    });
+
     test('native parameters save and run; views share state and results load details on demand', async ({ page }) => {
         const frame = await openWorkspace(page, true, true);
         await visibleGuideControls(page);
@@ -371,6 +411,10 @@ test.describe('simple phone experiment', () => {
         await expect(frame.locator('.result-chart')).toHaveCount(0);
         await frame.getByText('展开全部指标与解释', { exact: true }).tap();
         await expect(frame.locator('.summary-metrics:visible > div')).toHaveCount(16);
+        expect(await frame.locator('.result-panel').evaluate(panel => {
+            const reference = getComputedStyle(panel.querySelector('.result-rating > strong'));
+            return [...panel.querySelectorAll('.summary-metrics dd')].every(value => { const style = getComputedStyle(value); return style.fontSize === reference.fontSize && style.fontWeight === reference.fontWeight; });
+        })).toBe(true);
         await frame.getByText('展开净值、盈亏与回撤图表', { exact: true }).tap();
         await expect(frame.locator('.result-chart')).toHaveCount(3);
         await page.screenshot({ path: '/tmp/simtrade-simple-charts.png' });
@@ -380,7 +424,8 @@ test.describe('simple phone experiment', () => {
         await expect(frame.locator('.monaco-editor')).toBeVisible();
         await expect(frame.locator('.view-line').filter({ hasText: 'context.short_window' })).toContainText('10');
         await page.locator('#change-desk-view').click();
-        await frame.getByRole('button', { name: '2. 参数', exact: true }).click();
+        await expect(frame.locator('.strategy-choices')).toBeVisible();
+        await frame.locator('.strategy-continue').click();
         await expect(input).toHaveValue('10');
         await page.locator('#skip-desk-guide').click();
         await expect(frame.locator('.mobile-guide-target')).toHaveCount(0);
@@ -459,6 +504,9 @@ test.describe('drafts, snapshots and lightweight loading', () => {
         await page.reload();
         await page.locator('.product-preview').tap();
         frame = page.frameLocator('#desk-frame');
+        await expect(frame.locator('.strategy-choices')).toBeVisible();
+        await expect(frame.locator('.mobile-parameters')).toBeHidden();
+        await frame.locator('.strategy-continue').tap();
         await expect(frame.locator('input[name="short_window"]')).toHaveValue('12');
         await expect(frame.getByText('已恢复上次草稿；修改会自动保留在本浏览器。', { exact: true })).toBeVisible();
         await frame.getByRole('button', { name: '3. 运行', exact: true }).tap();
@@ -566,5 +614,63 @@ test.describe('drafts, snapshots and lightweight loading', () => {
         await page.keyboard.press('Enter');
         await expect(questions.nth(3).locator('p')).toBeVisible();
         await expect(questions.nth(3).locator('p')).toContainText('导出 CSV');
+    });
+});
+
+test.describe('interaction motion', () => {
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'zh-CN' });
+    test('menu animations can be interrupted and Escape restores focus', async ({ page }) => {
+        await page.goto('/');
+        const toggle = page.locator('#menu-toggle');
+        const menu = page.locator('#mobile-menu');
+        await toggle.tap();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        await toggle.tap();
+        await expect(menu).toHaveJSProperty('inert', true);
+        await toggle.tap();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        await expect(menu).toHaveJSProperty('inert', false);
+        await expect(menu).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(menu).toBeHidden();
+        await expect(toggle).toBeFocused();
+        await toggle.tap();
+        await expect(menu).toBeVisible();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    });
+    test('accordion content expands and contracts without losing keyboard interaction', async ({ page }) => {
+        await page.goto('/');
+        const details = page.locator('#faq details').first();
+        const summary = details.locator('summary');
+        const closedHeight = (await details.boundingBox()).height;
+        await summary.tap();
+        await expect(details.locator('p')).toBeVisible();
+        await expect.poll(async () => (await details.boundingBox()).height).toBeGreaterThan(closedHeight + 20);
+        await summary.focus();
+        await page.keyboard.press('Enter');
+        await expect(details).toHaveJSProperty('open', false);
+        await expect.poll(async () => Math.abs((await details.boundingBox()).height - closedHeight)).toBeLessThan(1);
+    });
+});
+
+test.describe('reduced motion', () => {
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'zh-CN', reducedMotion: 'reduce' });
+    test('menu, dialog and experiment keep working with no running visual animations', async ({ page }) => {
+        await page.goto('/');
+        await page.locator('#menu-toggle').tap();
+        expect(await page.locator('#mobile-menu').evaluate(element => element.getAnimations().length)).toBe(0);
+        await page.keyboard.press('Escape');
+        await expect(page.locator('#mobile-menu')).toBeHidden();
+        await page.locator('.product-preview').tap();
+        const frame = page.frameLocator('#desk-frame');
+        await frame.locator('.strategy-continue').tap();
+        await frame.getByRole('button', { name: '3. 运行', exact: true }).tap();
+        await frame.locator('.demo-run').tap();
+        await expect(frame.locator('.result-comparison')).toBeVisible();
+        await frame.getByText('展开全部指标与解释', { exact: true }).tap();
+        expect(await frame.locator('.mobile-experiment').evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0);
+        expect(await page.locator('#desk-dialog').evaluate(element => element.getAnimations().length)).toBe(0);
+        await page.locator('#close-desk').tap();
+        await expect(page.locator('#desk-dialog')).toBeHidden();
     });
 });

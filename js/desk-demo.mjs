@@ -80,9 +80,13 @@ export function initDeskDemo(translate, getLanguage) {
     viewport.addEventListener('pointerdown', pauseNavigation);
     let loaded = false;
     let ready = false;
+    let startAtStrategy = false;
     const configure = (revealGuide = false) => {
         if (revealGuide) { lastNavigation = undefined; interactedStep = undefined; }
-        if (ready) frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'configure', language: getLanguage(), theme: document.documentElement.dataset.theme, view, revealGuide, guideViewport: { left: viewport.scrollLeft, top: viewport.scrollTop, width: viewport.clientWidth, height: viewport.clientHeight } }, location.origin);
+        if (ready) {
+            frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'configure', language: getLanguage(), theme: document.documentElement.dataset.theme, view, revealGuide, startAtStrategy, guideViewport: { left: viewport.scrollLeft, top: viewport.scrollTop, width: viewport.clientWidth, height: viewport.clientHeight } }, location.origin);
+            startAtStrategy = false;
+        }
     };
     viewport.addEventListener('scroll', () => { if (panning) captureInputPosition(); configure(false); }, { passive: true });
     let viewportWidth = 0;
@@ -94,7 +98,11 @@ export function initDeskDemo(translate, getLanguage) {
     }).observe(viewport);
     const renderHint = () => {
         const key = inputFocused ? 'deskMobileEditing' : view === 'compact' && guideState?.choosing ? 'deskChooseStrategy' : guideState && (guideState.guiding || guideState.step === 3) ? (guideState.running ? 'deskMobileRunning' : [view === 'compact' ? 'deskCompactEdit' : 'deskMobileEdit', view === 'compact' ? 'deskCompactSave' : 'deskMobileSave', 'deskMobileRun', 'deskMobileResult'][guideState.step]) : 'deskExplore';
-        mobileHint.textContent = translate(`home.${key}`) || translate('home.deskPan') || 'Swipe to explore the workspace.';
+        const hint = translate(`home.${key}`) || translate('home.deskPan') || 'Swipe to explore the workspace.';
+        if (mobileHint.textContent !== hint) {
+            mobileHint.textContent = hint;
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches && mobileHint.animate) { mobileHint.getAnimations?.().forEach(animation => animation.cancel()); mobileHint.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' }); }
+        }
         finishInput.disabled = !inputFocused;
         skipGuide.disabled = !guideState?.guiding;
         restartGuide.disabled = Boolean(guideState?.running);
@@ -115,6 +123,7 @@ export function initDeskDemo(translate, getLanguage) {
     }
     entries.forEach(entry => entry.addEventListener('click', event => {
         event.preventDefault();
+        startAtStrategy = true;
         dialog.showModal();
         dialog.focus({ preventScroll: true });
         viewport.scrollTo({ left: 0, top: 0, behavior: 'instant' });

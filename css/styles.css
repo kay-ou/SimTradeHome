@@ -1,5 +1,6 @@
 /* SimTrade: a research studio, with real product imagery and a hands-on experiment. */
 :root { color-scheme: dark; --bg: #1a1518; --surface: #241c21; --text: #f1e6eb; --muted: #c2aeb8; --accent: #efb2c9; --border: #4c3641; --module-data: #efb2c9; --module-lab: #9fbbe1; --module-ml: #ccbbe3; --module-desk: #dfbb9d; }
+:root { --motion-fast: 160ms; --motion-base: 240ms; --motion-ease: cubic-bezier(.22, 1, .36, 1); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
@@ -33,12 +34,12 @@ select option { background: var(--surface); color: var(--text); }
 .navigation .nav-actions .nav-source { background: var(--accent); border-color: var(--accent); color: var(--bg); transition: background .18s, box-shadow .18s; }
 .navigation .nav-actions .nav-source:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 18%, transparent); }
 #menu-toggle { display: none; width: 44px; height: 44px; background: none; border: 1px solid var(--border); border-radius: 12px; padding: 12px; flex-shrink: 0; }
-#menu-toggle span { display: block; height: 1px; background: var(--text); margin: 5px 0; transition: transform .2s; }
+#menu-toggle span { display: block; height: 1px; background: var(--text); margin: 5px 0; transition: transform var(--motion-base) var(--motion-ease); }
 #menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
 #menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
-#mobile-menu { position: absolute; top: calc(100% + 6px); right: 0; left: 0; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: 0 16px 40px #0008; opacity: 1; transform: translateY(0); transition: opacity .18s ease, transform .18s ease, display .18s allow-discrete; }
+#mobile-menu { position: absolute; top: calc(100% + 6px); right: 0; left: 0; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: 0 16px 40px #0008; opacity: 1; transform: translateY(0); }
 #mobile-menu[hidden] { opacity: 0; transform: translateY(-6px); }
-@starting-style { #mobile-menu:not([hidden]) { opacity: 0; transform: translateY(-6px); } }
+#mobile-menu[inert] { pointer-events: none; }
 #mobile-menu a { display: block; padding: 10px 12px; border-radius: 9px; color: var(--muted); transition: background .15s, color .15s; }
 #mobile-menu a:hover, #mobile-menu a:focus-visible { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
 .hero { position: relative; overflow: hidden; padding-top: 70px; background: radial-gradient(ellipse at 80% 40%, #a24d6b1a, transparent 60%); }
@@ -91,6 +92,11 @@ h1 { font-size: clamp(44px, 4.5vw, 65px); font-weight: 500; letter-spacing: -.02
 .desk-dialog { width: min(1280px, calc(100vw - 32px)); max-width: none; max-height: 92vh; max-height: 92svh; max-height: 92dvh; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); overflow: hidden; }
 .desk-dialog[open] { display: flex; flex-direction: column; }
 .desk-dialog::backdrop { background: #000b; backdrop-filter: blur(8px); }
+.desk-dialog { opacity: 0; transition: opacity var(--motion-base) var(--motion-ease), display var(--motion-base) allow-discrete, overlay var(--motion-base) allow-discrete; }
+.desk-dialog[open] { opacity: 1; }
+.desk-dialog::backdrop { opacity: 0; transition: opacity var(--motion-base) var(--motion-ease), display var(--motion-base) allow-discrete, overlay var(--motion-base) allow-discrete; }
+.desk-dialog[open]::backdrop { opacity: 1; }
+@starting-style { .desk-dialog[open] { opacity: 0; } .desk-dialog[open]::backdrop { opacity: 0; } }
 .dialog-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; flex-shrink: 0; }
 .dialog-toolbar h2 { font-size: 18px; font-weight: 500; }
 .dialog-toolbar button { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 8px 14px; font-size: 12px; }
@@ -101,6 +107,9 @@ h1 { font-size: clamp(44px, 4.5vw, 65px); font-weight: 500; letter-spacing: -.02
 .desk-viewport { overflow: auto; min-height: 0; overscroll-behavior: contain; }
 #desk-frame { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border: 0; }
 .desk-dialog[data-view="compact"] #desk-frame { min-width: 0; aspect-ratio: auto; }
+.desk-dialog[data-view="compact"] { height: 92vh; height: 92dvh; }
+.desk-dialog[data-view="compact"] .desk-viewport { flex: 1; background: #fff; }
+[data-theme="dark"] .desk-dialog[data-view="compact"] .desk-viewport { background: #191519; }
 .faq-section { max-width: 940px; }
 .faq-list { margin-top: 28px; }
 .faq-list details { border-top: 1px solid var(--border); padding: 16px 0; }
@@ -230,14 +239,14 @@ footer { padding-bottom: 32px; }
     #language-selector, .theme-control select,
     #language-selector::picker(select), .theme-control select::picker(select) { appearance: base-select; }
     #language-selector, .theme-control select { align-items: center; gap: 10px; }
-    #language-selector::picker-icon, .theme-control select::picker-icon { color: var(--muted); transition: rotate .2s; }
+    #language-selector::picker-icon, .theme-control select::picker-icon { color: var(--muted); transition: rotate var(--motion-base) var(--motion-ease); }
     #language-selector:open::picker-icon, .theme-control select:open::picker-icon { rotate: 180deg; }
     #language-selector:open, .theme-control select:open { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
     #language-selector::picker(select), .theme-control select::picker(select) {
         min-width: 140px; margin-top: 8px; padding: 5px; border: 1px solid var(--border); border-radius: 14px;
         background: var(--surface); color: var(--text); box-shadow: 0 12px 32px color-mix(in srgb, var(--text) 12%, transparent);
         opacity: 0; transform: translateY(-4px); transform-origin: top;
-        transition: opacity .18s ease, transform .18s ease, display .18s allow-discrete, overlay .18s allow-discrete;
+        transition: opacity var(--motion-base) var(--motion-ease), transform var(--motion-base) var(--motion-ease), display var(--motion-base) allow-discrete, overlay var(--motion-base) allow-discrete;
     }
     #language-selector:open::picker(select), .theme-control select:open::picker(select) { opacity: 1; transform: translateY(0); }
     @starting-style {
@@ -311,3 +320,14 @@ footer { padding-bottom: 32px; }
     .desk-mobile-guide { flex-direction: row; align-items: center; }
     .desk-guide-actions { flex: 1; min-width: 0; }
 }
+
+body, #navbar, .workspace-entry, .setup-paths, .product-frame, #mobile-menu { transition: background-color var(--motion-base) var(--motion-ease), color var(--motion-base) var(--motion-ease), border-color var(--motion-base) var(--motion-ease); }
+button, .button, .module-link, .nav-source, .desktop-links a, .ecosystem-strip a, .footer-bottom a, select { transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease), opacity var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease); }
+.button:active, .nav-source:active, .module-link:active { transform: translateY(0) scale(.98); }
+@media (hover: hover) and (pointer: fine) { .module-link:hover, .nav-source:hover { transform: translateY(-1px); } .product-preview { transition: box-shadow var(--motion-base) var(--motion-ease), border-color var(--motion-base) var(--motion-ease); } .product-preview:hover { border-color: var(--accent); box-shadow: 0 16px 44px -18px var(--surface-shadow); } }
+@supports (interpolate-size: allow-keywords) {
+    .faq-list details, .setup-details { interpolate-size: allow-keywords; }
+    .faq-list details::details-content, .setup-details::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size var(--motion-base) var(--motion-ease), opacity var(--motion-fast) var(--motion-ease), content-visibility var(--motion-base) allow-discrete; }
+    .faq-list details[open]::details-content, .setup-details[open]::details-content { block-size: auto; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .desk-dialog::backdrop, .faq-list details::details-content, .setup-details::details-content { transition: none !important; } }
