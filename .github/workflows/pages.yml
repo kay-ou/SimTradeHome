@@ -11,8 +11,6 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    env:
-      PLAYWRIGHT_OUTPUT_DIR: ${{ runner.temp }}/simtrade-home-ui
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,6 +20,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
+        env:
+          PLAYWRIGHT_OUTPUT_DIR: ${{ runner.temp }}/simtrade-home-ui
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -58,7 +58,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SIMTRADE_LIVE_URL: ${{ needs.deploy.outputs.page_url }}
-      PLAYWRIGHT_OUTPUT_DIR: ${{ runner.temp }}/simtrade-home-live
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -68,6 +67,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:live
+        env:
+          PLAYWRIGHT_OUTPUT_DIR: ${{ runner.temp }}/simtrade-home-live
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

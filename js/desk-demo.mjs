@@ -1,3 +1,5 @@
+import { handleAnalyticsClick, trackEvent } from './analytics.mjs';
+
 export function initDeskDemo(translate, getLanguage) {
     const dialog = document.getElementById('desk-dialog');
     const frame = document.getElementById('desk-frame');
@@ -16,7 +18,7 @@ export function initDeskDemo(translate, getLanguage) {
     dialog.dataset.view = view;
     let loadTimer;
     let viewLoaded = false;
-    const loadFailed = () => { loading.hidden = false; loading.textContent = translate('home.deskLoadFailed'); retry.hidden = false; };
+    const loadFailed = () => { clearTimeout(loadTimer); loading.hidden = false; loading.textContent = translate('home.deskLoadFailed'); retry.hidden = false; trackEvent('workspace_load_failed', { view, language: getLanguage() }); };
     const watchLoading = () => { clearTimeout(loadTimer); retry.hidden = true; loading.hidden = false; loading.textContent = translate('home.deskLoading'); loadTimer = setTimeout(loadFailed, 20000); };
     let inputFocused = false;
     let inputDocument;
@@ -84,7 +86,7 @@ export function initDeskDemo(translate, getLanguage) {
     const configure = (revealGuide = false) => {
         if (revealGuide) { lastNavigation = undefined; interactedStep = undefined; }
         if (ready) {
-            frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'configure', language: getLanguage(), theme: document.documentElement.dataset.theme, view, revealGuide, startAtStrategy, guideViewport: { left: viewport.scrollLeft, top: viewport.scrollTop, width: viewport.clientWidth, height: viewport.clientHeight } }, location.origin);
+            frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'configure', language: getLanguage(), theme: document.documentElement.dataset.theme, view, visible: dialog.open, revealGuide, startAtStrategy, guideViewport: { left: viewport.scrollLeft, top: viewport.scrollTop, width: viewport.clientWidth, height: viewport.clientHeight } }, location.origin);
             startAtStrategy = false;
         }
     };
@@ -124,6 +126,7 @@ export function initDeskDemo(translate, getLanguage) {
     entries.forEach(entry => entry.addEventListener('click', event => {
         event.preventDefault();
         startAtStrategy = true;
+        trackEvent('workspace_open', { view, language: getLanguage() });
         dialog.showModal();
         dialog.focus({ preventScroll: true });
         viewport.scrollTo({ left: 0, top: 0, behavior: 'instant' });
@@ -142,12 +145,13 @@ export function initDeskDemo(translate, getLanguage) {
         if (!viewLoaded) watchLoading();
     }));
     document.getElementById('close-desk').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => { clearTimeout(loadTimer); inputFocused = false; cancelAnimationFrame(caretFrame); cancelNavigation(); renderHint(); });
+    dialog.addEventListener('close', () => { clearTimeout(loadTimer); inputFocused = false; cancelAnimationFrame(caretFrame); cancelNavigation(); renderHint(); configure(); });
     frame.addEventListener('error', loadFailed);
-    retry.addEventListener('click', () => { ready = false; viewLoaded = false; watchLoading(); const url = new URL(frame.src); url.searchParams.set('view', view); url.searchParams.set('retry', Date.now()); frame.src = url.href; });
+    retry.addEventListener('click', () => { trackEvent('workspace_retry', { view, language: getLanguage() }); ready = false; viewLoaded = false; watchLoading(); const url = new URL(frame.src); url.searchParams.set('view', view); url.searchParams.set('retry', Date.now()); frame.src = url.href; });
     changeView.addEventListener('click', () => {
         cancelNavigation(); inputDocument?.activeElement?.blur(); inputFocused = false;
         view = view === 'compact' ? 'full' : 'compact'; dialog.dataset.view = view;
+        trackEvent('workspace_view_switch', { view, language: getLanguage() });
         viewLoaded = false; watchLoading();
         frame.style.height = ''; lastNavigation = undefined; interactedStep = undefined;
         viewport.scrollTo({ left: 0, top: 0, behavior: 'instant' }); render(); configure(true);
@@ -175,11 +179,13 @@ export function initDeskDemo(translate, getLanguage) {
     });
     addEventListener('message', event => {
         if (event.source !== frame.contentWindow || event.origin !== location.origin) return;
+        if (event.data?.type === 'desk-demo-analytics' && (event.data.event !== 'result_view' || dialog.open)) trackEvent(event.data.event, { template: ['simple', '5mv', 'random'].includes(event.data.template) ? event.data.template : 'custom', view, language: getLanguage() });
         if (event.data?.type === 'desk-demo-load-error') { ready = false; viewLoaded = false; clearTimeout(loadTimer); loadFailed(); }
         if (event.data?.type === 'desk-demo-view-ready' && event.data.view === view) { viewLoaded = true; clearTimeout(loadTimer); loading.hidden = true; retry.hidden = true; }
         if (event.data?.type === 'desk-demo-ready') {
             ready = true;
             inputDocument = frame.contentDocument;
+            inputDocument.addEventListener('click', handleAnalyticsClick);
             inputDocument.addEventListener('focusin', event => {
                 if (editable(event.target)) {
                     inputFocused = true;

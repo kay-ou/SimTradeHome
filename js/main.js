@@ -1,8 +1,10 @@
 import { resolveLanguage } from './language.mjs';
-import { initDeskDemo } from './desk-demo.mjs?v=strategy-start-v11';
-import { initDeferredFonts } from './fonts.mjs?v=strategy-start-v11';
+import { initDeskDemo } from './desk-demo.mjs?v=analytics-ci-v12';
+import { initDeferredFonts } from './fonts.mjs?v=analytics-ci-v12';
+import { initAnalytics } from './analytics.mjs';
 
 initDeferredFonts();
+initAnalytics();
 
 const menuToggle = document.getElementById('menu-toggle');
 const mobileMenu = document.getElementById('mobile-menu');

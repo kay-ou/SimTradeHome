@@ -1,8 +1,8 @@
 import translations from './comment-translations.json' with { type: 'json' };
 
 const variants = new Map();
-Object.entries(translations).forEach(([zh, localized]) => {
-    const entry = { zh, ...localized };
+Object.entries(translations).forEach(([en, localized]) => {
+    const entry = { en, ...localized };
     Object.values(entry).forEach(value => variants.set(value, entry));
 });
 
@@ -10,7 +10,7 @@ Object.entries(translations).forEach(([zh, localized]) => {
 export function localizeComments(source, language) {
     const translate = text => {
         const entry = variants.get(text.trim());
-        return entry ? text.replace(text.trim(), entry[language] || entry.zh) : text;
+        return entry ? text.replace(text.trim(), entry[language] || entry.en) : text;
     };
     let block;
     return source.split('\n').map(line => {

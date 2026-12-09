@@ -15,6 +15,8 @@ import { readDemoDraft, writeDemoDraft } from './draft.mjs';
 import UnsavedDialog from './unsaved-dialog.jsx';
 import MobileExperiment from './mobile-experiment.jsx';
 import LoadBoundary from './load-boundary.jsx';
+import { reportExperimentEvent } from './analytics.mjs';
+import { localizeStrategy } from './localize-strategy.mjs';
 
 const DesktopWorkspace = lazy(() => import('./desktop-workspace.jsx'));
 const query = new URLSearchParams(location.search);
@@ -23,7 +25,10 @@ const post = data => { if (parent !== window) parent.postMessage(data, location.
 const sampleSources = { simple: sampleSource, '5mv': sample5mv, random: sampleRandom };
 
 function DeskDemo() {
-    const [draft] = useState(() => readDemoDraft());
+    const [draft] = useState(() => {
+        const restored = readDemoDraft();
+        return restored ? { ...restored, source: localizeStrategy(restored.source, 'en'), sources: Object.fromEntries(Object.entries(restored.sources).map(([name, code]) => [name, localizeStrategy(code, 'en')])) } : null;
+    });
     const [storageReady, setStorageReady] = useState(true);
     const [pendingSwitch, setPendingSwitch] = useState(null);
     const [language, setLanguage] = useState(initialLanguage);
@@ -67,6 +72,7 @@ function DeskDemo() {
     const logLines = useRef(null);
     const timers = useRef([]);
     const handlers = useRef({});
+    const visible = useRef(false);
     const announceReady = useCallback(view => post({ type: 'desk-demo-view-ready', view }), []);
     const lastGuideTarget = useRef('');
     const validation = useMemo(() => validateDemoParameters(selected, source), [selected, source]);
@@ -75,11 +81,7 @@ function DeskDemo() {
         Object.entries(params).forEach(([name, value]) => { text = text.replaceAll(`{{${name}}}`, value); });
         return text;
     }, [language]);
-    const demoText = key => ({
-        zh: { deskPreview: '示例结果', deskRunning: '正在模拟回测…', deskComplete: '模拟回测完成', deskSaved: '策略已保存（演示）', deskData: '示例行情 · 120 个数据点', invalid: '请检查起止日期和初始资金。', data: '数据管理', version: '版本说明', terminal: '模拟终端：输入 help 查看说明', terminalReply: '演示模式：Python 命令不会在此执行。' },
-        en: { deskPreview: 'Example result', deskRunning: 'Simulating backtest…', deskComplete: 'Simulation complete', deskSaved: 'Strategy saved (demo)', deskData: 'Sample market · 120 points', invalid: 'Check dates and initial capital.', data: 'Data Management', version: 'Version message', terminal: 'Demo terminal: type help', terminalReply: 'Demo mode: Python commands are not executed here.' },
-        de: { deskPreview: 'Beispielergebnis', deskRunning: 'Backtest wird simuliert…', deskComplete: 'Simulation abgeschlossen', deskSaved: 'Strategie gespeichert (Demo)', deskData: 'Beispielmarkt · 120 Punkte', invalid: 'Zeitraum und Startkapital prüfen.', data: 'Datenverwaltung', version: 'Versionsbeschreibung', terminal: 'Demo-Terminal: help eingeben', terminalReply: 'Demo-Modus: Python-Befehle werden hier nicht ausgeführt.' }
-    }[language][key] || demoLabels[language][key]);
+    const demoText = key => demoLabels[language][key] || demoLabels.en[key];
     const interact = nextStep => { post({ type: 'desk-demo-interaction', step: nextStep }); };
     const revealGuide = (force = false) => {
         if (!guiding || running || pendingSwitch) return;
@@ -126,6 +128,7 @@ function DeskDemo() {
     };
     const save = () => {
         if (validation.errors.length) return;
+        if (dirty) reportExperimentEvent('strategy_save', selected);
         const before = readDemoParameters(selected, sources[selected]);
         const after = readDemoParameters(selected, source);
         if (guiding && step <= 2 && (after.window !== before.window || after.shortWindow !== before.shortWindow)) setStep(2);
@@ -135,7 +138,7 @@ function DeskDemo() {
     const cancel = () => {
         timers.current.forEach(clearTimeout); timers.current = [];
         setRunning(false); setProgress(0);
-        setLogs(current => [...current, { level: 'SYSTEM', text: language === 'zh' ? '模拟回测已取消' : language === 'de' ? 'Simulation abgebrochen' : 'Simulation cancelled' }]);
+        setLogs(current => [...current, { level: 'SYSTEM', key: 'deskCancelled' }]);
     };
     const run = (manual = true) => {
         if (running || validation.errors.length) return;
@@ -143,17 +146,18 @@ function DeskDemo() {
             setModal('invalid'); return;
         }
         if (manual) { interact(1); setStep(2); }
+        reportExperimentEvent('simulation_start', selected);
         setModal(null);
         setRunning(true); setProgress(0);
         const snapshot = simulateDeskRun(selected, capital, start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'), { source, benchmark, frequency, broker });
         const previous = history.find(entry => entry.strategy === selected);
         const reference = previous || simulateDeskRun(selected, capital, start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'), { source: sampleSources[selected] || sampleSource, benchmark, frequency, broker });
         const comparison = { kind: previous ? 'previous' : 'example', totalReturn: reference.totalReturn, maxDrawdown: reference.maxDrawdown, settings: snapshotSettings(reference) };
-        setLogs([{ level: 'SYSTEM', key: 'deskRunning' }, { level: 'INFO', text: `${demoText('parameters')}: ${snapshot.parameters.shortWindow} / ${snapshot.parameters.window} · ${snapshot.parameters.exposure * 100}%` }, { level: 'SYSTEM', key: 'simulationNote' }]);
+        setLogs([{ level: 'SYSTEM', key: 'deskRunning' }, { level: 'INFO', key: 'parameters', values: `${snapshot.parameters.shortWindow} / ${snapshot.parameters.window} · ${snapshot.parameters.exposure * 100}%` }, { level: 'SYSTEM', key: 'simulationNote' }]);
         [25, 50, 75, 100].forEach((value, index) => {
             timers.current.push(setTimeout(() => {
                 setProgress(value);
-                setLogs(current => [...current, { level: 'INFO', text: `${snapshot.strategy} · ${value}% · ${snapshot.start} → ${snapshot.end}` }]);
+                setLogs(current => [...current, { level: 'INFO', strategy: snapshot.strategy, progress: value, start: snapshot.start, end: snapshot.end }]);
                 if (value === 100) {
                     const entry = { ...snapshot, comparison, key: Date.now(), time: new Date().toLocaleTimeString() };
                     timers.current = [];
@@ -162,6 +166,7 @@ function DeskDemo() {
                     resultPanel.current?.scrollTo({ top: 0 });
                     setLogs(current => [...current, { level: 'SYSTEM', key: 'deskComplete' }]);
                     if (manual) setStep(3);
+                    reportExperimentEvent('simulation_complete', snapshot.strategy);
                     post({ type: 'desk-demo-result', strategy: snapshot.strategy, finalCapital: snapshot.finalCapital });
                 }
             }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : (index + 1) * 300));
@@ -179,6 +184,10 @@ function DeskDemo() {
         skipGuide: () => setGuiding(false),
         restartGuide,
         configure: data => {
+            if (typeof data.visible === 'boolean') {
+                if (data.visible && !visible.current && !compact && panels.right && !running && resultState !== 'example') reportExperimentEvent('result_view', result.strategy);
+                visible.current = data.visible;
+            }
             if (['en', 'zh', 'de'].includes(data.language)) setLanguage(data.language);
             setDark(data.theme === 'dark');
             if (data.view && (data.view === 'compact') !== compact) { setCompact(data.view === 'compact'); setEditing(false); }
@@ -239,7 +248,7 @@ function DeskDemo() {
     useEffect(() => { setStorageReady(writeDemoDraft({ selected, sources, source, start: start?.format('YYYY-MM-DD') || null, end: end?.format('YYYY-MM-DD') || null, capital, frequency, benchmark, broker })); }, [selected, sources, source, start, end, capital, frequency, benchmark, broker]);
     useEffect(() => { requestAnimationFrame(() => handlers.current.revealGuide()); }, [step, guiding, scale, selected, guideSession, compact, strategyReady]);
     useEffect(() => { post({ type: 'desk-demo-guide-step', step, session: guideSession, guiding, running, choosing: compact && !strategyReady }); }, [step, guideSession, guiding, running, compact, strategyReady]);
-    useEffect(() => { logLines.current?.scrollTo({ top: logLines.current.scrollHeight }); }, [logs, logTab]);
+    useEffect(() => { logLines.current?.scrollTo({ top: logLines.current.scrollHeight }); }, [logs, logTab, language]);
     const number = value => new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(value);
     const resultWidth = guideViewport ? Math.max(0, (guideViewport.width - 24) / scale) : undefined;
     const toggle = key => { interact(step); setPanels(current => ({ ...current, [key]: !current[key] })); };

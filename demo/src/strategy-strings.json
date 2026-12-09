@@ -1,0 +1,14 @@
+{
+  "Simple dual moving-average test strategy": { "zh": "简单双均线测试策略", "de": "Einfache Teststrategie mit zwei gleitenden Durchschnitten" },
+  "Short moving average: %d days": { "zh": "短期均线: %d 日", "de": "Kurzer gleitender Durchschnitt: %d Tage" },
+  "Long moving average: %d days": { "zh": "长期均线: %d 日", "de": "Langer gleitender Durchschnitt: %d Tage" },
+  "Maximum positions: %d stocks": { "zh": "最大持仓: %d 只", "de": "Maximale Positionen: %d Aktien" },
+  "End-of-day assets: %.2f | Positions: %d | Cash: %.2f": { "zh": "日终总资产: %.2f | 持仓数: %d | 现金: %.2f", "de": "Vermögen zum Handelsschluss: %.2f | Positionen: %d | Bargeld: %.2f" },
+  "Sell {} price={:.2f} ma{}={:.2f}": { "zh": "卖出 {} price={:.2f} ma{}={:.2f}", "de": "Verkauf {} price={:.2f} ma{}={:.2f}" },
+  "Sell failed {} (order not filled)": { "zh": "卖出失败 {}（订单未成交）", "de": "Verkauf fehlgeschlagen {} (Order nicht ausgeführt)" },
+  "Buy {} price={:.2f} ma{}={:.2f}": { "zh": "买入 {} price={:.2f} ma{}={:.2f}", "de": "Kauf {} price={:.2f} ma{}={:.2f}" },
+  "Buy failed {} (order not filled)": { "zh": "买入失败 {}（订单未成交）", "de": "Kauf fehlgeschlagen {} (Order nicht ausgeführt)" },
+  "End of day | Assets: {:.2f} | Positions: {} stocks | Cash: {:.2f}": { "zh": "日终 | 总资产: {:.2f} | 持仓: {} 只 | 现金: {:.2f}", "de": "Handelsschluss | Vermögen: {:.2f} | Positionen: {} Aktien | Bargeld: {:.2f}" },
+  "Sell {} price={:.2f} ma={:.2f}": { "zh": "卖出 {} price={:.2f} ma={:.2f}", "de": "Verkauf {} price={:.2f} ma={:.2f}" },
+  "Buy {} price={:.2f} ma={:.2f}": { "zh": "买入 {} price={:.2f} ma={:.2f}", "de": "Kauf {} price={:.2f} ma={:.2f}" }
+}

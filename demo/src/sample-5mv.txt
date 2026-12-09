@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-5日均线策略
-买入条件：收盘价 > 5日均线
-卖出条件：收盘价 < 5日均线
+5-day moving-average strategy
+Buy condition: closing price > 5-day moving average
+Sell condition: closing price < 5-day moving average
 """
 
 
@@ -10,15 +10,15 @@ def initialize(context):
     set_benchmark("000300.SS")
 
     context.stocks = [
-        "600519.SS",  # 贵州茅台
-        "000858.SZ",  # 五粮液
-        "601318.SS",  # 中国平安
-        "600036.SS",  # 招商银行
-        "000651.SZ",  # 格力电器
+        "600519.SS",  # Kweichow Moutai
+        "000858.SZ",  # Wuliangye
+        "601318.SS",  # Ping An
+        "600036.SS",  # China Merchants Bank
+        "000651.SZ",  # Gree Electric
     ]
 
     context.max_position = 3
-    context.ma_period = 5  # 均线周期参数
+    context.ma_period = 5  # Moving-average period
 
     set_slippage(slippage=0.0)
     set_fixed_slippage(fixedslippage=0.0)
@@ -45,12 +45,12 @@ def handle_data(context, data):
             order_id = order_target(stock, 0)
             if order_id:
                 log.info(
-                    "卖出 {} price={:.2f} ma{}={:.2f}".format(
+                    "Sell {} price={:.2f} ma{}={:.2f}".format(
                         stock, price[stock], ma_period, ma[stock]
                     )
                 )
             else:
-                log.warning("卖出失败 {}（订单未成交）".format(stock))
+                log.warning("Sell failed {} (order not filled)".format(stock))
 
     held = [s for s, p in context.portfolio.positions.items() if p.amount > 0]
     slots = context.max_position - len(held)
@@ -65,19 +65,19 @@ def handle_data(context, data):
         order_id = order_value(stock, per_slot)
         if order_id:
             log.info(
-                "买入 {} price={:.2f} ma{}={:.2f}".format(
+                "Buy {} price={:.2f} ma{}={:.2f}".format(
                     stock, price[stock], ma_period, ma[stock]
                 )
             )
         else:
-            log.warning("买入失败 {}（订单未成交）".format(stock))
+            log.warning("Buy failed {} (order not filled)".format(stock))
 
 
 def after_trading_end(context, data):
     positions = context.portfolio.positions
     held = [(s, p) for s, p in positions.items() if p.amount > 0]
     log.info(
-        "日终 | 总资产: {:.2f} | 持仓: {} 只 | 现金: {:.2f}".format(
+        "End of day | Assets: {:.2f} | Positions: {} stocks | Cash: {:.2f}".format(
             context.portfolio.portfolio_value, len(held), context.portfolio.cash
         )
     )

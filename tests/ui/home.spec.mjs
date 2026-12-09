@@ -1,7 +1,11 @@
+import zhText from '../fixtures/zh-text.json' with { type: 'json' };
 import { test, expect } from '@playwright/test';
 import { readFile, readdir } from 'node:fs/promises';
+import { localizeStrategy } from '../../demo/src/localize-strategy.mjs';
+import strategyStrings from '../../demo/src/strategy-strings.json' with { type: 'json' };
 
 const sample = await readFile(new URL('../../demo/src/sample-strategy.txt', import.meta.url), 'utf8');
+const samples = { simple: sample, '5mv': await readFile(new URL('../../demo/src/sample-5mv.txt', import.meta.url), 'utf8'), random: await readFile(new URL('../../demo/src/sample-random.txt', import.meta.url), 'utf8') };
 
 async function openWorkspace(page, touch = false, compact = false, confirmStrategy = true) {
     await page.goto('/');
@@ -109,7 +113,7 @@ test.describe('desktop', () => {
         await expect(page.locator('.desk-mobile-hint')).toContainText('Explore');
         await page.locator('#restart-desk-guide').click();
         await expect(frame.locator('.guide-step-0')).toBeVisible();
-        await expect(frame.locator('.strategy-item.selected')).toHaveText('simple');
+        await expect(frame.locator('.strategy-item.selected')).toHaveAttribute('data-strategy', 'simple');
         const line = frame.locator('.view-line').filter({ hasText: 'context.short_window' });
         await line.getByText('5', { exact: true }).click();
         await page.keyboard.press('Home');
@@ -132,7 +136,7 @@ test.describe('desktop', () => {
         await expect(frame.locator('.mobile-parameters')).toBeHidden();
         await expect(frame.locator('.experiment-tabs button').nth(1)).toBeDisabled();
         await page.locator('#desk-language-selector').selectOption('zh');
-        await expect(frame.locator('.strategy-heading')).toHaveText('先选择一个策略');
+        await expect(frame.locator('.strategy-heading')).toHaveText(zhText.chooseStrategy);
         await expect(frame.locator('.mobile-parameters')).toBeHidden();
         await frame.locator('.strategy-continue').click();
         await expect(frame.locator('.mobile-parameters')).toBeVisible();
@@ -149,13 +153,13 @@ test.describe('desktop', () => {
     test('desktop switching and creating strategies protect unsaved code and invalid edits', async ({ page }) => {
         const frame = await openWorkspace(page);
         await replaceSource(page, frame, sample.replace('short_window = 5', 'short_window = 11'));
-        await frame.locator('.strategy-item').filter({ hasText: '5mv' }).click();
+        await frame.locator('.strategy-item[data-strategy="5mv"]').click();
         await frame.getByRole('button', { name: 'Save and switch', exact: true }).click();
-        await expect(frame.locator('.strategy-item.selected')).toHaveText('5mv');
-        await frame.locator('.strategy-item').filter({ hasText: 'simple' }).click();
+        await expect(frame.locator('.strategy-item.selected')).toHaveAttribute('data-strategy', '5mv');
+        await frame.locator('.strategy-item[data-strategy="simple"]').click();
         await expect(frame.locator('.view-line').filter({ hasText: 'context.short_window' })).toContainText('11');
         await replaceSource(page, frame, sample.replace('short_window = 5', 'short_window = 61'));
-        await frame.locator('.strategy-item').filter({ hasText: '5mv' }).click();
+        await frame.locator('.strategy-item[data-strategy="5mv"]').click();
         await expect(frame.getByRole('button', { name: 'Save and switch', exact: true })).toBeDisabled();
         await frame.getByRole('button', { name: 'Cancel switch', exact: true }).click();
         await expect(frame.locator('.unsaved-dialog')).toBeHidden();
@@ -167,6 +171,81 @@ test.describe('desktop', () => {
         await frame.getByRole('button', { name: 'Discard and switch', exact: true }).click();
         await expect(frame.locator('.strategy-item.selected')).toHaveText('my-draft');
         await expect(frame.locator('.parameter-errors')).toHaveCount(0);
+    });
+});
+
+test.describe('strategy localization', () => {
+    test.use({ viewport: { width: 1440, height: 1000 }, locale: 'zh-CN' });
+
+    test('built-in names, settings and logs follow language in both experiment views', async ({ page }) => {
+        const frame = await openWorkspace(page);
+        await expect(frame.locator('.strategy-item')).toHaveText([zhText.dualStrategy, zhText.priceStrategy, zhText.halfStrategy]);
+        await expect(frame.locator('.terminal-panel')).toContainText(zhText.terminal);
+        await replaceSource(page, frame, sample.replace('short_window = 5', 'short_window = 31'));
+        await expect(frame.locator('.parameter-errors')).toContainText(zhText.parameterOrder);
+        await replaceSource(page, frame, sample.replace('short_window = 5', 'short_window = 10'));
+        await saveAndRun(frame);
+        await expect(frame.locator('.log-lines')).toContainText(zhText.completedLog);
+        await page.locator('#skip-desk-guide').click();
+        await expect(frame.locator('.guide-frame')).toHaveCount(0);
+        await frame.locator('.snapshot-current > summary').click();
+        await expect(frame.locator('.snapshot-current .settings-snapshot')).toBeVisible();
+        await expect(frame.locator('.snapshot-current')).toContainText(zhText.shortPeriod10);
+        await expect(frame.locator('.snapshot-current')).toContainText(zhText.benchmark);
+        await expect(frame.locator('.snapshot-current')).toContainText(zhText.frequency);
+        await page.screenshot({ path: '/tmp/simtrade-strategy-localized-desktop.png' });
+        await page.locator('#desk-language-selector').selectOption('en');
+        await expect(frame.locator('.strategy-item')).toHaveText(['Dual moving averages', 'Price versus MA', 'Half-allocation MA']);
+        await expect(frame.locator('.log-lines')).toContainText('[Info] Dual moving averages · 100%');
+        await expect(frame.locator('.snapshot-current')).toContainText('Short MA period: 10');
+        await page.locator('#change-desk-view').click();
+        await expect(frame.locator('.strategy-choice strong')).toHaveText(['Dual moving averages', 'Price versus MA', 'Half-allocation MA']);
+        await page.locator('#desk-language-selector').selectOption('zh');
+        await expect(frame.locator('.strategy-choice strong')).toHaveText([zhText.dualStrategy, zhText.priceStrategy, zhText.halfStrategy]);
+        await frame.locator('.strategy-continue').click();
+        await expect(frame.locator('input[name="short_window"]')).toHaveValue('10');
+        await expect(frame.locator('.experiment-code')).toContainText('context.short_window = 10');
+        await expect(frame.locator('.selected-strategy').first()).toHaveText(zhText.selectedStrategy);
+        await frame.getByRole('button', { name: zhText.resultsStep, exact: true }).click();
+        await frame.locator('.snapshot-current > summary').click();
+        await expect(frame.locator('.snapshot-current .settings-snapshot')).toBeVisible();
+        await expect(frame.locator('.snapshot-current')).toContainText(zhText.shortPeriod10);
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.screenshot({ path: '/tmp/simtrade-strategy-localized-mobile.png' });
+    });
+
+    test('all template logs follow language, including restored Chinese drafts', async ({ page }) => {
+        await page.addInitScript(sources => localStorage.setItem('simtrade.demo.draft.v1', JSON.stringify({ version: 1, selected: 'simple', sources, source: sources.simple.replace('short_window = 5', 'short_window = 10'), start: '2023-01-01', end: '2025-12-31', capital: 100000, frequency: '1d', benchmark: '000300.SS', broker: 'auto' })), Object.fromEntries(Object.entries(samples).map(([name, code]) => [name, localizeStrategy(code, 'zh')])));
+        await page.goto('/');
+        await page.locator('.product-preview').click();
+        const frame = page.frameLocator('#desk-frame');
+        await expect(frame.locator('.monaco-editor')).toBeVisible();
+        await page.locator('#desk-language-selector').selectOption('en');
+        await frame.locator('.monaco-editor').click();
+        await page.keyboard.press('Control+End');
+        await expect(frame.locator('.view-line').filter({ hasText: 'End-of-day assets:' })).toBeVisible();
+        await page.screenshot({ path: '/tmp/simtrade-log-code-desktop.png' });
+        await page.locator('#change-desk-view').click();
+        await frame.locator('.strategy-continue').click();
+        await expect(frame.locator('input[name="short_window"]')).toHaveValue('10');
+        const code = frame.locator('.experiment-code');
+        for (const strategy of ['simple', '5mv', 'random']) {
+            if (strategy !== 'simple') {
+                await frame.locator('.experiment-tabs button').first().click();
+                await frame.locator(`.strategy-choice[data-strategy="${strategy}"]`).click();
+                await frame.locator('.strategy-continue').click();
+            }
+            const message = strategy === 'simple' ? 'Short moving average: %d days' : 'Buy failed {} (order not filled)';
+            for (const language of ['en', 'de', 'zh', 'en']) {
+                await page.locator('#desk-language-selector').selectOption(language);
+                await expect(code).toContainText(language === 'en' ? message : strategyStrings[message][language]);
+                if (language !== 'zh') expect(await code.textContent()).not.toMatch(/\p{Script=Han}/u);
+            }
+            if (strategy === 'simple') {
+                await expect(code).toContainText('context.short_window = 10');
+                await frame.locator('.demo-save').click();
+            }
+        }
     });
 });
 
@@ -308,38 +387,38 @@ test.describe('simple phone experiment', () => {
 
     test('strategy explanations precede parameters and selection controls the simulation', async ({ page }) => {
         const frame = await openWorkspace(page, true, true, false);
-        await expect(frame.getByRole('button', { name: '2. 参数', exact: true })).toBeDisabled();
+        await expect(frame.getByRole('button', { name: zhText.parametersStep, exact: true })).toBeDisabled();
         await expect(frame.locator('.mobile-parameters')).toBeHidden();
-        await expect(page.locator('.desk-mobile-hint')).toContainText('选择策略');
+        await expect(page.locator('.desk-mobile-hint')).toContainText(zhText.chooseHint);
         const description = frame.locator('.strategy-description');
-        await expect(description).toContainText('短均线高于长均线');
-        await frame.locator('.strategy-choice').filter({ hasText: '5mv' }).tap();
-        await expect(description).toContainText('前一个收盘价');
-        await expect(description).toContainText('ma_period');
+        await expect(description).toContainText(zhText.dualRule);
+        await frame.locator('.strategy-choice[data-strategy="5mv"]').tap();
+        await expect(description).toContainText(zhText.priceRule);
+        await expect(description).toContainText(zhText.maPeriod);
         await frame.locator('.strategy-continue').tap();
         await expect(frame.locator('input[name="ma_period"]')).toHaveValue('5');
         await expect(frame.locator('input[name="short_window"]')).toHaveCount(0);
-        await frame.getByRole('button', { name: '1. 策略', exact: true }).tap();
-        await frame.locator('.strategy-choice').filter({ hasText: 'random' }).tap();
+        await frame.getByRole('button', { name: zhText.strategyStep, exact: true }).tap();
+        await frame.locator('.strategy-choice[data-strategy="random"]').tap();
         await expect(description).toContainText('50%');
-        await expect(description).toContainText('不执行随机交易');
-        await expect(frame.getByRole('button', { name: '3. 运行', exact: true })).toBeDisabled();
+        await expect(description).toContainText(zhText.halfNote);
+        await expect(frame.getByRole('button', { name: zhText.runStep, exact: true })).toBeDisabled();
         await page.screenshot({ path: '/tmp/simtrade-strategy-choice.png' });
         await frame.locator('.strategy-continue').tap();
         const period = frame.locator('input[name="ma_period"]');
         await period.tap();
         await period.fill('7');
         await page.locator('#finish-desk-input').tap();
-        await frame.getByRole('button', { name: '1. 策略', exact: true }).tap();
-        await frame.locator('.strategy-choice').filter({ hasText: 'random' }).tap();
+        await frame.getByRole('button', { name: zhText.strategyStep, exact: true }).tap();
+        await frame.locator('.strategy-choice[data-strategy="random"]').tap();
         await frame.locator('.strategy-continue').tap();
         await expect(period).toHaveValue('7');
         await frame.locator('.demo-save').tap();
         await frame.locator('.demo-run').tap();
-        await expect(frame.locator('.result-panel')).toContainText('半仓均线 · random');
+        await expect(frame.locator('.result-panel')).toContainText(zhText.halfStrategy);
         await expect(frame.locator('.result-comparison')).toBeVisible();
         await page.locator('#restart-desk-guide').click();
-        await expect(description).toContainText('random');
+        await expect(description).toContainText(zhText.halfStrategy);
         await frame.locator('.strategy-continue').tap();
         await expect(period).toHaveValue('7');
     });
@@ -368,7 +447,7 @@ test.describe('simple phone experiment', () => {
         await expect(frame.locator('.mobile-parameters')).toBeHidden();
         await frame.locator('.strategy-continue').tap();
         await expect(input).toHaveValue('14');
-        await frame.getByRole('button', { name: '4. 结果', exact: true }).tap();
+        await frame.getByRole('button', { name: zhText.resultsStep, exact: true }).tap();
         await expect(frame.locator('.result-rating > strong')).toHaveText(balance);
         await page.locator('#change-desk-view').click();
         await expect(frame.locator('.monaco-editor')).toBeVisible();
@@ -401,7 +480,7 @@ test.describe('simple phone experiment', () => {
         await expect(frame.locator('.demo-run')).toBeVisible();
         await frame.locator('input[type="number"]').filter({ visible: true }).fill('');
         await frame.locator('.demo-run').tap();
-        await expect(frame.locator('[role="alert"]')).toContainText('初始资金');
+        await expect(frame.locator('[role="alert"]')).toContainText(zhText.capital);
         await frame.locator('input[type="number"]').filter({ visible: true }).fill('100000');
         await frame.locator('.demo-run').tap();
         await expect(frame.locator('.result-comparison')).toBeVisible();
@@ -409,16 +488,16 @@ test.describe('simple phone experiment', () => {
         await expect(frame.locator('.summary-metrics:visible > div')).toHaveCount(3);
         await page.screenshot({ path: '/tmp/simtrade-simple-results.png' });
         await expect(frame.locator('.result-chart')).toHaveCount(0);
-        await frame.getByText('展开全部指标与解释', { exact: true }).tap();
+        await frame.getByText(zhText.moreMetrics, { exact: true }).tap();
         await expect(frame.locator('.summary-metrics:visible > div')).toHaveCount(16);
         expect(await frame.locator('.result-panel').evaluate(panel => {
             const reference = getComputedStyle(panel.querySelector('.result-rating > strong'));
             return [...panel.querySelectorAll('.summary-metrics dd')].every(value => { const style = getComputedStyle(value); return style.fontSize === reference.fontSize && style.fontWeight === reference.fontWeight; });
         })).toBe(true);
-        await frame.getByText('展开净值、盈亏与回撤图表', { exact: true }).tap();
+        await frame.getByText(zhText.showCharts, { exact: true }).tap();
         await expect(frame.locator('.result-chart')).toHaveCount(3);
         await page.screenshot({ path: '/tmp/simtrade-simple-charts.png' });
-        await frame.getByText('继续调整参数', { exact: true }).tap();
+        await frame.getByText(zhText.editAgain, { exact: true }).tap();
         await expect(input).toHaveValue('10');
         await page.locator('#change-desk-view').click();
         await expect(frame.locator('.monaco-editor')).toBeVisible();
@@ -483,23 +562,23 @@ test.describe('drafts, snapshots and lightweight loading', () => {
         await period.tap();
         await period.fill('10');
         await page.locator('#finish-desk-input').tap();
-        await frame.getByRole('button', { name: '1. 策略', exact: true }).tap();
-        await frame.locator('.strategy-choice').filter({ hasText: '5mv' }).tap();
+        await frame.getByRole('button', { name: zhText.strategyStep, exact: true }).tap();
+        await frame.locator('.strategy-choice[data-strategy="5mv"]').tap();
         await expect(frame.locator('.unsaved-dialog')).toBeVisible();
-        await frame.getByRole('button', { name: '取消切换', exact: true }).tap();
+        await frame.getByRole('button', { name: zhText.cancelSwitch, exact: true }).tap();
         await frame.locator('.strategy-continue').tap();
         await expect(period).toHaveValue('10');
-        await frame.getByRole('button', { name: '1. 策略', exact: true }).tap();
-        await frame.locator('.strategy-choice').filter({ hasText: '5mv' }).tap();
-        await frame.getByRole('button', { name: '保存并切换', exact: true }).tap();
-        await expect(frame.locator('.strategy-description')).toContainText('5mv');
-        await frame.locator('.strategy-choice').filter({ hasText: 'simple' }).tap();
+        await frame.getByRole('button', { name: zhText.strategyStep, exact: true }).tap();
+        await frame.locator('.strategy-choice[data-strategy="5mv"]').tap();
+        await frame.getByRole('button', { name: zhText.saveAndSwitch, exact: true }).tap();
+        await expect(frame.locator('.strategy-description')).toContainText(zhText.priceStrategy);
+        await frame.locator('.strategy-choice[data-strategy="simple"]').tap();
         await frame.locator('.strategy-continue').tap();
         await expect(period).toHaveValue('10');
         await period.tap();
         await period.fill('12');
         await page.locator('#finish-desk-input').tap();
-        await frame.getByRole('button', { name: '3. 运行', exact: true }).tap();
+        await frame.getByRole('button', { name: zhText.runStep, exact: true }).tap();
         await frame.locator('input[type="number"]').filter({ visible: true }).fill('250000');
         await page.reload();
         await page.locator('.product-preview').tap();
@@ -508,14 +587,14 @@ test.describe('drafts, snapshots and lightweight loading', () => {
         await expect(frame.locator('.mobile-parameters')).toBeHidden();
         await frame.locator('.strategy-continue').tap();
         await expect(frame.locator('input[name="short_window"]')).toHaveValue('12');
-        await expect(frame.getByText('已恢复上次草稿；修改会自动保留在本浏览器。', { exact: true })).toBeVisible();
-        await frame.getByRole('button', { name: '3. 运行', exact: true }).tap();
+        await expect(frame.getByText(zhText.draftRestored, { exact: true })).toBeVisible();
+        await frame.getByRole('button', { name: zhText.runStep, exact: true }).tap();
         await expect(frame.locator('input[type="number"]').filter({ visible: true })).toHaveValue('250000');
         await expect(frame.locator('.demo-run')).toBeDisabled();
-        await frame.getByRole('button', { name: '1. 策略', exact: true }).tap();
-        await frame.locator('.strategy-choice').filter({ hasText: '5mv' }).tap();
-        await frame.getByRole('button', { name: '放弃修改并切换', exact: true }).tap();
-        await frame.locator('.strategy-choice').filter({ hasText: 'simple' }).tap();
+        await frame.getByRole('button', { name: zhText.strategyStep, exact: true }).tap();
+        await frame.locator('.strategy-choice[data-strategy="5mv"]').tap();
+        await frame.getByRole('button', { name: zhText.discardAndSwitch, exact: true }).tap();
+        await frame.locator('.strategy-choice[data-strategy="simple"]').tap();
         await frame.locator('.strategy-continue').tap();
         await expect(frame.locator('input[name="short_window"]')).toHaveValue('10');
     });
@@ -531,38 +610,38 @@ test.describe('drafts, snapshots and lightweight loading', () => {
         await frame.locator('.demo-run').tap();
         await expect(frame.locator('.result-comparison')).toBeVisible();
         await frame.locator('.snapshot-current > summary').tap();
-        await expect(frame.locator('.snapshot-current')).toContainText('short_window=10');
+        await expect(frame.locator('.snapshot-current')).toContainText(zhText.shortPeriod10);
         await expect(frame.locator('.snapshot-current')).toContainText('250,000');
         await frame.locator('.comparison-settings > summary').tap();
-        await expect(frame.locator('.comparison-settings')).toContainText('short_window=5');
-        await frame.getByText('展开全部指标与解释', { exact: true }).tap();
-        await expect(frame.getByText('正收益区间占比', { exact: true })).toBeVisible();
-        await expect(frame.getByText('正收益区间数', { exact: true })).toBeVisible();
-        await frame.getByText('继续调整参数', { exact: true }).tap();
+        await expect(frame.locator('.comparison-settings')).toContainText(zhText.shortPeriod5);
+        await frame.getByText(zhText.moreMetrics, { exact: true }).tap();
+        await expect(frame.getByText(zhText.positiveRate, { exact: true })).toBeVisible();
+        await expect(frame.getByText(zhText.positiveIntervals, { exact: true })).toBeVisible();
+        await frame.getByText(zhText.editAgain, { exact: true }).tap();
         await period.tap(); await period.fill('12');
         await page.locator('#finish-desk-input').tap();
         await frame.locator('.demo-save').tap();
         await expect(frame.locator('.demo-run')).toBeVisible();
         await frame.locator('input[type="number"]').filter({ visible: true }).fill('300000');
         await frame.locator('.demo-run').tap();
-        await expect(frame.locator('.result-comparison')).toContainText('上次');
+        await expect(frame.locator('.result-comparison')).toContainText(zhText.previous);
         if (!await frame.locator('.comparison-settings').evaluate(element => element.open)) await frame.locator('.comparison-settings > summary').tap();
-        await expect(frame.locator('.comparison-settings')).toContainText('short_window=10');
-        await expect(frame.locator('.comparison-settings')).toContainText('short_window=12');
-        await expect(frame.locator('.comparison-settings')).toContainText('两次运行的资金');
+        await expect(frame.locator('.comparison-settings')).toContainText(zhText.shortPeriod10);
+        await expect(frame.locator('.comparison-settings')).toContainText(zhText.shortPeriod12);
+        await expect(frame.locator('.comparison-settings')).toContainText(zhText.differentSettings);
         await frame.locator('.history-list > summary').tap();
-        const old = frame.locator('.history-entry').filter({ hasText: 'short_window=10' });
+        const old = frame.locator('.history-entry').filter({ hasText: zhText.shortPeriod10 });
         await old.locator('button').tap();
         await expect(frame.locator('.result-rating')).toBeVisible();
         if (!await frame.locator('.snapshot-current').evaluate(element => element.open)) await frame.locator('.snapshot-current > summary').tap();
         await expect(frame.locator('.snapshot-current')).toContainText('250,000');
         const downloading = page.waitForEvent('download');
-        await frame.getByRole('button', { name: '导出', exact: true }).tap();
+        await frame.getByRole('button', { name: zhText.export, exact: true }).tap();
         const download = await downloading;
         const csv = await readFile(await download.path(), 'utf8');
         expect(csv).toContain('date,equity,strategy,short_window,long_window');
         expect(csv).toContain('simple,10,20,,1,250000');
-        expect(csv).toContain('120 个合成行情点');
+        expect(csv).toContain(zhText.syntheticPoints);
         await page.screenshot({ path: '/tmp/simtrade-run-snapshots.png' });
     });
 
@@ -603,17 +682,17 @@ test.describe('drafts, snapshots and lightweight loading', () => {
 
     test('FAQ explains simulation limits and saving through keyboard-accessible disclosure controls', async ({ page }) => {
         await page.goto('/');
-        await expect(page.locator('#faq-title')).toHaveText('常见问题');
+        await expect(page.locator('#faq-title')).toHaveText(zhText.faq);
         const questions = page.locator('#faq details');
         await expect(questions).toHaveCount(4);
         await questions.first().locator('summary').tap();
-        await expect(questions.first().locator('p')).toContainText('不会执行 Python');
+        await expect(questions.first().locator('p')).toContainText(zhText.noPython);
         await questions.nth(1).locator('summary').tap();
-        await expect(questions.nth(1).locator('p')).toContainText('不支持上传历史数据');
+        await expect(questions.nth(1).locator('p')).toContainText(zhText.noUpload);
         await questions.nth(3).locator('summary').focus();
         await page.keyboard.press('Enter');
         await expect(questions.nth(3).locator('p')).toBeVisible();
-        await expect(questions.nth(3).locator('p')).toContainText('导出 CSV');
+        await expect(questions.nth(3).locator('p')).toContainText(zhText.exportCSV);
     });
 });
 
@@ -664,10 +743,10 @@ test.describe('reduced motion', () => {
         await page.locator('.product-preview').tap();
         const frame = page.frameLocator('#desk-frame');
         await frame.locator('.strategy-continue').tap();
-        await frame.getByRole('button', { name: '3. 运行', exact: true }).tap();
+        await frame.getByRole('button', { name: zhText.runStep, exact: true }).tap();
         await frame.locator('.demo-run').tap();
         await expect(frame.locator('.result-comparison')).toBeVisible();
-        await frame.getByText('展开全部指标与解释', { exact: true }).tap();
+        await frame.getByText(zhText.moreMetrics, { exact: true }).tap();
         expect(await frame.locator('.mobile-experiment').evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0);
         expect(await page.locator('#desk-dialog').evaluate(element => element.getAnimations().length)).toBe(0);
         await page.locator('#close-desk').tap();
