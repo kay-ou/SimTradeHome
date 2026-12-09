@@ -7,7 +7,7 @@ import StrategyDescription from './strategy-description.jsx';
 const Chart = lazy(() => import('./chart.jsx'));
 
 export default function MobileExperiment({ strategyReady, onConfirmStrategy, language, dark, selected, sources, source, onStrategy, onParameter, onEditing, dirty, validation, save, run, cancel, start, end, setStart, setEnd, capital, setCapital, benchmark, setBenchmark, running, progress, result, resultState, history, onHistory, exportResult, step, guiding, session, t, text, number, invalid }) {
-    const [tab, setTab] = useState(0);
+    const [tab, setTab] = useState(() => !strategyReady ? 0 : step <= 1 ? 1 : step === 2 ? 2 : 3);
     const [charts, setCharts] = useState(false);
     const root = useRef(null);
     useEffect(() => { setTab(!strategyReady ? 0 : step <= 1 ? 1 : step === 2 ? 2 : 3); }, [step, session, strategyReady]);

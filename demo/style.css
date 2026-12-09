@@ -11,16 +11,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .run-panel { padding: 6px 12px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
 .run-panel label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
 .workbench { display: grid; flex: 1; min-height: 0; }
-.left-pane { min-width: 0; display: grid; grid-template-rows: 42% 24% 1fr; overflow: hidden; border-right: 1px solid var(--line); }
+.left-pane { min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr) minmax(120px, 30%); overflow: hidden; border-right: 1px solid var(--line); }
 .pane-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .strategy-panel { padding: 8px; overflow: auto; }
 .strategy-item { display: flex; width: 100%; padding: 3px 6px; margin-bottom: 1px; border: 0; border-radius: 4px; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .strategy-item.selected { background: var(--selected); }
 .strategy-item:hover { background: var(--selected); }
-.multi-panel { border-top: 1px solid var(--line); padding: 8px; overflow: auto; }
-.multi-panel > strong { display: block; margin-bottom: 8px; }
-.multi-panel > label { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 4px; }
-.multi-panel > button { margin-top: 6px; }
 .terminal-panel { border-top: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; }
 .terminal-panel .pane-heading { padding: 4px 8px; margin: 0; border-bottom: 1px solid var(--line); }
 .terminal-text { flex: 1; padding: 8px; font: 12px/1.6 Consolas, monospace; color: var(--secondary); }

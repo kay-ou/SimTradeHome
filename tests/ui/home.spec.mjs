@@ -121,6 +121,28 @@ test.describe('desktop', () => {
         await expect(page.locator('#finish-desk-input')).toBeDisabled();
         await expect(frame.locator('.guide-step-1')).toBeVisible();
     });
+
+    test('first switch from desktop to simple experiment starts at strategy selection', async ({ page }) => {
+        const frame = await openWorkspace(page);
+        await expect(frame.locator('.multi-panel')).toHaveCount(0);
+        await expect(frame.getByText('Multi-strategy', { exact: true })).toHaveCount(0);
+        await page.locator('#change-desk-view').click();
+        await expect(frame.locator('.strategy-choices')).toBeVisible();
+        await expect(frame.locator('.experiment-tabs button').first()).toHaveAttribute('aria-current', 'step');
+        await expect(frame.locator('.mobile-parameters')).toBeHidden();
+        await expect(frame.locator('.experiment-tabs button').nth(1)).toBeDisabled();
+        await page.locator('#desk-language-selector').selectOption('zh');
+        await expect(frame.locator('.strategy-heading')).toHaveText('先选择一个策略');
+        await expect(frame.locator('.mobile-parameters')).toBeHidden();
+        await frame.locator('.strategy-continue').click();
+        await expect(frame.locator('.mobile-parameters')).toBeVisible();
+        await page.locator('#change-desk-view').click();
+        await expect(frame.locator('.monaco-editor')).toBeVisible();
+        await expect(frame.locator('.multi-panel')).toHaveCount(0);
+        await page.screenshot({ path: '/tmp/simtrade-workspace-without-combination.png' });
+        await page.locator('#change-desk-view').click();
+        await expect(frame.locator('.mobile-parameters')).toBeVisible();
+    });
 });
 
 test.describe('mobile focus regression', () => {
