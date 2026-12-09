@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 
 const sample = await readFile(new URL('../../demo/src/sample-strategy.txt', import.meta.url), 'utf8');
 
@@ -142,6 +142,28 @@ test.describe('desktop', () => {
         await page.screenshot({ path: '/tmp/simtrade-workspace-without-combination.png' });
         await page.locator('#change-desk-view').click();
         await expect(frame.locator('.mobile-parameters')).toBeVisible();
+    });
+
+    test('desktop switching and creating strategies protect unsaved code and invalid edits', async ({ page }) => {
+        const frame = await openWorkspace(page);
+        await replaceSource(page, frame, sample.replace('short_window = 5', 'short_window = 11'));
+        await frame.locator('.strategy-item').filter({ hasText: '5mv' }).click();
+        await frame.getByRole('button', { name: 'Save and switch', exact: true }).click();
+        await expect(frame.locator('.strategy-item.selected')).toHaveText('5mv');
+        await frame.locator('.strategy-item').filter({ hasText: 'simple' }).click();
+        await expect(frame.locator('.view-line').filter({ hasText: 'context.short_window' })).toContainText('11');
+        await replaceSource(page, frame, sample.replace('short_window = 5', 'short_window = 61'));
+        await frame.locator('.strategy-item').filter({ hasText: '5mv' }).click();
+        await expect(frame.getByRole('button', { name: 'Save and switch', exact: true })).toBeDisabled();
+        await frame.getByRole('button', { name: 'Cancel switch', exact: true }).click();
+        await expect(frame.locator('.parameter-errors')).toContainText('short_window');
+        await frame.locator('.strategy-panel .pane-heading button').click();
+        await frame.locator('.strategy-panel input').fill('my-draft');
+        await frame.locator('.strategy-panel input').press('Enter');
+        await expect(frame.locator('.unsaved-dialog')).toBeVisible();
+        await frame.getByRole('button', { name: 'Discard and switch', exact: true }).click();
+        await expect(frame.locator('.strategy-item.selected')).toHaveText('my-draft');
+        await expect(frame.locator('.parameter-errors')).toHaveCount(0);
     });
 });
 
@@ -404,5 +426,145 @@ test.describe('narrow simple phone experiment', () => {
         await frame.locator('.demo-run').tap();
         await expect(frame.locator('.result-comparison')).toBeVisible();
         expect(await page.locator('.desk-viewport').evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+    });
+});
+
+test.describe('drafts, snapshots and lightweight loading', () => {
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'zh-CN' });
+
+    test('switching protects edits and a refresh restores the draft and settings', async ({ page }) => {
+        let frame = await openWorkspace(page, true, true);
+        const period = frame.locator('input[name="short_window"]');
+        await period.tap();
+        await period.fill('10');
+        await page.locator('#finish-desk-input').tap();
+        await frame.getByRole('button', { name: '1. 策略', exact: true }).tap();
+        await frame.locator('.strategy-choice').filter({ hasText: '5mv' }).tap();
+        await expect(frame.locator('.unsaved-dialog')).toBeVisible();
+        await frame.getByRole('button', { name: '取消切换', exact: true }).tap();
+        await frame.locator('.strategy-continue').tap();
+        await expect(period).toHaveValue('10');
+        await frame.getByRole('button', { name: '1. 策略', exact: true }).tap();
+        await frame.locator('.strategy-choice').filter({ hasText: '5mv' }).tap();
+        await frame.getByRole('button', { name: '保存并切换', exact: true }).tap();
+        await expect(frame.locator('.strategy-description')).toContainText('5mv');
+        await frame.locator('.strategy-choice').filter({ hasText: 'simple' }).tap();
+        await frame.locator('.strategy-continue').tap();
+        await expect(period).toHaveValue('10');
+        await period.tap();
+        await period.fill('12');
+        await page.locator('#finish-desk-input').tap();
+        await frame.getByRole('button', { name: '3. 运行', exact: true }).tap();
+        await frame.locator('input[type="number"]').filter({ visible: true }).fill('250000');
+        await page.reload();
+        await page.locator('.product-preview').tap();
+        frame = page.frameLocator('#desk-frame');
+        await expect(frame.locator('input[name="short_window"]')).toHaveValue('12');
+        await expect(frame.getByText('已恢复上次草稿；修改会自动保留在本浏览器。', { exact: true })).toBeVisible();
+        await frame.getByRole('button', { name: '3. 运行', exact: true }).tap();
+        await expect(frame.locator('input[type="number"]').filter({ visible: true })).toHaveValue('250000');
+        await expect(frame.locator('.demo-run')).toBeDisabled();
+        await frame.getByRole('button', { name: '1. 策略', exact: true }).tap();
+        await frame.locator('.strategy-choice').filter({ hasText: '5mv' }).tap();
+        await frame.getByRole('button', { name: '放弃修改并切换', exact: true }).tap();
+        await frame.locator('.strategy-choice').filter({ hasText: 'simple' }).tap();
+        await frame.locator('.strategy-continue').tap();
+        await expect(frame.locator('input[name="short_window"]')).toHaveValue('10');
+    });
+
+    test('results, history and CSV use the frozen settings of the selected run', async ({ page }) => {
+        const frame = await openWorkspace(page, true, true);
+        const period = frame.locator('input[name="short_window"]');
+        await period.tap(); await period.fill('10');
+        await page.locator('#finish-desk-input').tap();
+        await frame.locator('.demo-save').tap();
+        await expect(frame.locator('.demo-run')).toBeVisible();
+        await frame.locator('input[type="number"]').filter({ visible: true }).fill('250000');
+        await frame.locator('.demo-run').tap();
+        await expect(frame.locator('.result-comparison')).toBeVisible();
+        await frame.locator('.snapshot-current > summary').tap();
+        await expect(frame.locator('.snapshot-current')).toContainText('short_window=10');
+        await expect(frame.locator('.snapshot-current')).toContainText('250,000');
+        await frame.locator('.comparison-settings > summary').tap();
+        await expect(frame.locator('.comparison-settings')).toContainText('short_window=5');
+        await frame.getByText('展开全部指标与解释', { exact: true }).tap();
+        await expect(frame.getByText('正收益区间占比', { exact: true })).toBeVisible();
+        await expect(frame.getByText('正收益区间数', { exact: true })).toBeVisible();
+        await frame.getByText('继续调整参数', { exact: true }).tap();
+        await period.tap(); await period.fill('12');
+        await page.locator('#finish-desk-input').tap();
+        await frame.locator('.demo-save').tap();
+        await expect(frame.locator('.demo-run')).toBeVisible();
+        await frame.locator('input[type="number"]').filter({ visible: true }).fill('300000');
+        await frame.locator('.demo-run').tap();
+        await expect(frame.locator('.result-comparison')).toContainText('上次');
+        if (!await frame.locator('.comparison-settings').evaluate(element => element.open)) await frame.locator('.comparison-settings > summary').tap();
+        await expect(frame.locator('.comparison-settings')).toContainText('short_window=10');
+        await expect(frame.locator('.comparison-settings')).toContainText('short_window=12');
+        await expect(frame.locator('.comparison-settings')).toContainText('两次运行的资金');
+        await frame.locator('.history-list > summary').tap();
+        const old = frame.locator('.history-entry').filter({ hasText: 'short_window=10' });
+        await old.locator('button').tap();
+        await expect(frame.locator('.result-rating')).toBeVisible();
+        if (!await frame.locator('.snapshot-current').evaluate(element => element.open)) await frame.locator('.snapshot-current > summary').tap();
+        await expect(frame.locator('.snapshot-current')).toContainText('250,000');
+        const downloading = page.waitForEvent('download');
+        await frame.getByRole('button', { name: '导出', exact: true }).tap();
+        const download = await downloading;
+        const csv = await readFile(await download.path(), 'utf8');
+        expect(csv).toContain('date,equity,strategy,short_window,long_window');
+        expect(csv).toContain('simple,10,20,,1,250000');
+        expect(csv).toContain('120 个合成行情点');
+        await page.screenshot({ path: '/tmp/simtrade-run-snapshots.png' });
+    });
+
+    test('simple experiment stays below 400KB of JavaScript until the desktop view is opened', async ({ page }) => {
+        const frame = await openWorkspace(page, true, true, false);
+        const bytes = await frame.locator('.mobile-experiment').evaluate(() => performance.getEntriesByType('resource').filter(entry => entry.initiatorType === 'script').reduce((total, entry) => total + entry.decodedBodySize, 0));
+        expect(bytes).toBeGreaterThan(0);
+        expect(bytes).toBeLessThan(400000);
+        await page.locator('#change-desk-view').click();
+        await expect(frame.locator('.monaco-editor')).toBeVisible();
+        const fullBytes = await frame.locator('.app-desktop').evaluate(() => performance.getEntriesByType('resource').filter(entry => entry.initiatorType === 'script').reduce((total, entry) => total + entry.decodedBodySize, 0));
+        expect(fullBytes).toBeGreaterThan(bytes + 800000);
+    });
+
+    test('loading completion waits for the desktop chunk and keeps recovery available while it is delayed', async ({ page }) => {
+        const assets = await readdir('_site/demo/assets');
+        const contents = await Promise.all(assets.filter(file => file.endsWith('.js')).map(async file => ({ file, code: await readFile(`_site/demo/assets/${file}`, 'utf8') })));
+        const desktop = contents.find(asset => asset.code.includes('app-desktop '));
+        expect(desktop).toBeTruthy();
+        let release;
+        const gate = new Promise(resolve => { release = resolve; });
+        await page.clock.install();
+        await page.route(`**/demo/assets/${desktop.file}`, async route => { await gate; await route.continue(); });
+        try {
+            await page.goto('/');
+            // Switching views must keep recovery available while the desktop component loads.
+            await page.locator('.product-preview').tap();
+            await page.locator('#change-desk-view').click();
+            const frame = page.frameLocator('#desk-frame');
+            await expect(frame.locator('.workspace-loading')).toBeVisible();
+            await page.clock.fastForward(21000);
+            await expect(page.locator('#retry-desk')).toBeVisible();
+            release();
+            await expect(frame.locator('.app-desktop')).toBeVisible();
+            await expect(page.locator('#retry-desk')).toBeHidden();
+        } finally { release(); }
+    });
+
+    test('FAQ explains simulation limits and saving through keyboard-accessible disclosure controls', async ({ page }) => {
+        await page.goto('/');
+        await expect(page.locator('#faq-title')).toHaveText('常见问题');
+        const questions = page.locator('#faq details');
+        await expect(questions).toHaveCount(4);
+        await questions.first().locator('summary').tap();
+        await expect(questions.first().locator('p')).toContainText('不会执行 Python');
+        await questions.nth(1).locator('summary').tap();
+        await expect(questions.nth(1).locator('p')).toContainText('不支持上传历史数据');
+        await questions.nth(3).locator('summary').focus();
+        await page.keyboard.press('Enter');
+        await expect(questions.nth(3).locator('p')).toBeVisible();
+        await expect(questions.nth(3).locator('p')).toContainText('导出 CSV');
     });
 });

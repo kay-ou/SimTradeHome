@@ -435,6 +435,15 @@
     "deskLoadFailed": "Arbeitsbereich konnte nicht geladen werden. Verbindung prüfen und erneut versuchen.",
     "deskChooseStrategy": "1/4 Strategie wählen · Regeln lesen, dann Strategie verwenden und Parameter anpassen wählen.",
     "deskCompactEdit": "2/4 Parameter ändern · MA-Werte im blinkenden Rahmen anpassen.",
-    "deskCompactSave": "2/4 Parameter speichern · Speichern im blinkenden Rahmen wählen."
+    "deskCompactSave": "2/4 Parameter speichern · Speichern im blinkenden Rahmen wählen.",
+    "faqTitle": "Häufige Fragen",
+    "faqPythonQuestion": "Führt dieses Experiment Python-Code aus?",
+    "faqPythonAnswer": "Nein. Nur unterstützte MA-Parameter beeinflussen die Browsersimulation. Weiterer Code dient der Erklärung; es werden weder Python-Befehle noch reale Trades ausgeführt.",
+    "faqMarketQuestion": "Kann ich echte Marktdaten verwenden?",
+    "faqMarketAnswer": "Diese Seite nutzt 120 synthetische Kurspunkte und unterstützt keine historischen Datenuploads. Eigene Daten und Strategien lassen sich in der Desktop-App oder im Python-Framework untersuchen.",
+    "faqToolsQuestion": "Wie unterscheiden sich Desktop-App und Python-Framework?",
+    "faqToolsAnswer": "Die Desktop-App bietet einen grafischen Forschungsablauf. Das Python-Framework eignet sich zum Schreiben und Erweitern eigenen Forschungscodes. Lizenz und Einrichtung stehen in den jeweiligen Projektdokumentationen.",
+    "faqSaveQuestion": "Wie kann ich mein Experiment aufbewahren?",
+    "faqSaveAnswer": "Codeentwurf und Einstellungen bleiben im selben Browser und werden nach dem Neuladen wiederhergestellt. Ergebnisse bleiben in dieser Seitensitzung; CSV-Export speichert Kurve, Strategieparameter und Simulationshinweise."
   }
 }

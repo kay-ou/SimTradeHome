@@ -15,6 +15,7 @@ export function initDeskDemo(translate, getLanguage) {
     let view = matchMedia('(max-width: 900px)').matches ? 'compact' : 'full';
     dialog.dataset.view = view;
     let loadTimer;
+    let viewLoaded = false;
     const loadFailed = () => { loading.hidden = false; loading.textContent = translate('home.deskLoadFailed'); retry.hidden = false; };
     const watchLoading = () => { clearTimeout(loadTimer); retry.hidden = true; loading.hidden = false; loading.textContent = translate('home.deskLoading'); loadTimer = setTimeout(loadFailed, 20000); };
     let inputFocused = false;
@@ -129,15 +130,16 @@ export function initDeskDemo(translate, getLanguage) {
         lastNavigation = undefined;
         interactedStep = undefined;
         configure(true);
-        if (!ready) watchLoading();
+        if (!viewLoaded) watchLoading();
     }));
     document.getElementById('close-desk').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => { clearTimeout(loadTimer); inputFocused = false; cancelAnimationFrame(caretFrame); cancelNavigation(); renderHint(); });
     frame.addEventListener('error', loadFailed);
-    retry.addEventListener('click', () => { ready = false; watchLoading(); const url = new URL(frame.src); url.searchParams.set('retry', Date.now()); frame.src = url.href; });
+    retry.addEventListener('click', () => { ready = false; viewLoaded = false; watchLoading(); const url = new URL(frame.src); url.searchParams.set('view', view); url.searchParams.set('retry', Date.now()); frame.src = url.href; });
     changeView.addEventListener('click', () => {
         cancelNavigation(); inputDocument?.activeElement?.blur(); inputFocused = false;
         view = view === 'compact' ? 'full' : 'compact'; dialog.dataset.view = view;
+        viewLoaded = false; watchLoading();
         frame.style.height = ''; lastNavigation = undefined; interactedStep = undefined;
         viewport.scrollTo({ left: 0, top: 0, behavior: 'instant' }); render(); configure(true);
     });
@@ -164,9 +166,10 @@ export function initDeskDemo(translate, getLanguage) {
     });
     addEventListener('message', event => {
         if (event.source !== frame.contentWindow || event.origin !== location.origin) return;
-        if (event.data?.type === 'desk-demo-load-error') { ready = false; clearTimeout(loadTimer); loadFailed(); }
+        if (event.data?.type === 'desk-demo-load-error') { ready = false; viewLoaded = false; clearTimeout(loadTimer); loadFailed(); }
+        if (event.data?.type === 'desk-demo-view-ready' && event.data.view === view) { viewLoaded = true; clearTimeout(loadTimer); loading.hidden = true; retry.hidden = true; }
         if (event.data?.type === 'desk-demo-ready') {
-            ready = true; clearTimeout(loadTimer); loading.hidden = true; retry.hidden = true;
+            ready = true;
             inputDocument = frame.contentDocument;
             inputDocument.addEventListener('focusin', event => {
                 if (editable(event.target)) {

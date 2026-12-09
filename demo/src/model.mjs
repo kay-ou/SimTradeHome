@@ -1,5 +1,21 @@
 import { runScenario, scenarioPrices } from '../../js/strategy-demo.mjs';
 
+export function snapshotSettings(result) {
+    return { strategy: result.strategy, parameters: { ...result.parameters }, capital: result.capital, start: result.start, end: result.end, benchmarkCode: result.benchmarkCode, frequency: result.frequency, broker: result.broker };
+}
+
+export function exportDemoCSV(result, note) {
+    const single = result.strategy === '5mv' || result.strategy === 'random';
+    const escape = value => {
+        let text = String(value ?? '');
+        if (typeof value === 'string' && /^[=+@\t\r-]/.test(text)) text = "'" + text;
+        return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+    };
+    const metadata = [result.strategy, single ? '' : result.parameters.shortWindow, single ? '' : result.parameters.window, single ? result.parameters.window : '', result.parameters.exposure, result.capital, result.start, result.end, result.benchmarkCode, result.frequency, result.broker, note];
+    const header = 'date,equity,strategy,short_window,long_window,ma_period,exposure,initial_capital,start,end,benchmark,frequency,broker,simulation_note';
+    return '\uFEFF' + header + '\n' + result.dates.map((date, index) => [date, (result.equity[index] * result.capital).toFixed(2), ...metadata].map(escape).join(',')).join('\n');
+}
+
 export function updateDemoParameter(source, name, value) {
     const assignment = new RegExp(`^(\\s*context\\.${name}\\s*=)[^\\n]*`, 'm');
     if (!assignment.test(source)) return `${source}\ncontext.${name} = ${value}`;

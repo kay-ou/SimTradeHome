@@ -434,6 +434,15 @@
     "deskLoadFailed": "工作台暂时无法加载，请检查网络后重试。",
     "deskChooseStrategy": "1/4 选择策略 · 先看交易规则，再点击「使用此策略，调整参数」。",
     "deskCompactEdit": "2/4 修改参数 · 调整闪烁框内的均线数值。",
-    "deskCompactSave": "2/4 保存参数 · 点击闪烁框内的保存按钮。"
+    "deskCompactSave": "2/4 保存参数 · 点击闪烁框内的保存按钮。",
+    "faqTitle": "常见问题",
+    "faqPythonQuestion": "这个实验会执行 Python 代码吗？",
+    "faqPythonAnswer": "不会。只有支持的均线参数参与浏览器模拟，其余代码用于说明，不会执行 Python 命令或真实交易。",
+    "faqMarketQuestion": "这里可以使用真实行情吗？",
+    "faqMarketAnswer": "当前网页使用120个合成行情点，不支持上传历史数据。需要使用自己的行情和策略时，可进入桌面版或 Python 框架继续研究。",
+    "faqToolsQuestion": "桌面版与 Python 框架有什么区别？",
+    "faqToolsAnswer": "桌面版提供图形化研究工作流；Python 框架适合编写和扩展研究代码。许可与安装要求请查看各项目说明。",
+    "faqSaveQuestion": "怎样保留我的实验？",
+    "faqSaveAnswer": "草稿代码和设置会在同一浏览器中保留，刷新后可以恢复。已完成的结果只保留在本次页面会话中；导出 CSV 可保存资产曲线、策略参数和模拟说明。"
   }
 }

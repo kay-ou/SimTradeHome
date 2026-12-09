@@ -434,6 +434,15 @@
     "deskLoadFailed": "The workspace could not load. Check your connection and try again.",
     "deskChooseStrategy": "1/4 Choose a strategy · Read its rules, then select Use this strategy and adjust parameters.",
     "deskCompactEdit": "2/4 Edit parameters · Adjust MA values inside the flashing box.",
-    "deskCompactSave": "2/4 Save parameters · Select Save inside the flashing box."
+    "deskCompactSave": "2/4 Save parameters · Select Save inside the flashing box.",
+    "faqTitle": "Frequently asked questions",
+    "faqPythonQuestion": "Does this experiment run Python?",
+    "faqPythonAnswer": "No. Only supported MA parameters affect the browser simulation. The remaining code is shown for explanation; no Python commands or real trades run here.",
+    "faqMarketQuestion": "Can I use real market data here?",
+    "faqMarketAnswer": "This page uses 120 synthetic price points and does not accept historical data uploads. For your own data and strategies, use the desktop app or the Python framework.",
+    "faqToolsQuestion": "How do the desktop app and Python framework differ?",
+    "faqToolsAnswer": "The desktop app offers a graphical research workflow. The Python framework is for writing and extending your own research code. See each project's documentation for licensing and setup.",
+    "faqSaveQuestion": "How can I keep my experiment?",
+    "faqSaveAnswer": "Draft code and settings are restored in the same browser after a refresh. Completed results stay in this page session; export the CSV to keep the curve, strategy parameters and simulation notes."
   }
 }

@@ -101,6 +101,12 @@ h1 { font-size: clamp(44px, 4.5vw, 65px); font-weight: 500; letter-spacing: -.02
 .desk-viewport { overflow: auto; min-height: 0; overscroll-behavior: contain; }
 #desk-frame { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border: 0; }
 .desk-dialog[data-view="compact"] #desk-frame { min-width: 0; aspect-ratio: auto; }
+.faq-section { max-width: 940px; }
+.faq-list { margin-top: 28px; }
+.faq-list details { border-top: 1px solid var(--border); padding: 16px 0; }
+.faq-list summary { min-height: 44px; padding: 8px 0; font-size: 15px; cursor: pointer; }
+.faq-list p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.faq-list a { display: inline-block; margin-top: 10px; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 #change-desk-view { color: var(--accent); border-color: var(--accent); }
 body:has(dialog:modal) { overflow: hidden; }
 @media (max-width: 900px) {

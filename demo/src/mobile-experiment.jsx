@@ -3,22 +3,26 @@ import ResultSummary from './result-summary.jsx';
 import NextActions from './next-actions.jsx';
 import { localizeComments } from './localize-comments.mjs';
 import StrategyDescription from './strategy-description.jsx';
+import RunSettings, { parameterSummary } from './run-settings.jsx';
 
 const Chart = lazy(() => import('./chart.jsx'));
 
-export default function MobileExperiment({ strategyReady, onConfirmStrategy, language, dark, selected, sources, source, onStrategy, onParameter, onEditing, dirty, validation, save, run, cancel, start, end, setStart, setEnd, capital, setCapital, benchmark, setBenchmark, running, progress, result, resultState, history, onHistory, exportResult, step, guiding, session, t, text, number, invalid }) {
+export default function MobileExperiment({ onReady, draftMessage, strategyReady, onConfirmStrategy, language, dark, selected, sources, source, onStrategy, onParameter, onEditing, dirty, validation, save, run, cancel, start, end, setStart, setEnd, capital, setCapital, benchmark, setBenchmark, running, progress, result, resultState, history, onHistory, exportResult, step, guiding, session, t, text, number, invalid }) {
     const [tab, setTab] = useState(() => !strategyReady ? 0 : step <= 1 ? 1 : step === 2 ? 2 : 3);
     const [charts, setCharts] = useState(false);
     const root = useRef(null);
     useEffect(() => { setTab(!strategyReady ? 0 : step <= 1 ? 1 : step === 2 ? 2 : 3); }, [step, session, strategyReady]);
     useEffect(() => {
+        onReady('compact');
+        const node = root.current;
         const observer = new ResizeObserver(() => {
-            parent.postMessage({ type: 'desk-demo-height', height: root.current.scrollHeight }, location.origin);
+            if (!node.isConnected) return;
+            parent.postMessage({ type: 'desk-demo-height', height: node.scrollHeight }, location.origin);
             dispatchEvent(new Event('desk-guide-layout'));
         });
-        observer.observe(root.current);
+        observer.observe(node);
         return () => observer.disconnect();
-    }, []);
+    }, [onReady]);
     const names = selected === '5mv' || selected === 'random' ? ['ma_period'] : ['short_window', 'long_window'];
     const highlight = target => guiding && !running && step === target ? ' mobile-guide-target' : '';
     return <main ref={root} className={`mobile-experiment ${dark ? 'dark' : ''}`} data-step={step} data-guiding={guiding}>
@@ -31,6 +35,7 @@ export default function MobileExperiment({ strategyReady, onConfirmStrategy, lan
             <button className="experiment-primary strategy-continue" disabled={running} onClick={() => { onConfirmStrategy(); setTab(1); }}>{text('continueParameters')}</button>
         </section>
         <section hidden={tab !== 1}>
+            <p className="experiment-note" role="status">{draftMessage}</p>
             <p className="selected-strategy">{text('selectedStrategy')}: {text(`strategy.${selected === '5mv' ? 'price' : selected === 'random' ? 'half' : 'dual'}.title`)} · {selected}</p>
             <div className={`mobile-parameters${highlight(0)}`}>
                 {names.map(name => <label className="experiment-field" key={name}>{text(name)}<input name={name} type="number" inputMode="numeric" min="1" max="60" step="1" disabled={running} value={source.match(new RegExp(`^\\s*context\\.${name}\\s*=\\s*([^#\\n]*)`, 'm'))?.[1].trim() || ''} onFocus={() => onEditing(true)} onBlur={() => onEditing(false)} onChange={event => onParameter(name, event.target.value)} /></label>)}
@@ -64,7 +69,7 @@ export default function MobileExperiment({ strategyReady, onConfirmStrategy, lan
             {resultState !== 'example' && !running ? <NextActions text={text} onEdit={() => setTab(1)} /> : null}
             <details className="result-details" onToggle={event => setCharts(event.currentTarget.open)}><summary>{text('showCharts')}</summary>{charts ? <Suspense fallback={<p role="status">{text('loadingCharts')}</p>}><h3>{t('result.chart.nav', { benchmark: result.benchmarkCode })}</h3><Chart result={result} dark={dark} buy sell t={t} /><h3>{t('result.chart.pnl')}</h3><Chart result={result} kind="pnl" dark={dark} t={t} /><h3>{t('result.chart.drawdown')}</h3><Chart result={result} kind="drawdown" dark={dark} t={t} /></Suspense> : null}</details>
             <details className="result-details"><summary>{t('result.table.trades')}</summary><div className="experiment-table"><table><thead><tr><th>{t('result.table.date')}</th><th>{t('result.table.side')}</th><th>{t('result.series.strategyNav')}</th></tr></thead><tbody>{result.changes.map(change => <tr key={change.index}><td>{result.dates[change.index]}</td><td>{t(`result.series.${change.side}`)}</td><td>{number(result.equity[change.index])}</td></tr>)}</tbody></table></div></details>
-            {history.length ? <details className="result-details"><summary>{t('result.history.scope.all')}</summary>{history.map(entry => <button className="experiment-secondary" key={entry.key} onClick={() => onHistory(entry)}>{entry.strategy} · {entry.time} · {number(entry.totalReturn * 100)}%</button>)}</details> : null}
+            {history.length ? <details className="result-details history-list"><summary>{text('historyTitle')}</summary>{history.map(entry => <section className="history-entry" key={entry.key}><button className="experiment-secondary" onClick={() => onHistory(entry)}>{entry.strategy} · {entry.time} · {number(entry.totalReturn * 100)}%</button><p>{parameterSummary(entry)}</p><details><summary>{text('snapshotTitle')}</summary><RunSettings result={entry} text={text} number={number} t={t} /></details></section>)}</details> : null}
             <button className="experiment-secondary" onClick={exportResult}>{t('result.export.btn')}</button>
             <p className="simulation-note">{text('simulationNote')}</p>
         </section>

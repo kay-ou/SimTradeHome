@@ -146,3 +146,25 @@ body:has(.mobile-experiment), body:has(.mobile-experiment) #root { height: auto;
 .strategy-clarification { margin: 10px 0 0; border-top: 1px solid var(--line); padding-top: 8px; }
 .selected-strategy { margin: 12px 0; font-size: 12px; color: var(--secondary); }
 @media (prefers-reduced-motion: reduce) { .mobile-guide-target { animation: none; } }
+
+.workspace-loading { padding: 20px; font-size: 13px; }
+.unsaved-dialog { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(400px, calc(100% - 24px)); margin: 0; max-width: none; padding: 18px; border: 1px solid #b92360; border-radius: 12px; background: #fff; color: #232027; font-size: 13px; line-height: 1.6; }
+.unsaved-dialog.dark { background: #191519; color: #f1e6eb; }
+.unsaved-dialog::backdrop { background: #0008; }
+.unsaved-dialog h2 { margin: 0 0 10px; font-size: 16px; }
+.unsaved-dialog p { margin: 0 0 12px; }
+.unsaved-actions { display: grid; gap: 8px; }
+.unsaved-actions button { min-height: 44px; padding: 8px; border: 1px solid #b92360; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.unsaved-actions button:first-child { background: #b92360; color: #fff; }
+.unsaved-actions button:disabled { opacity: .5; cursor: default; }
+.settings-snapshot { margin: 8px 0; font-size: 12px; line-height: 1.6; }
+.settings-snapshot > div { display: grid; grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr); gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.settings-snapshot dt { color: var(--secondary); }
+.settings-snapshot dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.comparison-settings h4 { font-size: 12px; margin: 12px 0 4px; }
+.comparison-settings > p { font-size: 12px; color: var(--secondary); }
+.history-entry { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.history-entry > p { margin: 6px 0; font-size: 11px; overflow-wrap: anywhere; }
+.history-entry summary { min-height: 36px; cursor: pointer; }
+.history-settings { min-width: 130px; font-size: 11px; overflow-wrap: anywhere; }
+.history-settings summary { cursor: pointer; }
