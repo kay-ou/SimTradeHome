@@ -86,3 +86,49 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .result-comparison th { font-weight: 400; }
 .result-comparison th:first-child { text-align: left; }
 .result-comparison p { margin: 6px 0 0; color: var(--secondary); font-size: 11px; line-height: 1.6; }
+
+.setting-notes { margin-top: 6px; font-size: 11px; color: var(--secondary); }
+.setting-notes summary, .result-details summary, .metric-explanation summary { cursor: pointer; }
+.setting-notes p { margin: 6px 0; }
+.summary-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.summary-metrics > div { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.summary-metrics dt { font-size: 12px; color: var(--secondary); }
+.summary-metrics dd { margin: 6px 0 0; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.metric-explanation p { margin: 6px 0; font-size: 12px; line-height: 1.6; }
+.result-details { border-top: 1px solid var(--line); margin-top: 10px; padding: 10px 0; }
+.result-details > summary { min-height: 32px; font-size: 13px; }
+.result-next { padding: 12px; margin: 12px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--selected); }
+.result-next h3 { font-size: 14px; margin: 0 0 8px; }
+.result-next button, .result-next a { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 6px 0 0; padding: 8px 10px; border: 1px solid #f63b83; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 12px; cursor: pointer; text-decoration: none; }
+.mobile-experiment { width: 100%; max-width: 680px; margin: auto; padding: 16px; color: #232027; background: #fff; font-size: 14px; line-height: 1.6; --line: #e9dfe4; --secondary: #655561; --selected: #fff0f5; }
+.mobile-experiment.dark { color: #f1e6eb; background: #191519; --line: #4c3641; --secondary: #c2aeb8; --selected: #35202b; }
+body:has(.mobile-experiment), body:has(.mobile-experiment) #root { height: auto; }
+.experiment-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.experiment-tabs button { min-height: 44px; padding: 6px; background: transparent; border: 1px solid var(--line); border-radius: 8px; color: inherit; font: inherit; font-size: 13px; cursor: pointer; overflow-wrap: anywhere; }
+.experiment-tabs button[aria-current] { background: var(--selected); border-color: #f63b83; font-weight: 600; }
+.experiment-note, .setting-help { margin: 12px 0; font-size: 12px; color: var(--secondary); }
+.experiment-field { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; font-weight: 500; }
+.experiment-field input, .experiment-field select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; background: transparent; color: inherit; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; color-scheme: light; }
+.dark .experiment-field input, .dark .experiment-field select { color-scheme: dark; }
+.experiment-field option { color: #232027; background: #fff; }
+.mobile-parameters { padding: 6px 10px; border-radius: 8px; }
+.mobile-parameters > p { font-size: 12px; color: var(--secondary); }
+.experiment-primary, .experiment-secondary { min-height: 44px; width: 100%; margin: 10px 0 0; padding: 10px; border: 1px solid #b92360; border-radius: 8px; font: inherit; cursor: pointer; }
+.experiment-primary { background: #b92360; color: #fff; }
+.experiment-secondary { background: transparent; color: inherit; }
+.mobile-experiment button:disabled { opacity: .5; cursor: default; }
+.mobile-experiment :focus-visible { outline: 2px solid #f63b83; outline-offset: 3px; }
+.mobile-guide-target { outline: 2px solid #f63b83; outline-offset: 3px; animation: mobile-guide-glow 1.6s ease-in-out infinite; }
+@keyframes mobile-guide-glow { 50% { outline-color: #f63b8340; box-shadow: 0 0 10px #f63b8350; } }
+.mobile-experiment .result-panel { overflow: visible; padding: 6px 0; }
+.mobile-experiment .summary-metrics { grid-template-columns: 1fr; }
+.mobile-experiment .summary-metrics > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mobile-experiment .summary-metrics dt { flex: 1; }
+.mobile-experiment .summary-metrics dd { flex-shrink: 0; }
+.mobile-experiment .result-details > summary { min-height: 44px; }
+.mobile-experiment .result-next button, .mobile-experiment .result-next a { width: 100%; margin-right: 0; font-size: 14px; }
+.experiment-code { max-height: 360px; overflow: auto; padding: 10px; border: 1px solid var(--line); font: 12px/1.7 Consolas, monospace; }
+.experiment-table { overflow: auto; }
+.experiment-table table { width: 100%; font-size: 12px; border-collapse: collapse; }
+.experiment-table th, .experiment-table td { padding: 8px 4px; text-align: left; border-bottom: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { .mobile-guide-target { animation: none; } }

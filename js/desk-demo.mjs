@@ -10,6 +10,13 @@ export function initDeskDemo(translate, getLanguage) {
     const skipGuide = document.getElementById('skip-desk-guide');
     const restartGuide = document.getElementById('restart-desk-guide');
     const finishInput = document.getElementById('finish-desk-input');
+    const changeView = document.getElementById('change-desk-view');
+    const retry = document.getElementById('retry-desk');
+    let view = matchMedia('(max-width: 900px)').matches ? 'compact' : 'full';
+    dialog.dataset.view = view;
+    let loadTimer;
+    const loadFailed = () => { loading.hidden = false; loading.textContent = translate('home.deskLoadFailed'); retry.hidden = false; };
+    const watchLoading = () => { clearTimeout(loadTimer); retry.hidden = true; loading.hidden = false; loading.textContent = translate('home.deskLoading'); loadTimer = setTimeout(loadFailed, 20000); };
     let inputFocused = false;
     let inputDocument;
     let inputPosition;
@@ -43,7 +50,7 @@ export function initDeskDemo(translate, getLanguage) {
     };
     const pauseNavigation = state => {
         const current = Number.isInteger(state?.step) ? state : guideState;
-        interactedStep = current ? `${current.session || 0}:${current.step}` : undefined;
+        interactedStep = current ? `${view}:${current.session || 0}:${current.step}` : undefined;
         cancelNavigation();
         viewport.scrollTo({ left: viewport.scrollLeft, top: viewport.scrollTop, behavior: 'instant' });
     };
@@ -74,7 +81,7 @@ export function initDeskDemo(translate, getLanguage) {
     let ready = false;
     const configure = (revealGuide = false) => {
         if (revealGuide) { lastNavigation = undefined; interactedStep = undefined; }
-        if (ready) frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'configure', language: getLanguage(), theme: document.documentElement.dataset.theme, revealGuide, guideViewport: { left: viewport.scrollLeft, top: viewport.scrollTop, width: viewport.clientWidth, height: viewport.clientHeight } }, location.origin);
+        if (ready) frame.contentWindow.postMessage({ type: 'desk-demo-command', command: 'configure', language: getLanguage(), theme: document.documentElement.dataset.theme, view, revealGuide, guideViewport: { left: viewport.scrollLeft, top: viewport.scrollTop, width: viewport.clientWidth, height: viewport.clientHeight } }, location.origin);
     };
     viewport.addEventListener('scroll', () => { if (panning) captureInputPosition(); configure(false); }, { passive: true });
     let viewportWidth = 0;
@@ -101,6 +108,7 @@ export function initDeskDemo(translate, getLanguage) {
         frame.title = translate('home.deskIframeTitle') || 'SimTradeDesk interactive demo';
         language.value = getLanguage();
         language.setAttribute('aria-label', translate('home.language') || 'Language');
+        changeView.textContent = translate(view === 'compact' ? 'home.deskFullView' : 'home.deskCompactView');
         renderHint();
         configure();
     }
@@ -113,15 +121,26 @@ export function initDeskDemo(translate, getLanguage) {
             const url = new URL(frame.dataset.src, location.href);
             url.searchParams.set('lang', getLanguage());
             url.searchParams.set('theme', document.documentElement.dataset.theme || 'light');
+            url.searchParams.set('view', view);
+            watchLoading();
             frame.src = url.href;
             loaded = true;
         }
         lastNavigation = undefined;
         interactedStep = undefined;
         configure(true);
+        if (!ready) watchLoading();
     }));
     document.getElementById('close-desk').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => { inputFocused = false; cancelAnimationFrame(caretFrame); cancelNavigation(); renderHint(); });
+    dialog.addEventListener('close', () => { clearTimeout(loadTimer); inputFocused = false; cancelAnimationFrame(caretFrame); cancelNavigation(); renderHint(); });
+    frame.addEventListener('error', loadFailed);
+    retry.addEventListener('click', () => { ready = false; watchLoading(); const url = new URL(frame.src); url.searchParams.set('retry', Date.now()); frame.src = url.href; });
+    changeView.addEventListener('click', () => {
+        cancelNavigation(); inputDocument?.activeElement?.blur(); inputFocused = false;
+        view = view === 'compact' ? 'full' : 'compact'; dialog.dataset.view = view;
+        frame.style.height = ''; lastNavigation = undefined; interactedStep = undefined;
+        viewport.scrollTo({ left: 0, top: 0, behavior: 'instant' }); render(); configure(true);
+    });
     finishInput.addEventListener('pointerdown', event => event.preventDefault());
     finishInput.addEventListener('click', () => {
         cancelNavigation();
@@ -145,8 +164,9 @@ export function initDeskDemo(translate, getLanguage) {
     });
     addEventListener('message', event => {
         if (event.source !== frame.contentWindow || event.origin !== location.origin) return;
+        if (event.data?.type === 'desk-demo-load-error') { ready = false; clearTimeout(loadTimer); loadFailed(); }
         if (event.data?.type === 'desk-demo-ready') {
-            ready = true; loading.hidden = true;
+            ready = true; clearTimeout(loadTimer); loading.hidden = true; retry.hidden = true;
             inputDocument = frame.contentDocument;
             inputDocument.addEventListener('focusin', event => {
                 if (editable(event.target)) {
@@ -170,15 +190,16 @@ export function initDeskDemo(translate, getLanguage) {
             inputDocument.addEventListener('keydown', event => { captureInputPosition(); pauseNavigation(event); }, true);
             render();
         }
+        if (event.data?.type === 'desk-demo-height' && view === 'compact' && Number.isFinite(event.data.height)) frame.style.height = `${Math.ceil(event.data.height)}px`;
         if (event.data?.type === 'desk-demo-guide-step' && Number.isInteger(event.data.step) && event.data.step >= 0 && event.data.step <= 3) {
             guideState = event.data;
             if (!guideState.guiding) pauseNavigation();
             renderHint();
         }
-        if (event.data?.type === 'desk-demo-guide-target' && dialog.open && (frame.clientWidth > viewport.clientWidth || frame.clientHeight > viewport.clientHeight)) {
+        if (event.data?.type === 'desk-demo-guide-target' && event.data.view === view && dialog.open && (frame.clientWidth > viewport.clientWidth || frame.clientHeight > viewport.clientHeight)) {
             const { left, top, width, height } = event.data;
             if (![left, top, width, height].every(Number.isFinite)) return;
-            const key = `${event.data.session || 0}:${event.data.step}`;
+            const key = `${view}:${event.data.session || 0}:${event.data.step}`;
             if (lastNavigation === key || interactedStep === key) return;
             pendingTarget = { key, left, top, width, height };
             scheduleNavigation();

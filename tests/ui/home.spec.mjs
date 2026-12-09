@@ -3,13 +3,17 @@ import { readFile } from 'node:fs/promises';
 
 const sample = await readFile(new URL('../../demo/src/sample-strategy.txt', import.meta.url), 'utf8');
 
-async function openWorkspace(page, touch = false) {
+async function openWorkspace(page, touch = false, compact = false) {
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
     if (touch) await page.locator('.product-preview').tap();
     else await page.locator('.product-preview').click();
     const frame = page.frameLocator('#desk-frame');
-    await expect(frame.locator('.guide-step-0')).toBeVisible();
+    if (touch && !compact) {
+        await expect(frame.locator('.mobile-experiment')).toBeVisible();
+        await page.locator('#change-desk-view').click();
+    }
+    await expect(frame.locator(compact ? '.mobile-experiment' : '.guide-step-0')).toBeVisible();
     return frame;
 }
 
@@ -157,6 +161,7 @@ test.describe('mobile focus regression', () => {
 
 
     test('first editor highlight does not take the view back while typing or when fonts finish', async ({ page }) => {
+        await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: false, effectiveType: '4g', downlink: 10 }, configurable: true }));
         let release;
         const fontGate = new Promise(resolve => { release = resolve; });
         await page.route('**/fonts/*.ttf', async route => { await fontGate; await route.continue(); });
@@ -248,4 +253,93 @@ test('published artifact uses hashed entry and versioned workspace assets', asyn
     expect(desk).toMatch(/src="assets\/app\.js\?v=[a-f0-9]+"/);
     expect(desk).toMatch(/href="style\.css\?v=[a-f0-9]+"/);
     expect((await readFile('_site/CNAME', 'utf8')).trim()).toBe((await readFile('CNAME', 'utf8')).trim());
+});
+
+test.describe('simple phone experiment', () => {
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'zh-CN' });
+
+    test('native parameters save and run; views share state and results load details on demand', async ({ page }) => {
+        const frame = await openWorkspace(page, true, true);
+        await visibleGuideControls(page);
+        await expect(frame.locator('.monaco-editor')).toHaveCount(0);
+        await expect(frame.locator('.result-chart')).toHaveCount(0);
+        const input = frame.locator('input[name="short_window"]');
+        await input.tap();
+        await input.fill('10');
+        await page.waitForTimeout(800);
+        await expect(frame.locator('.mobile-experiment')).toHaveAttribute('data-step', '0');
+        expect(await page.locator('.desk-viewport').evaluate(element => element.scrollLeft)).toBe(0);
+        await page.setViewportSize({ width: 390, height: 420 });
+        await visibleGuideControls(page);
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.locator('#finish-desk-input').tap();
+        await expect(frame.locator('.mobile-experiment')).toHaveAttribute('data-step', '1');
+        await frame.locator('.demo-save').tap();
+        await expect(frame.locator('.demo-run')).toBeVisible();
+        await frame.locator('input[type="number"]').filter({ visible: true }).fill('');
+        await frame.locator('.demo-run').tap();
+        await expect(frame.locator('[role="alert"]')).toContainText('初始资金');
+        await frame.locator('input[type="number"]').filter({ visible: true }).fill('100000');
+        await frame.locator('.demo-run').tap();
+        await expect(frame.locator('.result-comparison')).toBeVisible();
+        await expect(frame.locator('.result-next')).toBeVisible();
+        await expect(frame.locator('.summary-metrics:visible > div')).toHaveCount(3);
+        await page.screenshot({ path: '/tmp/simtrade-simple-results.png' });
+        await expect(frame.locator('.result-chart')).toHaveCount(0);
+        await frame.getByText('展开全部指标与解释', { exact: true }).tap();
+        await expect(frame.locator('.summary-metrics:visible > div')).toHaveCount(16);
+        await frame.getByText('展开净值、盈亏与回撤图表', { exact: true }).tap();
+        await expect(frame.locator('.result-chart')).toHaveCount(3);
+        await page.screenshot({ path: '/tmp/simtrade-simple-charts.png' });
+        await frame.getByText('继续调整参数', { exact: true }).tap();
+        await expect(input).toHaveValue('10');
+        await page.locator('#change-desk-view').click();
+        await expect(frame.locator('.monaco-editor')).toBeVisible();
+        await expect(frame.locator('.view-line').filter({ hasText: 'context.short_window' })).toContainText('10');
+        await page.locator('#change-desk-view').click();
+        await frame.getByRole('button', { name: '1. 参数', exact: true }).click();
+        await expect(input).toHaveValue('10');
+        await page.locator('#skip-desk-guide').click();
+        await expect(frame.locator('.mobile-guide-target')).toHaveCount(0);
+        await page.locator('#restart-desk-guide').click();
+        await expect(frame.locator('.mobile-parameters')).toHaveClass(/mobile-guide-target/);
+        await page.screenshot({ path: '/tmp/simtrade-simple-parameters.png' });
+    });
+
+    test('weak connections keep system fonts and loading failures offer a working retry', async ({ page }) => {
+        await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, effectiveType: '3g' }, configurable: true }));
+        const fonts = [];
+        page.on('request', request => { if (request.url().endsWith('.ttf')) fonts.push(request.url()); });
+        await page.clock.install();
+        await page.route('**/demo/desk.html?*', route => route.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>Loading…</body></html>' }));
+        await page.goto('/');
+        await page.locator('.product-preview').tap();
+        await page.clock.fastForward(21000);
+        await expect(page.locator('#retry-desk')).toBeVisible();
+        await page.unroute('**/demo/desk.html?*');
+        await page.locator('#retry-desk').click();
+        await expect(page.frameLocator('#desk-frame').locator('.mobile-experiment')).toBeVisible();
+        await expect(page.locator('#retry-desk')).toBeHidden();
+        expect(fonts).toEqual([]);
+        await expect(page.locator('html')).not.toHaveClass(/fonts-ready/);
+    });
+});
+
+test.describe('narrow simple phone experiment', () => {
+    test.use({ viewport: { width: 320, height: 740 }, isMobile: true, hasTouch: true, locale: 'en-US' });
+    test('parameter inputs and navigation fit without horizontal panning', async ({ page }) => {
+        const frame = await openWorkspace(page, true, true);
+        await visibleGuideControls(page);
+        const input = frame.locator('input[name="short_window"]');
+        await input.tap();
+        await input.fill('30');
+        await expect(frame.locator('.parameter-errors')).toContainText('cannot exceed');
+        await expect(frame.locator('.demo-save')).toBeDisabled();
+        await input.fill('10');
+        await page.locator('#finish-desk-input').tap();
+        await frame.locator('.demo-save').tap();
+        await frame.locator('.demo-run').tap();
+        await expect(frame.locator('.result-comparison')).toBeVisible();
+        expect(await page.locator('.desk-viewport').evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+    });
 });

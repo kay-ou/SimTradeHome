@@ -1,5 +1,11 @@
 import { runScenario, scenarioPrices } from '../../js/strategy-demo.mjs';
 
+export function updateDemoParameter(source, name, value) {
+    const assignment = new RegExp(`^(\\s*context\\.${name}\\s*=)[^\\n]*`, 'm');
+    if (!assignment.test(source)) return `${source}\ncontext.${name} = ${value}`;
+    return source.replace(assignment, (line, prefix) => `${prefix} ${value}${line.includes('#') ? ' ' + line.slice(line.indexOf('#')) : ''}`);
+}
+
 export function validateDemoParameters(strategy, source) {
     const names = strategy === '5mv' || strategy === 'random' ? ['ma_period'] : ['short_window', 'long_window'];
     const errors = [];

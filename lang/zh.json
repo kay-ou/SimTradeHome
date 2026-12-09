@@ -427,6 +427,10 @@
     "deskGuideRestart": "重看引导",
     "deskFinishInput": "完成输入",
     "deskExplore": "自由探索 · 点击「重看引导」可重新查看操作步骤。",
-    "deskMobileEditing": "正在输入 · 输入结束后点击「完成输入」，再保存修改。"
+    "deskMobileEditing": "正在输入 · 输入结束后点击「完成输入」，再保存修改。",
+    "deskFullView": "完整工作台",
+    "deskCompactView": "简洁实验",
+    "deskRetry": "重新加载",
+    "deskLoadFailed": "工作台暂时无法加载，请检查网络后重试。"
   }
 }

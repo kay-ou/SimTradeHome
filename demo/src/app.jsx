@@ -12,10 +12,6 @@ import DatePicker from 'antd/es/date-picker';
 import Segmented from 'antd/es/segmented';
 import Space from 'antd/es/space';
 import Tooltip from 'antd/es/tooltip';
-import Card from 'antd/es/card';
-import Statistic from 'antd/es/statistic';
-import Row from 'antd/es/row';
-import Col from 'antd/es/col';
 import Divider from 'antd/es/divider';
 import Checkbox from 'antd/es/checkbox';
 import Table from 'antd/es/table';
@@ -48,15 +44,17 @@ import sampleSource from './sample-strategy.txt';
 import sample5mv from './sample-5mv.txt';
 import sampleRandom from './sample-random.txt';
 import demoLabels from './demo-labels.json';
-import { readDemoParameters, simulateDeskRun, validateDemoParameters } from './model.mjs';
+import { readDemoParameters, simulateDeskRun, updateDemoParameter, validateDemoParameters } from './model.mjs';
+import MobileExperiment from './mobile-experiment.jsx';
+import ResultSummary from './result-summary.jsx';
+import NextActions from './next-actions.jsx';
+import LoadBoundary from './load-boundary.jsx';
 import Guide from './guide.jsx';
 import { localizeComments } from './localize-comments.mjs';
 import 'antd/dist/reset.css';
 
 const Editor = lazy(() => import('./editor.jsx'));
 const Chart = lazy(() => import('./chart.jsx'));
-const metricKeys = ['totalReturn', 'annualReturn', 'maxDrawdown', 'sharpe', 'alpha', 'beta', 'winRate', 'excess', 'winDays', 'loseDays', 'plRatio', 'infoRatio', 'sortino', 'calmar', 'volatility', 'benchReturn'];
-const percentageMetrics = new Set(['totalReturn', 'annualReturn', 'maxDrawdown', 'alpha', 'winRate', 'excess', 'volatility', 'benchReturn']);
 const query = new URLSearchParams(location.search);
 const initialLanguage = ['en', 'zh', 'de'].includes(query.get('lang')) ? query.get('lang') : 'en';
 const post = data => { if (parent !== window) parent.postMessage(data, location.origin); };
@@ -67,6 +65,8 @@ function DeskDemo() {
     const [language, setLanguage] = useState(initialLanguage);
     const [dark, setDark] = useState(query.get('theme') === 'dark');
     const [scale, setScale] = useState(innerWidth / 1280);
+    const [compact, setCompact] = useState(query.get('view') === 'compact');
+    const [charts, setCharts] = useState(false);
     const [selected, setSelected] = useState('simple');
     const [sources, setSources] = useState(sampleSources);
     const [source, setSource] = useState(sampleSource);
@@ -117,7 +117,7 @@ function DeskDemo() {
     const interact = nextStep => { post({ type: 'desk-demo-interaction', step: nextStep }); };
     const revealGuide = (force = false) => {
         if (!guiding || running) return;
-        const targets = [...document.querySelectorAll(step === 0 ? '.guide-parameter-line' : step === 1 ? '.demo-save' : step === 2 ? '.demo-run' : '.result-panel')];
+        const targets = [...document.querySelectorAll(step === 0 ? (compact ? '.mobile-parameters' : '.guide-parameter-line') : step === 1 ? '.demo-save' : step === 2 ? '.demo-run' : (compact ? '.result-overview' : '.result-panel'))];
         if (!targets.length) return;
         const bounds = targets[0].getBoundingClientRect();
         const last = targets.at(-1).getBoundingClientRect();
@@ -126,7 +126,9 @@ function DeskDemo() {
         const copyHeight = copy?.height || 72 * scale;
         const copyWidth = copy?.width || (step === 0 ? 320 : 280) * scale;
         let target;
-        if (step === 0) {
+        if (compact) {
+            target = { left: bounds.left, top: bounds.top, width: bounds.width, height: Math.min(bounds.height, 280) };
+        } else if (step === 0) {
             const editor = document.querySelector('.python-editor').getBoundingClientRect();
             if (bounds.top < editor.top || last.bottom > editor.bottom) return;
             target = { left: bounds.left, top: bounds.top - copyHeight - 8 * scale, width: Math.max(Math.min(bounds.width, 286 * scale), copyWidth), height: last.bottom - bounds.top + copyHeight + 8 * scale };
@@ -138,7 +140,7 @@ function DeskDemo() {
         const key = JSON.stringify([guideSession, step, target]);
         if (!force && key === lastGuideTarget.current) return;
         lastGuideTarget.current = key;
-        post({ type: 'desk-demo-guide-target', step, session: guideSession, force, ...target });
+        post({ type: 'desk-demo-guide-target', view: compact ? 'compact' : 'full', step, session: guideSession, force, ...target });
     };
     const chooseStrategy = (strategy, manual = true) => {
         setSelected(strategy); setSource(sources[strategy]); setDirty(false);
@@ -159,10 +161,11 @@ function DeskDemo() {
     };
     const run = (manual = true) => {
         if (running || validation.errors.length) return;
-        if (!start || !end || start.isAfter(end) || !Number.isFinite(capital) || capital < 10000) {
+        if (!start?.isValid() || !end?.isValid() || start.isAfter(end) || !Number.isFinite(capital) || capital < 10000) {
             setModal('invalid'); return;
         }
         if (manual) { interact(1); setStep(2); }
+        setModal(null);
         setRunning(true); setProgress(0);
         const snapshot = simulateDeskRun(selected, capital, start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'), { source, benchmark, frequency, broker });
         const previous = history.find(entry => entry.strategy === selected);
@@ -199,6 +202,7 @@ function DeskDemo() {
         configure: data => {
             if (['en', 'zh', 'de'].includes(data.language)) setLanguage(data.language);
             setDark(data.theme === 'dark');
+            if (data.view && (data.view === 'compact') !== compact) { setCompact(data.view === 'compact'); setEditing(false); }
             if (data.guideViewport) setGuideViewport(data.guideViewport);
             if (data.revealGuide) requestAnimationFrame(() => handlers.current.revealGuide(true));
         },
@@ -249,7 +253,7 @@ function DeskDemo() {
             return () => clearTimeout(timer);
         }
     }, [source, sources, selected, guiding, running, step, validation, editing]);
-    useEffect(() => { revealGuide(); }, [step, guiding, scale, selected, guideSession]);
+    useEffect(() => { requestAnimationFrame(() => handlers.current.revealGuide()); }, [step, guiding, scale, selected, guideSession, compact]);
     useEffect(() => { post({ type: 'desk-demo-guide-step', step, session: guideSession, guiding, running }); }, [step, guideSession, guiding, running]);
     useEffect(() => { logLines.current?.scrollTo({ top: logLines.current.scrollHeight }); }, [logs, logTab]);
     const number = value => new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(value);
@@ -261,6 +265,7 @@ function DeskDemo() {
         const link = document.createElement('a'); link.href = url; link.download = 'simtradedesk-demo.csv'; link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
+    if (compact) return <MobileExperiment language={language} dark={dark} selected={selected} sources={sources} source={source} onStrategy={chooseStrategy} onParameter={(name, value) => { setSource(current => updateDemoParameter(current, name, value)); setDirty(true); }} onEditing={setEditing} dirty={dirty} validation={validation} save={save} run={run} cancel={cancel} start={start} end={end} setStart={value => setStart(value ? dayjs(value) : null)} setEnd={value => setEnd(value ? dayjs(value) : null)} capital={capital} setCapital={setCapital} benchmark={benchmark} setBenchmark={setBenchmark} running={running} progress={progress} result={result} resultState={resultState} history={history} onHistory={entry => { setResult(entry); setActiveHistory(entry.key); setResultState('history'); }} exportResult={exportResult} step={step} guiding={guiding} session={guideSession} t={t} text={demoText} number={number} invalid={modal === 'invalid'} />;
     return <ConfigProvider locale={language === 'zh' ? zhCN : language === 'de' ? deDE : enUS} getPopupContainer={popupContainer} theme={{
         algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm,
         token: { colorPrimary: '#f63b83', colorBgLayout: '#f5f5f5', borderRadius: 6, fontSize: 13, controlHeight: 32, controlHeightSM: 24 },
@@ -275,12 +280,12 @@ function DeskDemo() {
                 <label>{t('run.startDate')} <DatePicker size="small" value={start} format="YYYY-M-D" style={{ width: 114 }} allowClear={false} disabled={running} disabledDate={date => end && date.isAfter(end)} onChange={value => { interact(1); setStart(value); }} /></label>
                 <label>{t('run.endDate')} <DatePicker size="small" value={end} format="YYYY-M-D" style={{ width: 114 }} allowClear={false} disabled={running} disabledDate={date => start && date.isBefore(start)} onChange={value => { interact(1); setEnd(value); }} /></label>
                 <label>{t('run.capital')} <InputNumber aria-label={t('run.capital')} size="small" min={10000} step={10000} value={capital} disabled={running} style={{ width: 90 }} onChange={value => { interact(1); setCapital(value); }} /></label>
-                <label>{t('run.frequency')} <Select size="small" value={frequency} style={{ width: 80 }} disabled={running} options={[{ value: '1d', label: language === 'zh' ? '日线' : language === 'de' ? 'Täglich' : 'Daily' }, { value: '1m', label: '1 min' }]} onChange={value => { interact(1); setFrequency(value); }} /></label>
+                <label>{t('run.frequency')} ({demoText('configurationOnly')}) <Select size="small" value={frequency} style={{ width: 80 }} disabled={running} options={[{ value: '1d', label: language === 'zh' ? '日线' : language === 'de' ? 'Täglich' : 'Daily' }, { value: '1m', label: '1 min' }]} onChange={value => { interact(1); setFrequency(value); }} /></label>
                 <label>{t('run.benchmark')} <Select size="small" value={benchmark} style={{ width: 105 }} disabled={running} options={[{ value: '000300.SS', label: language === 'zh' ? '沪深300' : 'CSI 300' }, { value: '000905.SS', label: language === 'zh' ? '中证500' : 'CSI 500' }]} onChange={value => { interact(1); setBenchmark(value); }} /></label>
-                <label>{t('run.brokerProfile')} <Select size="small" value={broker} style={{ width: 87 }} disabled={running} options={['auto', 'guosheng', 'dongguan', 'shanxi'].map(value => ({ value, label: t(`run.broker.${value}`) }))} onChange={value => { interact(1); setBroker(value); }} /></label>
+                <label>{t('run.brokerProfile')} ({demoText('configurationOnly')}) <Select size="small" value={broker} style={{ width: 87 }} disabled={running} options={['auto', 'guosheng', 'dongguan', 'shanxi'].map(value => ({ value, label: t(`run.broker.${value}`) }))} onChange={value => { interact(1); setBroker(value); }} /></label>
                 <Button className="demo-run" disabled={validation.errors.length > 0} type="primary" size="small" icon={<PlayCircleOutlined />} loading={running} onClick={() => run()}>{t('run.btn.run')}</Button>
                 {running ? <Button danger size="small" icon={<StopOutlined />} onClick={() => { interact(1); cancel(); }}>{t('run.btn.cancel')}</Button> : null}
-            </Space></ConfigProvider></div>
+            </Space></ConfigProvider><details className="setting-notes"><summary>{demoText('settingsTitle')}</summary><p>{demoText('dateHelp')}</p><p>{demoText('capitalHelp')}</p><p>{demoText('benchmarkHelp')}</p><p>{demoText('configurationHelp')}</p></details></div>
             <main className="workbench" style={{ gridTemplateColumns: `${panels.left ? '220px' : '0px'} ${panels.editor || panels.log ? 'minmax(0,1fr)' : '0px'} ${panels.right ? '36%' : '0px'}` }}>
                 <aside className="left-pane" hidden={!panels.left}><section className="strategy-panel"><div className="pane-heading"><strong>{t('strategy.title')}</strong><Button size="small" icon={<PlusOutlined />} onClick={() => { interact(0); setName(''); setCreating(!creating); }} aria-label={t('strategy.btn.create')} /></div>
                     {creating ? <Input.Search size="small" style={{ marginBottom: 8 }} value={name} placeholder={t('strategy.namePlaceholder')} enterButton={t('strategy.btn.create')} onChange={event => setName(event.target.value)} onSearch={() => {
@@ -302,11 +307,13 @@ function DeskDemo() {
                     <section className="log-panel" hidden={!panels.log}><div className="log-tabs"><button className={logTab === 'all' ? 'active' : ''} onClick={() => setLogTab('all')}>{t('log.tab.all')}</button><button className={logTab === 'errors' ? 'active' : ''} onClick={() => setLogTab('errors')}>{t('log.tab.errors')}</button>{running ? <span>{progress}% · {Math.round(progress * 1.2)}/120</span> : null}</div>{running ? <div className="run-progress"><span style={{ width: `${progress}%` }} /></div> : null}<div ref={logLines} className="log-lines">{logs.filter(log => logTab === 'all' || log.level === 'ERROR').map((log, i) => <div className={`log-${log.level}`} key={i}>[{log.level}] {log.key ? demoText(log.key) : log.text}</div>)}</div></section>
                 </div>
                 <section ref={resultPanel} className="result-panel" hidden={!panels.right} aria-busy={running} onPointerDown={() => { if (step === 3) setGuiding(false); }} onFocusCapture={() => { if (step === 3) setGuiding(false); }}>{guiding && step === 3 ? <p className="result-guide-message" role="status" style={{ maxWidth: resultWidth }}>{demoText('guideResult')}</p> : null}<div className="result-export"><span className="result-status" role="status" aria-live="polite">{demoText(running ? 'deskRunning' : resultState)}</span><Button size="small" icon={<DownloadOutlined />} onClick={exportResult}>{t('result.export.btn')}</Button></div><Alert type="info" showIcon title={`${result.start} → ${result.end} · ${demoText('deskData')}`} style={{ marginBottom: 6, padding: '3px 8px', fontSize: 11 }} /><div className="result-rating"><span className="secondary">{demoText('simulatedBalance')}</span><strong>{result.strategy} · {number(result.finalCapital)}</strong></div>
-                    {result.comparison ? <section className="result-comparison" aria-label={demoText('comparisonTitle')} style={{ maxWidth: resultWidth }}><h3>{demoText('comparisonTitle')}</h3><table><thead><tr><th></th><th>{demoText(result.comparison.kind === 'previous' ? 'comparisonPrevious' : 'comparisonExample')}</th><th>{demoText('comparisonCurrent')}</th><th>{demoText('comparisonDelta')}</th></tr></thead><tbody>{['totalReturn', 'maxDrawdown'].map(key => <tr key={key}><th scope="row">{t(`result.metric.${key}`)}</th><td>{number(result.comparison[key] * 100)}%</td><td>{number(result[key] * 100)}%</td><td>{result[key] > result.comparison[key] ? '+' : ''}{number((result[key] - result.comparison[key]) * 100)}</td></tr>)}</tbody></table><p>{demoText('comparisonHelp')}</p></section> : null}
-                    <Row gutter={[6, 6]}>{metricKeys.map(key => <Col span={6} key={key}><Card size="small" styles={{ body: { padding: '6px 8px' } }}><Statistic title={t(`result.metric.${key}`)} value={percentageMetrics.has(key) ? `${number(result.metrics[key] * 100)}%` : number(result.metrics[key])} styles={{ content: { fontSize: 15, fontVariantNumeric: 'tabular-nums', color: ['totalReturn', 'maxDrawdown', 'alpha'].includes(key) ? '#cf1322' : undefined }, title: { fontSize: 12, fontWeight: 400 } }} /></Card></Col>)}</Row>
+                    <ResultSummary result={result} t={t} text={demoText} number={number} maxWidth={resultWidth} />
+                    {resultState !== 'example' && !running ? <NextActions text={demoText} onEdit={() => { restartGuide(); }} /> : null}
+                    <details className="result-details" onToggle={event => setCharts(event.currentTarget.open)}><summary>{demoText('showCharts')}</summary>{charts ? <>
                     <Divider style={{ margin: '10px 0', fontSize: 12 }}>{t('result.chart.nav', { benchmark: result.benchmarkCode })}</Divider><div className="trade-toggles"><Checkbox checked={buy} onChange={event => setBuy(event.target.checked)}><span style={{ color: '#ef5350' }}>{t('result.series.buy')}</span></Checkbox><Checkbox checked={sell} onChange={event => setSell(event.target.checked)}><span style={{ color: '#26a69a' }}>{t('result.series.sell')}</span></Checkbox></div>
                     <Suspense fallback={<div className="result-chart" />}><Chart result={result} dark={dark} buy={buy} sell={sell} t={t} /></Suspense><Divider style={{ margin: '10px 0', fontSize: 12 }}>{t('result.chart.pnl')}</Divider><Suspense fallback={<div className="result-chart" />}><Chart result={result} kind="pnl" dark={dark} t={t} /></Suspense>
                     <Divider style={{ margin: '10px 0', fontSize: 12 }}>{t('result.chart.drawdown')}</Divider><Suspense fallback={<div className="result-chart" />}><Chart result={result} kind="drawdown" dark={dark} t={t} /></Suspense>
+                    </> : null}</details>
                     <Divider style={{ margin: '10px 0', fontSize: 12 }}>{t('result.table.trades')}</Divider><Table className="trade-table" size="small" rowKey="index" pagination={{ pageSize: 5, size: 'small', hideOnSinglePage: true }} dataSource={result.changes} columns={[{ title: t('result.table.date'), render: (_, row) => result.dates[row.index] }, { title: t('result.table.side'), render: (_, row) => <Tag color={row.side === 'buy' ? 'red' : 'cyan'}>{t(`result.series.${row.side}`)}</Tag> }, { title: t('result.series.strategyNav'), render: (_, row) => number(result.equity[row.index]) }]} />
                     <Divider style={{ margin: '10px 0', fontSize: 12 }}>{t('result.history.scope.all')}</Divider><Table className="history-table" size="small" pagination={false} dataSource={history} rowClassName={row => row.key === activeHistory ? 'history-active' : ''} columns={[{ title: t('strategy.title'), dataIndex: 'strategy', render: (_, row) => <Button type="link" size="small" aria-pressed={row.key === activeHistory} onClick={() => { interact(2); setResult(row); setActiveHistory(row.key); setResultState('history'); }}>{row.strategy}</Button> }, { title: t('result.table.time'), dataIndex: 'time' }, { title: t('result.metric.totalReturn'), render: (_, row) => `${number(row.totalReturn * 100)}%` }, { title: t('result.metric.maxDrawdown'), render: (_, row) => `${number(row.maxDrawdown * 100)}%` }]} />
                     <p className="simulation-note">{demoText('simulationNote')}</p>
@@ -321,4 +328,4 @@ function DeskDemo() {
     </ConfigProvider>;
 }
 
-createRoot(document.getElementById('root')).render(<DeskDemo />);
+createRoot(document.getElementById('root')).render(<LoadBoundary message={demoLabels[initialLanguage].workspaceFailed}><DeskDemo /></LoadBoundary>);

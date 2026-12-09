@@ -18,11 +18,13 @@ export default function Editor({ value, onChange, onSave, onEditingChange, dark,
         });
         instance.current = editor;
         const reportCaret = () => {
+            const node = container.current;
+            if (!node) return;
             const position = editor.getScrolledVisiblePosition(editor.getPosition());
-            const bounds = container.current.getBoundingClientRect();
-            const ratio = bounds.width / container.current.clientWidth;
+            const bounds = node.getBoundingClientRect();
+            const ratio = bounds.width / node.clientWidth;
             const visible = position && position.top >= 0 && position.top + position.height <= editor.getLayoutInfo().height;
-            container.current.dispatchEvent(new CustomEvent('desk-editor-caret', { bubbles: true, detail: visible ? { left: bounds.left + position.left * ratio, top: bounds.top + position.top * ratio, width: 8 * ratio, height: position.height * ratio } : null }));
+            node.dispatchEvent(new CustomEvent('desk-editor-caret', { bubbles: true, detail: visible ? { left: bounds.left + position.left * ratio, top: bounds.top + position.top * ratio, width: 8 * ratio, height: position.height * ratio } : null }));
         };
         const listener = editor.onDidChangeModelContent(event => { if (!event.isFlush) callbacks.current.onChange(editor.getValue()); });
         const focus = editor.onDidFocusEditorText(() => { callbacks.current.onEditingChange(true); reportCaret(); });
@@ -48,7 +50,7 @@ export default function Editor({ value, onChange, onSave, onEditingChange, dark,
             revealed.current = key;
             instance.current.revealLineInCenter(lines[0]);
         }
-        const notify = () => container.current.dispatchEvent(new Event('desk-guide-layout', { bubbles: true }));
+        const notify = () => container.current?.dispatchEvent(new Event('desk-guide-layout', { bubbles: true }));
         const scroll = instance.current.onDidScrollChange(notify);
         const layout = instance.current.onDidLayoutChange(notify);
         notify();

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { validateDemoParameters } from '../demo/src/model.mjs';
+import { updateDemoParameter, validateDemoParameters } from '../demo/src/model.mjs';
 
 const source = 'context.short_window = 5\ncontext.long_window = 20';
 
@@ -28,4 +28,13 @@ test('period order is checked and ordinary comments do not become assignments', 
     assert.deepEqual(validateDemoParameters('simple', source.replace('= 5', '= 30')).errors, [{ key: 'parameterOrder' }]);
     assert.deepEqual(validateDemoParameters('simple', source + '\n# context.short_window = 999').errors, []);
     assert.deepEqual(validateDemoParameters('5mv', 'context.ma_period = 10 # demo').errors, []);
+});
+
+test('mobile parameter edits preserve other code and comments and expose invalid values', () => {
+    const code = '# context.short_window = 999\n    context.short_window = 5 # short MA\n    context.long_window = 20\nrun_custom_code()';
+    const updated = updateDemoParameter(code, 'short_window', '10');
+    assert.equal(updated, code.replace('= 5 #', '= 10 #'));
+    assert.deepEqual(validateDemoParameters('simple', updated).errors, []);
+    assert.deepEqual(validateDemoParameters('simple', updateDemoParameter(code, 'short_window', '')).errors, [{ key: 'parameterRange', name: 'short_window' }]);
+    assert.deepEqual(validateDemoParameters('simple', updateDemoParameter('context.long_window = 20', 'short_window', '5')).errors, []);
 });

@@ -37,6 +37,8 @@ jobs:
     needs: verify
     if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     concurrency:
       group: github-pages
       cancel-in-progress: false
@@ -49,3 +51,26 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+
+  verify-published:
+    needs: deploy
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    env:
+      SIMTRADE_LIVE_URL: ${{ needs.deploy.outputs.page_url }}
+      PLAYWRIGHT_OUTPUT_DIR: ${{ runner.temp }}/simtrade-home-live
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:live
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: published-browser-failures
+          path: ${{ runner.temp }}/simtrade-home-live
+          if-no-files-found: ignore

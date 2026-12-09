@@ -428,6 +428,10 @@
     "deskGuideRestart": "Anleitung erneut",
     "deskFinishInput": "Eingabe fertig",
     "deskExplore": "Arbeitsbereich erkunden · Mit Anleitung erneut die Schritte wiederholen.",
-    "deskMobileEditing": "Eingabe aktiv · Danach Eingabe fertig auswählen und die Änderungen speichern."
+    "deskMobileEditing": "Eingabe aktiv · Danach Eingabe fertig auswählen und die Änderungen speichern.",
+    "deskFullView": "Vollständiger Arbeitsbereich",
+    "deskCompactView": "Einfaches Experiment",
+    "deskRetry": "Erneut laden",
+    "deskLoadFailed": "Arbeitsbereich konnte nicht geladen werden. Verbindung prüfen und erneut versuchen."
   }
 }

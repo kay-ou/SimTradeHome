@@ -427,6 +427,10 @@
     "deskGuideRestart": "Replay guide",
     "deskFinishInput": "Done editing",
     "deskExplore": "Explore the workspace · Select Replay guide to see the steps again.",
-    "deskMobileEditing": "Editing · When finished, select Done editing, then save your changes."
+    "deskMobileEditing": "Editing · When finished, select Done editing, then save your changes.",
+    "deskFullView": "Full workspace",
+    "deskCompactView": "Simple experiment",
+    "deskRetry": "Retry loading",
+    "deskLoadFailed": "The workspace could not load. Check your connection and try again."
   }
 }
