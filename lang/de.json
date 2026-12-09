@@ -432,6 +432,9 @@
     "deskFullView": "Vollständiger Arbeitsbereich",
     "deskCompactView": "Einfaches Experiment",
     "deskRetry": "Erneut laden",
-    "deskLoadFailed": "Arbeitsbereich konnte nicht geladen werden. Verbindung prüfen und erneut versuchen."
+    "deskLoadFailed": "Arbeitsbereich konnte nicht geladen werden. Verbindung prüfen und erneut versuchen.",
+    "deskChooseStrategy": "1/4 Strategie wählen · Regeln lesen, dann Strategie verwenden und Parameter anpassen wählen.",
+    "deskCompactEdit": "2/4 Parameter ändern · MA-Werte im blinkenden Rahmen anpassen.",
+    "deskCompactSave": "2/4 Parameter speichern · Speichern im blinkenden Rahmen wählen."
   }
 }

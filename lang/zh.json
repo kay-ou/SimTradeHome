@@ -431,6 +431,9 @@
     "deskFullView": "完整工作台",
     "deskCompactView": "简洁实验",
     "deskRetry": "重新加载",
-    "deskLoadFailed": "工作台暂时无法加载，请检查网络后重试。"
+    "deskLoadFailed": "工作台暂时无法加载，请检查网络后重试。",
+    "deskChooseStrategy": "1/4 选择策略 · 先看交易规则，再点击「使用此策略，调整参数」。",
+    "deskCompactEdit": "2/4 修改参数 · 调整闪烁框内的均线数值。",
+    "deskCompactSave": "2/4 保存参数 · 点击闪烁框内的保存按钮。"
   }
 }

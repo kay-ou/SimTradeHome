@@ -431,6 +431,9 @@
     "deskFullView": "Full workspace",
     "deskCompactView": "Simple experiment",
     "deskRetry": "Retry loading",
-    "deskLoadFailed": "The workspace could not load. Check your connection and try again."
+    "deskLoadFailed": "The workspace could not load. Check your connection and try again.",
+    "deskChooseStrategy": "1/4 Choose a strategy · Read its rules, then select Use this strategy and adjust parameters.",
+    "deskCompactEdit": "2/4 Edit parameters · Adjust MA values inside the flashing box.",
+    "deskCompactSave": "2/4 Save parameters · Select Save inside the flashing box."
   }
 }

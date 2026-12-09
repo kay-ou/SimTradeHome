@@ -2,14 +2,15 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import ResultSummary from './result-summary.jsx';
 import NextActions from './next-actions.jsx';
 import { localizeComments } from './localize-comments.mjs';
+import StrategyDescription from './strategy-description.jsx';
 
 const Chart = lazy(() => import('./chart.jsx'));
 
-export default function MobileExperiment({ language, dark, selected, sources, source, onStrategy, onParameter, onEditing, dirty, validation, save, run, cancel, start, end, setStart, setEnd, capital, setCapital, benchmark, setBenchmark, running, progress, result, resultState, history, onHistory, exportResult, step, guiding, session, t, text, number, invalid }) {
+export default function MobileExperiment({ strategyReady, onConfirmStrategy, language, dark, selected, sources, source, onStrategy, onParameter, onEditing, dirty, validation, save, run, cancel, start, end, setStart, setEnd, capital, setCapital, benchmark, setBenchmark, running, progress, result, resultState, history, onHistory, exportResult, step, guiding, session, t, text, number, invalid }) {
     const [tab, setTab] = useState(0);
     const [charts, setCharts] = useState(false);
     const root = useRef(null);
-    useEffect(() => { setTab(step <= 1 ? 0 : step === 2 ? 1 : 2); }, [step, session]);
+    useEffect(() => { setTab(!strategyReady ? 0 : step <= 1 ? 1 : step === 2 ? 2 : 3); }, [step, session, strategyReady]);
     useEffect(() => {
         const observer = new ResizeObserver(() => {
             parent.postMessage({ type: 'desk-demo-height', height: root.current.scrollHeight }, location.origin);
@@ -21,20 +22,26 @@ export default function MobileExperiment({ language, dark, selected, sources, so
     const names = selected === '5mv' || selected === 'random' ? ['ma_period'] : ['short_window', 'long_window'];
     const highlight = target => guiding && !running && step === target ? ' mobile-guide-target' : '';
     return <main ref={root} className={`mobile-experiment ${dark ? 'dark' : ''}`} data-step={step} data-guiding={guiding}>
-        <nav className="experiment-tabs" aria-label={text('experimentSteps')}>{['parametersTab', 'runTab', 'resultsTab'].map((key, index) => <button type="button" key={key} aria-current={tab === index ? 'step' : undefined} onClick={() => setTab(index)}>{index + 1}. {text(key)}</button>)}</nav>
+        <nav className="experiment-tabs" aria-label={text('experimentSteps')}>{['strategyTab', 'parametersTab', 'runTab', 'resultsTab'].map((key, index) => <button type="button" key={key} disabled={!strategyReady && index > 0} aria-current={tab === index ? 'step' : undefined} onClick={() => setTab(index)}>{index + 1}. {text(key)}</button>)}</nav>
         <p className="experiment-note">{text('mobileIntro')}</p>
         <section hidden={tab !== 0}>
-            <label className="experiment-field">{t('strategy.title')}<select value={selected} disabled={running} onChange={event => onStrategy(event.target.value)}>{Object.keys(sources).map(name => <option key={name}>{name}</option>)}</select></label>
+            <h2 className="strategy-heading">{text('chooseStrategy')}</h2>
+            <div className={`strategy-choices${!strategyReady ? highlight(0) : ''}`} role="group" aria-label={t('strategy.title')}>{Object.keys(sources).map(strategy => <button type="button" key={strategy} disabled={running} className={`strategy-choice${selected === strategy ? ' selected' : ''}`} aria-pressed={selected === strategy} onClick={() => { if (strategy !== selected) onStrategy(strategy); }}><strong>{text(`strategy.${strategy === '5mv' ? 'price' : strategy === 'random' ? 'half' : 'dual'}.title`)}</strong><span>{strategy}</span></button>)}</div>
+            <StrategyDescription strategy={selected} text={text} />
+            <button className="experiment-primary strategy-continue" disabled={running} onClick={() => { onConfirmStrategy(); setTab(1); }}>{text('continueParameters')}</button>
+        </section>
+        <section hidden={tab !== 1}>
+            <p className="selected-strategy">{text('selectedStrategy')}: {text(`strategy.${selected === '5mv' ? 'price' : selected === 'random' ? 'half' : 'dual'}.title`)} · {selected}</p>
             <div className={`mobile-parameters${highlight(0)}`}>
                 {names.map(name => <label className="experiment-field" key={name}>{text(name)}<input name={name} type="number" inputMode="numeric" min="1" max="60" step="1" disabled={running} value={source.match(new RegExp(`^\\s*context\\.${name}\\s*=\\s*([^#\\n]*)`, 'm'))?.[1].trim() || ''} onFocus={() => onEditing(true)} onBlur={() => onEditing(false)} onChange={event => onParameter(name, event.target.value)} /></label>)}
                 <p>{text(names.length === 1 ? 'parameterHelpMA' : 'parameterHelp')}</p>
             </div>
             {validation.errors.length ? <ul className="parameter-errors" role="alert">{validation.errors.map((error, index) => <li key={index}>{text(error.key).replace('{name}', error.name || '')}</li>)}</ul> : null}
             <button className={`experiment-primary demo-save${highlight(1)}`} disabled={running || !dirty || validation.errors.length > 0} onClick={save}>{t('editor.btn.save')}</button>
-            {!dirty ? <button className="experiment-secondary" onClick={() => setTab(1)}>{text('goRun')}</button> : null}
+            {!dirty ? <button className="experiment-secondary" onClick={() => setTab(2)}>{text('goRun')}</button> : null}
             <details className="result-details"><summary>{text('readonlyCode')}</summary><pre className="experiment-code">{localizeComments(source, language)}</pre></details>
         </section>
-        <section hidden={tab !== 1}>
+        <section hidden={tab !== 2}>
             <label className="experiment-field">{t('run.startDate')}<input type="date" value={start?.format('YYYY-MM-DD') || ''} max={end?.format('YYYY-MM-DD')} disabled={running} onChange={event => setStart(event.target.value)} /></label>
             <label className="experiment-field">{t('run.endDate')}<input type="date" value={end?.format('YYYY-MM-DD') || ''} min={start?.format('YYYY-MM-DD')} disabled={running} onChange={event => setEnd(event.target.value)} /></label>
             <p className="setting-help">{text('dateHelp')}</p>
@@ -48,12 +55,13 @@ export default function MobileExperiment({ language, dark, selected, sources, so
             <button className={`experiment-primary demo-run${highlight(2)}`} disabled={running || dirty || validation.errors.length > 0} onClick={() => run()}>{running ? `${text('deskRunning')} ${progress}%` : t('run.btn.run')}</button>
             {running ? <button className="experiment-secondary" onClick={cancel}>{t('run.btn.cancel')}</button> : null}
         </section>
-        <section className="result-panel" hidden={tab !== 2} aria-busy={running}>
+        <section className="result-panel" hidden={tab !== 3} aria-busy={running}>
+            <p className="selected-strategy">{text('selectedStrategy')}: {text(`strategy.${result.strategy === '5mv' ? 'price' : result.strategy === 'random' ? 'half' : 'dual'}.title`)} · {result.strategy}</p>
             <p className="result-status" role="status">{text(running ? 'deskRunning' : resultState)}</p>
             <p>{result.start} → {result.end} · {text('deskData')}</p>
             <div className="result-rating"><span>{text('simulatedBalance')}</span><strong>{number(result.finalCapital)}</strong></div>
             <ResultSummary result={result} t={t} text={text} number={number} highlight={guiding && !running && step === 3} />
-            {resultState !== 'example' && !running ? <NextActions text={text} onEdit={() => setTab(0)} /> : null}
+            {resultState !== 'example' && !running ? <NextActions text={text} onEdit={() => setTab(1)} /> : null}
             <details className="result-details" onToggle={event => setCharts(event.currentTarget.open)}><summary>{text('showCharts')}</summary>{charts ? <Suspense fallback={<p role="status">{text('loadingCharts')}</p>}><h3>{t('result.chart.nav', { benchmark: result.benchmarkCode })}</h3><Chart result={result} dark={dark} buy sell t={t} /><h3>{t('result.chart.pnl')}</h3><Chart result={result} kind="pnl" dark={dark} t={t} /><h3>{t('result.chart.drawdown')}</h3><Chart result={result} kind="drawdown" dark={dark} t={t} /></Suspense> : null}</details>
             <details className="result-details"><summary>{t('result.table.trades')}</summary><div className="experiment-table"><table><thead><tr><th>{t('result.table.date')}</th><th>{t('result.table.side')}</th><th>{t('result.series.strategyNav')}</th></tr></thead><tbody>{result.changes.map(change => <tr key={change.index}><td>{result.dates[change.index]}</td><td>{t(`result.series.${change.side}`)}</td><td>{number(result.equity[change.index])}</td></tr>)}</tbody></table></div></details>
             {history.length ? <details className="result-details"><summary>{t('result.history.scope.all')}</summary>{history.map(entry => <button className="experiment-secondary" key={entry.key} onClick={() => onHistory(entry)}>{entry.strategy} · {entry.time} · {number(entry.totalReturn * 100)}%</button>)}</details> : null}

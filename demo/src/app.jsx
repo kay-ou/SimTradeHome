@@ -49,6 +49,7 @@ import MobileExperiment from './mobile-experiment.jsx';
 import ResultSummary from './result-summary.jsx';
 import NextActions from './next-actions.jsx';
 import LoadBoundary from './load-boundary.jsx';
+import StrategyDescription from './strategy-description.jsx';
 import Guide from './guide.jsx';
 import { localizeComments } from './localize-comments.mjs';
 import 'antd/dist/reset.css';
@@ -66,6 +67,7 @@ function DeskDemo() {
     const [dark, setDark] = useState(query.get('theme') === 'dark');
     const [scale, setScale] = useState(innerWidth / 1280);
     const [compact, setCompact] = useState(query.get('view') === 'compact');
+    const [strategyReady, setStrategyReady] = useState(query.get('view') !== 'compact');
     const [charts, setCharts] = useState(false);
     const [selected, setSelected] = useState('simple');
     const [sources, setSources] = useState(sampleSources);
@@ -117,7 +119,7 @@ function DeskDemo() {
     const interact = nextStep => { post({ type: 'desk-demo-interaction', step: nextStep }); };
     const revealGuide = (force = false) => {
         if (!guiding || running) return;
-        const targets = [...document.querySelectorAll(step === 0 ? (compact ? '.mobile-parameters' : '.guide-parameter-line') : step === 1 ? '.demo-save' : step === 2 ? '.demo-run' : (compact ? '.result-overview' : '.result-panel'))];
+        const targets = [...document.querySelectorAll(compact && !strategyReady ? '.strategy-choices' : step === 0 ? (compact ? '.mobile-parameters' : '.guide-parameter-line') : step === 1 ? '.demo-save' : step === 2 ? '.demo-run' : (compact ? '.result-overview' : '.result-panel'))];
         if (!targets.length) return;
         const bounds = targets[0].getBoundingClientRect();
         const last = targets.at(-1).getBoundingClientRect();
@@ -140,11 +142,11 @@ function DeskDemo() {
         const key = JSON.stringify([guideSession, step, target]);
         if (!force && key === lastGuideTarget.current) return;
         lastGuideTarget.current = key;
-        post({ type: 'desk-demo-guide-target', view: compact ? 'compact' : 'full', step, session: guideSession, force, ...target });
+        post({ type: 'desk-demo-guide-target', view: compact ? 'compact' : 'full', choosing: compact && !strategyReady, step, session: guideSession, force, ...target });
     };
     const chooseStrategy = (strategy, manual = true) => {
         setSelected(strategy); setSource(sources[strategy]); setDirty(false);
-        if (manual) { interact(0); setStep(0); setGuideSession(current => current + 1); }
+        if (manual) { setStrategyReady(!compact); interact(0); setStep(0); setGuideSession(current => current + 1); }
     };
     const save = () => {
         if (validation.errors.length) return;
@@ -190,6 +192,7 @@ function DeskDemo() {
         });
     };
     const restartGuide = () => {
+        if (compact) setStrategyReady(false);
         setPanels({ left: true, editor: true, log: true, right: true });
         setGuideSession(current => current + 1); setStep(0); setGuiding(true);
     };
@@ -243,7 +246,7 @@ function DeskDemo() {
     }, []);
     useEffect(() => { document.documentElement.lang = language; dayjs.locale(language === 'zh' ? 'zh-cn' : language); }, [language]);
     useEffect(() => {
-        if (!guiding || running || step === 3 || validation.errors.length || (editing && matchMedia('(pointer: coarse)').matches)) return;
+        if (!guiding || running || step === 3 || validation.errors.length || (compact && !strategyReady) || (editing && matchMedia('(pointer: coarse)').matches)) return;
         const before = readDemoParameters(selected, sources[selected]);
         const after = readDemoParameters(selected, source);
         const changed = after.window !== before.window || after.shortWindow !== before.shortWindow;
@@ -252,9 +255,9 @@ function DeskDemo() {
             const timer = setTimeout(() => setStep(1), 600);
             return () => clearTimeout(timer);
         }
-    }, [source, sources, selected, guiding, running, step, validation, editing]);
-    useEffect(() => { requestAnimationFrame(() => handlers.current.revealGuide()); }, [step, guiding, scale, selected, guideSession, compact]);
-    useEffect(() => { post({ type: 'desk-demo-guide-step', step, session: guideSession, guiding, running }); }, [step, guideSession, guiding, running]);
+    }, [source, sources, selected, guiding, running, step, validation, editing, compact, strategyReady]);
+    useEffect(() => { requestAnimationFrame(() => handlers.current.revealGuide()); }, [step, guiding, scale, selected, guideSession, compact, strategyReady]);
+    useEffect(() => { post({ type: 'desk-demo-guide-step', step, session: guideSession, guiding, running, choosing: compact && !strategyReady }); }, [step, guideSession, guiding, running, compact, strategyReady]);
     useEffect(() => { logLines.current?.scrollTo({ top: logLines.current.scrollHeight }); }, [logs, logTab]);
     const number = value => new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(value);
     const resultWidth = guideViewport ? Math.max(0, (guideViewport.width - 24) / scale) : undefined;
@@ -265,7 +268,7 @@ function DeskDemo() {
         const link = document.createElement('a'); link.href = url; link.download = 'simtradedesk-demo.csv'; link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
-    if (compact) return <MobileExperiment language={language} dark={dark} selected={selected} sources={sources} source={source} onStrategy={chooseStrategy} onParameter={(name, value) => { setSource(current => updateDemoParameter(current, name, value)); setDirty(true); }} onEditing={setEditing} dirty={dirty} validation={validation} save={save} run={run} cancel={cancel} start={start} end={end} setStart={value => setStart(value ? dayjs(value) : null)} setEnd={value => setEnd(value ? dayjs(value) : null)} capital={capital} setCapital={setCapital} benchmark={benchmark} setBenchmark={setBenchmark} running={running} progress={progress} result={result} resultState={resultState} history={history} onHistory={entry => { setResult(entry); setActiveHistory(entry.key); setResultState('history'); }} exportResult={exportResult} step={step} guiding={guiding} session={guideSession} t={t} text={demoText} number={number} invalid={modal === 'invalid'} />;
+    if (compact) return <MobileExperiment strategyReady={strategyReady} onConfirmStrategy={() => setStrategyReady(true)} language={language} dark={dark} selected={selected} sources={sources} source={source} onStrategy={chooseStrategy} onParameter={(name, value) => { setSource(current => updateDemoParameter(current, name, value)); setDirty(true); }} onEditing={setEditing} dirty={dirty} validation={validation} save={save} run={run} cancel={cancel} start={start} end={end} setStart={value => setStart(value ? dayjs(value) : null)} setEnd={value => setEnd(value ? dayjs(value) : null)} capital={capital} setCapital={setCapital} benchmark={benchmark} setBenchmark={setBenchmark} running={running} progress={progress} result={result} resultState={resultState} history={history} onHistory={entry => { setResult(entry); setActiveHistory(entry.key); setResultState('history'); }} exportResult={exportResult} step={step} guiding={guiding} session={guideSession} t={t} text={demoText} number={number} invalid={modal === 'invalid'} />;
     return <ConfigProvider locale={language === 'zh' ? zhCN : language === 'de' ? deDE : enUS} getPopupContainer={popupContainer} theme={{
         algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm,
         token: { colorPrimary: '#f63b83', colorBgLayout: '#f5f5f5', borderRadius: 6, fontSize: 13, controlHeight: 32, controlHeightSM: 24 },
@@ -294,6 +297,7 @@ function DeskDemo() {
                         setSources(current => ({ ...current, [strategy]: sampleSource })); setSelected(strategy); setSource(sampleSource); setDirty(false); setCreating(false);
                     }} /> : null}
                     {Object.keys(sources).map(strategy => <button className={`strategy-item ${selected === strategy ? 'selected' : ''}`} key={strategy} disabled={running} onClick={() => chooseStrategy(strategy)} aria-pressed={selected === strategy}>{strategy}</button>)}
+                    <StrategyDescription strategy={selected} text={demoText} />
                 </section><section className="multi-panel"><strong>{t('multiStrategy.title')}</strong>{Object.keys(sources).map((strategy, i) => <label key={strategy}><Checkbox disabled>{strategy}</Checkbox><InputNumber size="small" value={i === 0 ? 100 : 0} disabled style={{ width: 58 }} /> %</label>)}<Button size="small" disabled>{t('multiStrategy.btn.run')}</Button></section>
                 <section className="terminal-panel"><div className="pane-heading"><span>{t('terminal.title')}</span><span className="terminal-dot" /></div><div className="terminal-text">Python 3.12.0<br />SimTradeDesk — demo<br /><br />{demoText('terminal')}</div><Input size="small" variant="borderless" prefix="$" onPressEnter={event => { interact(0); setLogs(current => [...current, { level: 'SYSTEM', text: demoText('terminalReply') }]); event.currentTarget.value = ''; }} aria-label={t('terminal.title')} /></section></aside>
                 <div className="center-pane" hidden={!panels.editor && !panels.log} style={{ gridTemplateRows: `${panels.editor ? (panels.log ? '75%' : '100%') : '0px'} ${panels.log ? '1fr' : '0px'}` }}>

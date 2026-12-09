@@ -20,6 +20,7 @@ for (const profile of [
             const frame = page.frameLocator('#desk-frame');
             if (options.hasTouch) {
                 await expect(frame.locator('.mobile-experiment')).toBeVisible();
+                await frame.locator('.strategy-continue').click();
                 const input = frame.locator('input[name="short_window"]');
                 await input.tap();
                 await input.fill('10');

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const sample = await readFile(new URL('../../demo/src/sample-strategy.txt', import.meta.url), 'utf8');
 
-async function openWorkspace(page, touch = false, compact = false) {
+async function openWorkspace(page, touch = false, compact = false, confirmStrategy = true) {
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
     if (touch) await page.locator('.product-preview').tap();
@@ -14,6 +14,7 @@ async function openWorkspace(page, touch = false, compact = false) {
         await page.locator('#change-desk-view').click();
     }
     await expect(frame.locator(compact ? '.mobile-experiment' : '.guide-step-0')).toBeVisible();
+    if (compact && confirmStrategy) await frame.locator('.strategy-continue').click();
     return frame;
 }
 
@@ -258,6 +259,44 @@ test('published artifact uses hashed entry and versioned workspace assets', asyn
 test.describe('simple phone experiment', () => {
     test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'zh-CN' });
 
+    test('strategy explanations precede parameters and selection controls the simulation', async ({ page }) => {
+        const frame = await openWorkspace(page, true, true, false);
+        await expect(frame.getByRole('button', { name: '2. 参数', exact: true })).toBeDisabled();
+        await expect(frame.locator('.mobile-parameters')).toBeHidden();
+        await expect(page.locator('.desk-mobile-hint')).toContainText('选择策略');
+        const description = frame.locator('.strategy-description');
+        await expect(description).toContainText('短均线高于长均线');
+        await frame.locator('.strategy-choice').filter({ hasText: '5mv' }).tap();
+        await expect(description).toContainText('前一个收盘价');
+        await expect(description).toContainText('ma_period');
+        await frame.locator('.strategy-continue').tap();
+        await expect(frame.locator('input[name="ma_period"]')).toHaveValue('5');
+        await expect(frame.locator('input[name="short_window"]')).toHaveCount(0);
+        await frame.getByRole('button', { name: '1. 策略', exact: true }).tap();
+        await frame.locator('.strategy-choice').filter({ hasText: 'random' }).tap();
+        await expect(description).toContainText('50%');
+        await expect(description).toContainText('不执行随机交易');
+        await expect(frame.getByRole('button', { name: '3. 运行', exact: true })).toBeDisabled();
+        await page.screenshot({ path: '/tmp/simtrade-strategy-choice.png' });
+        await frame.locator('.strategy-continue').tap();
+        const period = frame.locator('input[name="ma_period"]');
+        await period.tap();
+        await period.fill('7');
+        await page.locator('#finish-desk-input').tap();
+        await frame.getByRole('button', { name: '1. 策略', exact: true }).tap();
+        await frame.locator('.strategy-choice').filter({ hasText: 'random' }).tap();
+        await frame.locator('.strategy-continue').tap();
+        await expect(period).toHaveValue('7');
+        await frame.locator('.demo-save').tap();
+        await frame.locator('.demo-run').tap();
+        await expect(frame.locator('.result-panel')).toContainText('半仓均线 · random');
+        await expect(frame.locator('.result-comparison')).toBeVisible();
+        await page.locator('#restart-desk-guide').click();
+        await expect(description).toContainText('random');
+        await frame.locator('.strategy-continue').tap();
+        await expect(period).toHaveValue('7');
+    });
+
     test('native parameters save and run; views share state and results load details on demand', async ({ page }) => {
         const frame = await openWorkspace(page, true, true);
         await visibleGuideControls(page);
@@ -297,11 +336,13 @@ test.describe('simple phone experiment', () => {
         await expect(frame.locator('.monaco-editor')).toBeVisible();
         await expect(frame.locator('.view-line').filter({ hasText: 'context.short_window' })).toContainText('10');
         await page.locator('#change-desk-view').click();
-        await frame.getByRole('button', { name: '1. 参数', exact: true }).click();
+        await frame.getByRole('button', { name: '2. 参数', exact: true }).click();
         await expect(input).toHaveValue('10');
         await page.locator('#skip-desk-guide').click();
         await expect(frame.locator('.mobile-guide-target')).toHaveCount(0);
         await page.locator('#restart-desk-guide').click();
+        await expect(frame.locator('.strategy-choices')).toHaveClass(/mobile-guide-target/);
+        await frame.locator('.strategy-continue').click();
         await expect(frame.locator('.mobile-parameters')).toHaveClass(/mobile-guide-target/);
         await page.screenshot({ path: '/tmp/simtrade-simple-parameters.png' });
     });

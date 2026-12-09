@@ -50,7 +50,7 @@ export function initDeskDemo(translate, getLanguage) {
     };
     const pauseNavigation = state => {
         const current = Number.isInteger(state?.step) ? state : guideState;
-        interactedStep = current ? `${view}:${current.session || 0}:${current.step}` : undefined;
+        interactedStep = current ? `${view}:${current.session || 0}:${current.step}:${Boolean(current.choosing)}` : undefined;
         cancelNavigation();
         viewport.scrollTo({ left: viewport.scrollLeft, top: viewport.scrollTop, behavior: 'instant' });
     };
@@ -92,7 +92,7 @@ export function initDeskDemo(translate, getLanguage) {
         keepCaretVisible();
     }).observe(viewport);
     const renderHint = () => {
-        const key = inputFocused ? 'deskMobileEditing' : guideState && (guideState.guiding || guideState.step === 3) ? (guideState.running ? 'deskMobileRunning' : ['deskMobileEdit', 'deskMobileSave', 'deskMobileRun', 'deskMobileResult'][guideState.step]) : 'deskExplore';
+        const key = inputFocused ? 'deskMobileEditing' : view === 'compact' && guideState?.choosing ? 'deskChooseStrategy' : guideState && (guideState.guiding || guideState.step === 3) ? (guideState.running ? 'deskMobileRunning' : [view === 'compact' ? 'deskCompactEdit' : 'deskMobileEdit', view === 'compact' ? 'deskCompactSave' : 'deskMobileSave', 'deskMobileRun', 'deskMobileResult'][guideState.step]) : 'deskExplore';
         mobileHint.textContent = translate(`home.${key}`) || translate('home.deskPan') || 'Swipe to explore the workspace.';
         finishInput.disabled = !inputFocused;
         skipGuide.disabled = !guideState?.guiding;
@@ -199,7 +199,7 @@ export function initDeskDemo(translate, getLanguage) {
         if (event.data?.type === 'desk-demo-guide-target' && event.data.view === view && dialog.open && (frame.clientWidth > viewport.clientWidth || frame.clientHeight > viewport.clientHeight)) {
             const { left, top, width, height } = event.data;
             if (![left, top, width, height].every(Number.isFinite)) return;
-            const key = `${view}:${event.data.session || 0}:${event.data.step}`;
+            const key = `${view}:${event.data.session || 0}:${event.data.step}:${Boolean(event.data.choosing)}`;
             if (lastNavigation === key || interactedStep === key) return;
             pendingTarget = { key, left, top, width, height };
             scheduleNavigation();
