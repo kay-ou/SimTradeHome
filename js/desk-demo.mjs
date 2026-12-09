@@ -85,7 +85,7 @@ export function initDeskDemo(translate, getLanguage) {
         keepCaretVisible();
     }).observe(viewport);
     const renderHint = () => {
-        const key = inputFocused ? 'deskMobileEditing' : guideState && (guideState.guiding || guideState.step === 3) ? (guideState.running ? 'deskMobileRunning' : ['deskMobileEdit', 'deskMobileSave', 'deskMobileRun', 'deskMobileResult'][guideState.step]) : 'deskPan';
+        const key = inputFocused ? 'deskMobileEditing' : guideState && (guideState.guiding || guideState.step === 3) ? (guideState.running ? 'deskMobileRunning' : ['deskMobileEdit', 'deskMobileSave', 'deskMobileRun', 'deskMobileResult'][guideState.step]) : 'deskExplore';
         mobileHint.textContent = translate(`home.${key}`) || translate('home.deskPan') || 'Swipe to explore the workspace.';
         finishInput.disabled = !inputFocused;
         skipGuide.disabled = !guideState?.guiding;
@@ -122,6 +122,7 @@ export function initDeskDemo(translate, getLanguage) {
     }));
     document.getElementById('close-desk').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => { inputFocused = false; cancelAnimationFrame(caretFrame); cancelNavigation(); renderHint(); });
+    finishInput.addEventListener('pointerdown', event => event.preventDefault());
     finishInput.addEventListener('click', () => {
         cancelNavigation();
         inputDocument?.activeElement?.blur();

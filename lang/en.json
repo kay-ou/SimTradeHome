@@ -426,6 +426,7 @@
     "deskGuideSkip": "Skip guide",
     "deskGuideRestart": "Replay guide",
     "deskFinishInput": "Done editing",
-    "deskMobileEditing": "Editing · When finished, tap Done editing, then save your changes."
+    "deskExplore": "Explore the workspace · Select Replay guide to see the steps again.",
+    "deskMobileEditing": "Editing · When finished, select Done editing, then save your changes."
   }
 }

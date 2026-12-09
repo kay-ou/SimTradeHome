@@ -36,6 +36,20 @@ async function replaceSource(page, frame, source) {
     await page.keyboard.insertText(source);
 }
 
+async function visibleGuideControls(page) {
+    for (const id of ['finish-desk-input', 'skip-desk-guide', 'restart-desk-guide']) {
+        const button = page.locator(`#${id}`);
+        await expect(button).toBeVisible();
+        const bounds = await button.boundingBox();
+        const viewport = page.viewportSize();
+        expect(bounds.height).toBeGreaterThanOrEqual(44);
+        expect(bounds.x).toBeGreaterThanOrEqual(0);
+        expect(bounds.y).toBeGreaterThanOrEqual(0);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
+        expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
+    }
+}
+
 async function saveAndRun(frame) {
     await expect(frame.locator('.guide-step-1')).toBeVisible();
     await frame.locator('.demo-save').click();
@@ -84,11 +98,23 @@ test.describe('desktop', () => {
 
     test('skip and replay preserve the strategy and restart the guide', async ({ page }) => {
         const frame = await openWorkspace(page);
-        await frame.locator('.guide-skip').click();
+        await visibleGuideControls(page);
+        await page.locator('#skip-desk-guide').click();
         await expect(frame.locator('.guide-frame')).toHaveCount(0);
-        await frame.locator('.guide-restart').click();
+        await expect(page.locator('.desk-mobile-hint')).toContainText('Explore');
+        await page.locator('#restart-desk-guide').click();
         await expect(frame.locator('.guide-step-0')).toBeVisible();
         await expect(frame.locator('.strategy-item.selected')).toHaveText('simple');
+        const line = frame.locator('.view-line').filter({ hasText: 'context.short_window' });
+        await line.getByText('5', { exact: true }).click();
+        await page.keyboard.press('Home');
+        await page.keyboard.press('Shift+End');
+        await page.keyboard.insertText('context.short_window = 10');
+        await expect(page.locator('#finish-desk-input')).toBeEnabled();
+        await page.screenshot({ path: '/tmp/guide-controls-desktop.png' });
+        await page.locator('#finish-desk-input').click();
+        await expect(page.locator('#finish-desk-input')).toBeDisabled();
+        await expect(frame.locator('.guide-step-1')).toBeVisible();
     });
 });
 
@@ -112,8 +138,11 @@ test.describe('mobile focus regression', () => {
         await expect(frame.locator('.app-desktop')).toHaveAttribute('data-step', '0');
         expect(await page.locator('.desk-viewport').evaluate(element => element.scrollLeft)).toBe(editingPosition);
         await expect(page.locator('#finish-desk-input')).toBeEnabled();
+        await visibleGuideControls(page);
+        await page.screenshot({ path: '/tmp/guide-controls-mobile.png' });
         // Simulate the smaller viewport available when the software keyboard opens.
         await page.setViewportSize({ width: 390, height: 420 });
+        await visibleGuideControls(page);
         await expect.poll(() => line.getByText('10', { exact: true }).evaluate(element => {
             const bounds = element.getBoundingClientRect();
             const viewport = parent.document.querySelector('.desk-viewport');
@@ -133,6 +162,7 @@ test.describe('mobile focus regression', () => {
         await page.route('**/fonts/*.ttf', async route => { await fontGate; await route.continue(); });
         try {
             const frame = await openWorkspace(page, true);
+            await visibleGuideControls(page);
             await visibleTarget(page, '.guide-frame');
             await visibleTarget(page, '.guide-copy');
             const line = frame.locator('.view-line').filter({ hasText: 'context.short_window' });
@@ -144,7 +174,14 @@ test.describe('mobile focus regression', () => {
                 const editor = document.querySelector('.python-editor').getBoundingClientRect();
                 return note.top >= editor.top - 1 && note.bottom <= editor.bottom + 1;
             })).toBe(true);
-            await page.locator('.desk-viewport').evaluate(element => { element.scrollLeft = 0; });
+            // Include the drag events: changing scrollLeft alone does not represent manual panning.
+            await page.locator('#desk-frame').evaluate(iframe => {
+                const document = iframe.contentDocument;
+                document.dispatchEvent(new PointerEvent('pointerdown', { clientX: 50, clientY: 300 }));
+                document.dispatchEvent(new PointerEvent('pointermove', { clientX: 266, clientY: 300 }));
+                parent.document.querySelector('.desk-viewport').scrollLeft = 0;
+                document.dispatchEvent(new PointerEvent('pointerup', { clientX: 266, clientY: 300 }));
+            });
             await page.locator('.desk-mobile-hint').evaluate(element => { element.style.paddingBottom = '35px'; });
             release();
             await expect(page.locator('html')).toHaveClass(/fonts-ready/);
@@ -170,6 +207,7 @@ for (const profile of [
         test.use({ viewport: profile.viewport, locale: profile.locale, isMobile: true, hasTouch: true });
         test('four steps locate targets; mobile controls skip and replay without losing results', async ({ page }) => {
             const frame = await openWorkspace(page, true);
+            await visibleGuideControls(page);
             await visibleTarget(page, '.guide-frame');
             await visibleTarget(page, '.guide-copy');
             const line = frame.locator('.view-line').filter({ hasText: 'context.short_window' });

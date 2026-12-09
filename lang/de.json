@@ -427,6 +427,7 @@
     "deskGuideSkip": "Überspringen",
     "deskGuideRestart": "Anleitung erneut",
     "deskFinishInput": "Eingabe fertig",
-    "deskMobileEditing": "Eingabe aktiv · Danach Eingabe fertig antippen und die Änderungen speichern."
+    "deskExplore": "Arbeitsbereich erkunden · Mit Anleitung erneut die Schritte wiederholen.",
+    "deskMobileEditing": "Eingabe aktiv · Danach Eingabe fertig auswählen und die Änderungen speichern."
   }
 }

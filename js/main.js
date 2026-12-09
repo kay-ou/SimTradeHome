@@ -1,5 +1,5 @@
 import { resolveLanguage } from './language.mjs';
-import { initDeskDemo } from './desk-demo.mjs?v=mobile-input-v4';
+import { initDeskDemo } from './desk-demo.mjs?v=guide-controls-v5';
 import { initDeferredFonts } from './fonts.mjs?v=mobile-input-v4';
 
 initDeferredFonts();
