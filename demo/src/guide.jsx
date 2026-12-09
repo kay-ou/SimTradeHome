@@ -10,8 +10,9 @@ export default function Guide({ step, text, scale, viewport }) {
             const targets = [...root.querySelectorAll(step === 0 ? '.guide-parameter-line' : step === 1 ? '.demo-save' : step === 2 ? '.demo-run' : '.result-panel')];
             let next = null;
             if (targets.length && !targets[0].hidden) {
-                const first = targets[0].getBoundingClientRect();
-                const last = targets.at(-1).getBoundingClientRect();
+                const rectangles = targets.map(target => target.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+                const first = rectangles[0];
+                const last = rectangles.at(-1);
                 const origin = root.getBoundingClientRect();
                 const editor = root.querySelector('.python-editor')?.getBoundingClientRect();
                 if (first.width && (step !== 0 || (editor && first.top >= editor.top && last.bottom <= editor.bottom))) {

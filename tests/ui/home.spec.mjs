@@ -126,6 +126,31 @@ test.describe('desktop', () => {
         await expect(frame.locator('.guide-step-1')).toBeVisible();
     });
 
+    test('editor guide retains its full height after scrolling away and back', async ({ page }) => {
+        const frame = await openWorkspace(page);
+        const guide = frame.locator('.guide-step-0');
+        const initial = await guide.boundingBox();
+        await frame.locator('.monaco-editor').click();
+        for (let cycle = 0; cycle < 3; cycle++) {
+            await page.keyboard.press('Control+End');
+            await expect(guide).toHaveCount(0);
+            await page.keyboard.press('Control+Home');
+            await expect(guide).toBeVisible();
+            // Monaco recycles absolutely positioned decorations without preserving DOM order.
+            await frame.locator('.guide-parameter-line').evaluateAll(nodes => nodes[0].parentElement.parentNode.append(nodes[0].parentElement));
+            await expect.poll(async () => {
+                const bounds = await guide.boundingBox();
+                const lines = await frame.locator('.guide-parameter-line').evaluateAll(nodes => nodes.map(node => {
+                    const bounds = node.getBoundingClientRect();
+                    return { top: bounds.top, bottom: bounds.bottom };
+                }));
+                const iframe = await page.locator('#desk-frame').boundingBox();
+                return bounds && Math.abs(bounds.height - initial.height) < 1 && bounds.y <= iframe.y + Math.min(...lines.map(line => line.top)) && bounds.y + bounds.height >= iframe.y + Math.max(...lines.map(line => line.bottom));
+            }).toBe(true);
+        }
+        await page.screenshot({ path: '/tmp/simtrade-editor-guide-scroll-desktop.png' });
+    });
+
     test('first switch from desktop to simple experiment starts at strategy selection', async ({ page }) => {
         const frame = await openWorkspace(page);
         await expect(frame.locator('.multi-panel')).toHaveCount(0);

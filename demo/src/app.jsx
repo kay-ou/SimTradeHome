@@ -87,8 +87,9 @@ function DeskDemo() {
         if (!guiding || running || pendingSwitch) return;
         const targets = [...document.querySelectorAll(compact && !strategyReady ? '.strategy-choices' : step === 0 ? (compact ? '.mobile-parameters' : '.guide-parameter-line') : step === 1 ? '.demo-save' : step === 2 ? '.demo-run' : (compact ? '.result-overview' : '.result-panel'))];
         if (!targets.length) return;
-        const bounds = targets[0].getBoundingClientRect();
-        const last = targets.at(-1).getBoundingClientRect();
+        const rectangles = targets.map(target => target.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+        const bounds = rectangles[0];
+        const last = rectangles.at(-1);
         if (!bounds.width) return;
         const copy = document.querySelector(`.guide-step-${step} .guide-copy`)?.getBoundingClientRect();
         const copyHeight = copy?.height || 72 * scale;
