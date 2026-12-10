@@ -763,16 +763,19 @@ test.describe('drafts, snapshots and lightweight loading', () => {
     test('FAQ explains simulation limits and saving through keyboard-accessible disclosure controls', async ({ page }) => {
         await page.goto('/');
         await expect(page.locator('#faq-title')).toHaveText(zhText.faq);
-        const questions = page.locator('#faq details');
-        await expect(questions).toHaveCount(4);
-        await questions.first().locator('summary').tap();
-        await expect(questions.first().locator('p')).toContainText(zhText.noPython);
-        await questions.nth(1).locator('summary').tap();
-        await expect(questions.nth(1).locator('p')).toContainText(zhText.noUpload);
-        await questions.nth(3).locator('summary').focus();
+        const question = key => page.locator('#faq details').filter({ has: page.locator(`[data-lang="home.${key}"]`) });
+        for (const key of ['faqPythonQuestion', 'faqMarketQuestion', 'faqToolsQuestion', 'faqSaveQuestion', 'faqPTradeQuestion', 'faqPTradeSpeedQuestion']) await expect(question(key)).toHaveCount(1);
+        const python = question('faqPythonQuestion');
+        const market = question('faqMarketQuestion');
+        const save = question('faqSaveQuestion');
+        await python.locator('summary').tap();
+        await expect(python.locator('p')).toContainText(zhText.noPython);
+        await market.locator('summary').tap();
+        await expect(market.locator('p')).toContainText(zhText.noUpload);
+        await save.locator('summary').focus();
         await page.keyboard.press('Enter');
-        await expect(questions.nth(3).locator('p')).toBeVisible();
-        await expect(questions.nth(3).locator('p')).toContainText(zhText.exportCSV);
+        await expect(save.locator('p')).toBeVisible();
+        await expect(save.locator('p')).toContainText(zhText.exportCSV);
     });
 });
 

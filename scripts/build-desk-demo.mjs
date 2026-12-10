@@ -25,6 +25,9 @@ const deskVersion = createHash('sha256').update(await readFile('demo/assets/app.
 await rm('_site', { recursive: true, force: true });
 await mkdir('_site/demo', { recursive: true });
 await Promise.all(['css', 'js', 'lang', 'fonts', 'img'].map(path => cp(path, `_site/${path}`, { recursive: true })));
+await mkdir('_site/docs', { recursive: true });
+await Promise.all(['index.html', 'manual.css', 'content.zh.json', 'content.en.json', 'content.de.json'].map(path => cp(`docs/${path}`, `_site/docs/${path}`)));
+await build({ entryPoints: ['docs/manual.mjs'], bundle: true, minify: true, format: 'esm', outfile: '_site/docs/manual.mjs', loader: { '.txt': 'text' } });
 await Promise.all([
     cp('index.html', '_site/index.html'),
     cp('CNAME', '_site/CNAME'),

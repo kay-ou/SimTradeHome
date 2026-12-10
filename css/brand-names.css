@@ -1,0 +1,4 @@
+:root { --brand-suffix-color: #a24d6b; --brand-mark-color: #ac5c79; }
+:root[data-theme="dark"], .dark, .scene-dark { --brand-suffix-color: #efb2c9; --brand-mark-color: #efb2c9; }
+.product-brand { white-space: nowrap; }
+.brand-suffix { color: var(--brand-suffix-color); }

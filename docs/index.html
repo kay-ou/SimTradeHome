@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8fa">
+    <meta name="description" content="SimTradeDesk user handbook: installation, strategy editing, backtesting, analysis and troubleshooting.">
+    <title>SimTradeDesk — Interactive manual</title>
+    <link rel="icon" href="../img/logo.svg?v=hex-centered">
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="manual.css">
+    <link rel="stylesheet" href="../css/brand-names.css">
+    <script type="module" src="manual.mjs"></script>
+</head>
+<body>
+    <a class="skip-link" href="#chapter">Skip to content</a>
+    <header class="site-header">
+        <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke-width="2"/><polygon points="16,9 22,12.5 22,19.5 16,23 10,19.5 10,12.5" stroke-width="1.6"/></svg>SimTradeDesk</a>
+        <span class="header-label" data-copy="manual"></span>
+        <span class="draft-label" data-copy="draft"></span>
+        <select id="manual-language" aria-label="Handbook language"><option value="zh">Chinese</option><option value="en">English</option><option value="de">Deutsch</option></select>
+        <select id="manual-theme" aria-label="Theme" data-theme-selector><option value="system" data-copy="system">System</option><option value="light" data-copy="light">Light</option><option value="dark" data-copy="dark">Dark</option></select>
+        <a class="home-link" href="../" data-copy="home"></a>
+    </header>
+    <div class="manual-layout">
+        <aside class="navigation">
+            <details open id="chapter-menu">
+                <summary data-copy="contents"></summary>
+                <div class="navigation-body">
+                    <label class="search-label" for="search" data-copy="searchLabel"></label>
+                    <input id="search" type="search" autocomplete="off">
+                    <nav id="chapter-list" aria-label="Chapters"></nav>
+                    <p id="search-status" role="status"></p>
+                    <p class="nav-footnote" data-copy="reference"></p>
+                </div>
+            </details>
+        </aside>
+        <main id="chapter" tabindex="-1">
+            <div class="chapter-meta"><span id="chapter-position"></span><span data-copy="version"></span></div>
+            <h1 id="chapter-title"></h1>
+            <p id="chapter-intro" class="chapter-intro"></p>
+            <p id="edition-notice" class="edition-notice" hidden></p>
+            <div class="reading-controls">
+                <div class="reading-modes" role="group" aria-label="Reading mode">
+                    <button data-mode="explore" aria-pressed="true" data-copy="explore"></button>
+                    <button data-mode="tutorial" aria-pressed="false" data-copy="tutorial"></button>
+                    <button data-mode="reference" aria-pressed="false" data-copy="referenceMode"></button>
+                </div>
+                <button id="copy-link" class="text-button" data-copy="copyLink"></button>
+            </div>
+            <p id="mode-hint" class="mode-hint"></p>
+            <section id="tutorial-task" class="tutorial-task" hidden aria-labelledby="task-title">
+                <h2 id="task-title"></h2>
+                <p id="task-status" role="status"></p>
+                <ol id="task-checklist"></ol>
+                <div class="task-actions">
+                    <button id="locate-task" class="secondary" data-copy="locateTask"></button>
+                    <button id="continue-tutorial" class="primary" data-copy="continueTutorial"></button>
+                    <button id="skip-task" class="text-button" data-copy="skipTask"></button>
+                </div>
+            </section>
+            <section class="preview" aria-label="Interface structure preview">
+                <div class="preview-heading"><span data-copy="preview"></span><span id="scene-name"></span></div>
+                <div class="scene-scroll"><div id="scene"></div></div>
+                <div class="preview-footer"><span data-copy="schematic"></span><button id="open-demo" class="text-button" data-copy="openDemo"></button></div>
+            </section>
+            <section id="reference-content" hidden></section>
+            <section id="chapter-reference"></section>
+            <section class="chapter-scope">
+                <h2 data-copy="scopeTitle"></h2>
+                <p id="chapter-scope"></p>
+                <div class="state-list" id="state-list"></div>
+            </section>
+            <div class="chapter-navigation"><button id="previous-chapter" class="text-button"></button><button id="next-chapter" class="text-button"></button></div>
+            <div class="handbook-tools"><button id="download-manual" class="text-button" data-copy="download"></button><button id="print-chapter" class="text-button" data-copy="print"></button><span data-copy="updated"></span></div>
+        </main>
+        <aside class="explanation" aria-label="Step explanation">
+            <div class="explanation-heading"><span id="explanation-label"></span><button id="restart" class="text-button" data-copy="restart"></button></div>
+            <ol id="step-list"></ol>
+            <div id="step-detail" aria-live="polite"></div>
+            <div class="step-controls"><button id="previous-step" class="secondary" data-copy="previous"></button><button id="next-step" class="primary" data-copy="next"></button></div>
+            <p id="progress-label" class="progress-label"></p>
+            <p class="design-note" data-copy="designNote"></p>
+        </aside>
+    </div>
+    <p id="notice" role="status" class="notice" hidden></p>
+    <dialog id="demo-dialog" aria-labelledby="demo-title">
+        <div class="dialog-heading"><h2 id="demo-title" data-copy="demoTitle"></h2><button id="close-demo" class="secondary" data-copy="close"></button></div>
+        <p class="demo-boundary" data-copy="demoBoundary"></p>
+        <iframe id="demo-frame" title="SimTradeDesk example workspace"></iframe>
+    </dialog>
+    <noscript>JavaScript is required for the interactive handbook.</noscript>
+</body>
+</html>

@@ -23,7 +23,7 @@ h1, h2, h3 { line-height: 1.15; }
 #navbar { position: sticky; top: 0; z-index: 30; background: #1a1518e8; backdrop-filter: blur(16px); border-bottom: 1px solid #ffffff0b; }
 .navigation { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; position: relative; }
 .brand { display: inline-flex; align-items: center; font-size: 24px; font-weight: 500; letter-spacing: -1px; }
-.brand svg { width: 28px; height: 28px; margin-right: 10px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.brand svg { width: 28px; height: 28px; margin-right: 10px; fill: none; stroke: var(--brand-mark-color); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .desktop-links, .nav-actions { display: flex; align-items: center; gap: 28px; }
 .desktop-links { color: var(--muted); font-size: 13px; }
 .desktop-links a:hover, .desktop-links a.active, .footer-bottom a:hover { color: var(--accent); }
@@ -177,7 +177,11 @@ footer { padding-bottom: 32px; }
 .footer-top { display: flex; align-items: center; gap: 28px; padding-bottom: 32px; }
 .footer-top > span { color: var(--muted); font-size: 12px; }
 .footer-top > a:last-child { margin-left: auto; font-size: 12px; }
-.footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; gap: 28px; font-size: 11px; color: var(--muted); }
+.footer-contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; padding-bottom: 24px; font-style: normal; font-size: 13px; }
+.contact-item { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.contact-item > span:first-child { color: var(--muted); }
+.footer-contact a:hover { color: var(--accent); }
+.footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 28px; font-size: 11px; color: var(--muted); }
 .footer-bottom > a:last-child { margin-left: auto; }
 @media (prefers-reduced-motion: no-preference) {
     .product-frame { animation: product-in .8s ease-out both; }

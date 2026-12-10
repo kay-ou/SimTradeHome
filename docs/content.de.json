@@ -1,0 +1,2459 @@
+{
+  "ui": {
+    "manual": "Benutzerhandbuch",
+    "draft": "Anleitung · 0.8.3",
+    "home": "Website ↗",
+    "contents": "Inhalt",
+    "searchLabel": "Funktion oder Problem suchen",
+    "searchPlaceholder": "Suche: Backtest, Daten, Speichern…",
+    "reference": "Für SimTradeDesk Eigenmarke 0.8.3. Funktionen hängen von Edition und Berechtigung ab.",
+    "version": "Eigenmarke · Referenz 0.8.3",
+    "explore": "UI erkunden",
+    "tutorial": "Schrittfolge",
+    "referenceMode": "Referenz",
+    "copyLink": "Link kopieren",
+    "copied": "Link kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen; URL aus Adressleiste kopieren.",
+    "preview": "Interaktive Lernoberfläche",
+    "schematic": "Lernsimulation · Beispieldaten, kein echtes Konto",
+    "openDemo": "Backtest-Beispiel öffnen ↗",
+    "scopeTitle": "Kapitelumfang",
+    "restart": "Neu beginnen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "finish": "Nächstes Kapitel",
+    "finished": "Ende des Handbuchs; neu beginnen oder Offline-Anleitung laden.",
+    "progress": "Schritt {current} von {total}",
+    "chapterPosition": "Kapitel {current} von {total}",
+    "previousChapter": "← Zurück: ",
+    "nextChapter": "Weiter: ",
+    "firstChapter": "Erstes Kapitel",
+    "lastChapter": "Letztes Kapitel",
+    "explanationExplore": "Steuerelement wählen",
+    "explanationTutorial": "Schritten folgen",
+    "explanationReference": "Kapitelindex",
+    "stepCounter": "Schritt {current} / {total}",
+    "expected": "Erwartetes Ergebnis",
+    "caution": "Wichtige Hinweise",
+    "designNote": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+    "demoTitle": "Backtest-Lernbeispiel",
+    "demoBoundary": "Synthetisches Beispiel: Nur unterstützte MA-Parameter wirken. Kein Python, echte Downloads oder Trades.",
+    "close": "Schließen",
+    "noResults": "Kein passendes Kapitel; kürzeres Stichwort versuchen.",
+    "searchCount": "{count} Kapitel gefunden",
+    "allChapters": "Alle {count} Kapitel",
+    "hintExplore": "Nummer wählen oder Beispielbedienelemente ausprobieren; Hinweise erscheinen rechts. Alle Ergebnisse sind Lernbeispiele.",
+    "hintTutorial": "Aktuelle Aufgabe mit dem markierten Bedienelement ausführen; danach fortfahren oder Übung ausdrücklich überspringen. Nur Lehrbeispiele.",
+    "hintReference": "Schritte, Felder, Fehlerbehebung und verwandte Kapitel lesen oder vollständiges Offline-Handbuch laden.",
+    "lowcode": "Low-Code",
+    "code": "Python-Code",
+    "backtest": "Backtest",
+    "optimizer": "Optimierung",
+    "chartLabel": "Nettovermögen und Benchmark",
+    "sceneCaption": "Bedienelemente und Abläufe folgen dem Produkt; dies ist eine Web-Lernansicht, nicht die Desktop-Anwendung.",
+    "skip": "Zum Inhalt",
+    "language": "Handbuchsprache",
+    "download": "Offline-Handbuch laden",
+    "print": "Kapitel drucken / als PDF speichern",
+    "fieldTitle": "Felder und Aktionen",
+    "fieldName": "Element",
+    "fieldMeaning": "Zweck und Regeln",
+    "troubleshooting": "Fehlerbehebung",
+    "related": "Verwandte Kapitel",
+    "editionNotice": "Dieses Modul ist in der aktuellen Eigenmarken-Edition deaktiviert; dieses Kapitel erklärt Editionsunterschiede.",
+    "nextHelp": "Verknüpfte Kapitel lesen und Daten, Eingaben, Konto und Dienste prüfen.",
+    "updated": "Inhalt geprüft: 2026-12-10",
+    "offlineTitle": "Vollständiges SimTradeDesk-Benutzerhandbuch",
+    "offlineNote": "Offline-Textversion; interaktive Lernansicht auf der Website unter /docs/.",
+    "loadFailure": "Handbuch konnte nicht geladen werden; neu laden.",
+    "sample": "Beispiel",
+    "save": "Speichern",
+    "run": "Beispiel starten",
+    "cancel": "Abbrechen",
+    "reset": "Beispiel zurücksetzen",
+    "status": "Status",
+    "empty": "Keine Daten",
+    "ready": "Bereit",
+    "error": "Beispielfehler",
+    "completed": "Beispiel abgeschlossen",
+    "dirty": "Ungespeichert",
+    "saved": "Gespeichert",
+    "start": "Startdatum",
+    "end": "Enddatum",
+    "capital": "Startkapital",
+    "frequency": "Frequenz",
+    "benchmark": "Benchmark",
+    "broker": "Brokerprofil",
+    "daily": "Täglich",
+    "minute": "Minütlich",
+    "versionLabel": "Datenversion",
+    "dateRange": "Abdeckung",
+    "update": "Update demonstrieren",
+    "retry": "Beispiel wiederholen",
+    "data": "Datenverwaltung",
+    "strategy": "Strategie",
+    "editor": "Strategieeditor",
+    "log": "Protokolle",
+    "result": "Ergebnisse",
+    "history": "Historie",
+    "compare": "Gewählte Läufe vergleichen",
+    "totalReturn": "Gesamtrendite",
+    "annualReturn": "Annualisierte Rendite",
+    "maxDrawdown": "Maximaler Drawdown",
+    "trades": "Trades",
+    "newVersion": "Version benennen",
+    "restore": "Beispielversion wiederherstellen",
+    "confirm": "Bestätigen",
+    "differences": "Codeunterschiede",
+    "showFailure": "Fehlerzustand anzeigen",
+    "showSuccess": "Erfolg anzeigen",
+    "buy": "Kauf",
+    "sell": "Verkauf",
+    "date": "Datum",
+    "side": "Richtung",
+    "equity": "Beispielvermögen",
+    "short": "Kurze Periode",
+    "long": "Lange Periode",
+    "invalid": "Ungültige Eingaben: Perioden ganzzahlig 1–60, kurz ≤ lang; Kapital ≥ 1000 und Beginn ≤ Ende.",
+    "name": "Name",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "consent": "Bedingungen und Datenschutzerklärung lesen und akzeptieren",
+    "accountState": "Beispiel-Kontostatus",
+    "expired": "Abgelaufen",
+    "device": "Gerätelimit",
+    "verification": "Prüfung nicht verfügbar",
+    "theme": "Design",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "font": "Schriftgröße",
+    "path": "Verzeichnispfad",
+    "diagnostic": "Diagnosebericht",
+    "description": "Beschreibung (bis 500 Zeichen)",
+    "previewReport": "Lokale Vorschau erstellen",
+    "noUpload": "Lernvorschau; nichts wird hochgeladen.",
+    "periodOptimization": "Optimierungszeitraum",
+    "periodHoldout": "Holdout-Zeitraum",
+    "trial": "Versuch",
+    "trialNote": "Hier werden nur synthetische Parameterbeispiele verglichen; kein Optuna oder echter Optimierungslauf.",
+    "shellNote": "Dieses Lernterminal akzeptiert nur help und version; keine System-Shell.",
+    "terminal": "Terminal",
+    "delete": "Beispiel löschen",
+    "unsupported": "Für diese Marke deaktiviert",
+    "support": "Support",
+    "referenceLink": "PTrade-API-Support-Matrix ↗",
+    "groups": [
+      "Erste Schritte",
+      "Strategie und Backtest",
+      "Forschung und Verwaltung",
+      "Konto und Wartung",
+      "Editionsunterschiede"
+    ],
+    "languageNames": {
+      "zh": "中文",
+      "en": "English",
+      "de": "Deutsch"
+    },
+    "system": "System",
+    "tutorialTask": "Aktuelle Aufgabe",
+    "tutorialPending": "Diese Aktionen der Reihe nach abschließen, um fortzufahren.",
+    "tutorialDone": "Aufgabe abgeschlossen. Sie können fortfahren.",
+    "tutorialReading": "Leseschritt: Erklärung prüfen und fortfahren. Installation, Anmeldung und nicht verfügbare Funktionen in der Desktop-App prüfen.",
+    "locateTask": "Aktuelle Aktion anzeigen",
+    "skipTask": "Übung überspringen",
+    "continueTutorial": "Tutorial fortsetzen",
+    "saveFirst": "Änderungen vor der Ausführung speichern.",
+    "noResult": "Beispiel zuerst ausführen, dann Ergebnis prüfen.",
+    "resultDetails": "Ergebnisdetails anzeigen"
+  },
+  "chapters": [
+    {
+      "id": "install",
+      "group": 0,
+      "title": "Installation und erster Start",
+      "intro": "Mit dem offiziellen Installer beginnen, dann Version, Verzeichnisse, Konto und lokale Dienste prüfen.",
+      "scope": "Mit dem offiziellen Installer beginnen, dann Version, Verzeichnisse, Konto und lokale Dienste prüfen.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "Installer beziehen",
+          "body": "Passenden Installer für Windows, macOS oder Linux von offiziellen Releases beziehen; Dateiname und Version prüfen.",
+          "expected": "Passenden Installer für Windows, macOS oder Linux von offiziellen Releases beziehen; Dateiname und Version prüfen.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Installer beziehen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Installieren und Verzeichnisse prüfen",
+          "body": "Installieren und starten. Falls nötig, beschreibbare Daten- und Strategieordner im Kontomenü wählen; Pfadänderungen verschieben keine Dateien.",
+          "expected": "Installieren und starten. Falls nötig, beschreibbare Daten- und Strategieordner im Kontomenü wählen; Pfadänderungen verschieben keine Dateien.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Installieren und Verzeichnisse prüfen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Anmelden und Daten vorbereiten",
+          "body": "Anmelden und gegebenenfalls E-Mail bestätigen. Markt, Version und Abdeckung in der Datenverwaltung prüfen; erste Installation nutzt vollständige Basis.",
+          "expected": "Anmelden und gegebenenfalls E-Mail bestätigen. Markt, Version und Abdeckung in der Datenverwaltung prüfen; erste Installation nutzt vollständige Basis.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Anmelden und Daten vorbereiten"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "account",
+        "data",
+        "first-backtest"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Installer beziehen",
+          "meaning": "Passenden Installer für Windows, macOS oder Linux von offiziellen Releases beziehen; Dateiname und Version prüfen."
+        },
+        {
+          "name": "Installieren und Verzeichnisse prüfen",
+          "meaning": "Installieren und starten. Falls nötig, beschreibbare Daten- und Strategieordner im Kontomenü wählen; Pfadänderungen verschieben keine Dateien."
+        },
+        {
+          "name": "Anmelden und Daten vorbereiten",
+          "meaning": "Anmelden und gegebenenfalls E-Mail bestätigen. Markt, Version und Abdeckung in der Datenverwaltung prüfen; erste Installation nutzt vollständige Basis."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Installer beziehen",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Installieren und Verzeichnisse prüfen",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Anmelden und Daten vorbereiten",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "group": 0,
+      "title": "Arbeitsbereich kennenlernen",
+      "intro": "Vor dem ersten Backtest Strategie, Einstellungen, Protokolle und Ergebnisse zuordnen.",
+      "scope": "Vor dem ersten Backtest Strategie, Einstellungen, Protokolle und Ergebnisse zuordnen.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "App.tsx",
+        "UserDropdown.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Navigation und Konto",
+          "body": "Die Reiter Backtest und Optimierung verwenden; Daten- und Anzeigeeinstellungen stehen im Kontomenü.",
+          "expected": "Die Reiter Backtest und Optimierung verwenden; Daten- und Anzeigeeinstellungen stehen im Kontomenü.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Navigation und Konto"
+          ],
+          "tasks": [
+            {
+              "event": "data-open",
+              "selector": "[data-control=\"data-open\"]",
+              "label": "Datenverwaltung öffnen und Zeitraum prüfen"
+            },
+            {
+              "event": "data-close",
+              "selector": "[data-control=\"data-close\"]",
+              "label": "Datenverwaltung schließen"
+            }
+          ]
+        },
+        {
+          "title": "Backtest-Einstellungen",
+          "body": "Zeitraum, Kapital, Frequenz und Benchmark mit verfügbaren Daten abgleichen.",
+          "expected": "Zeitraum, Kapital, Frequenz und Benchmark mit verfügbaren Daten abgleichen.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Backtest-Einstellungen"
+          ],
+          "tasks": [
+            {
+              "event": "settings-change",
+              "selector": "[data-control=\"settings-change\"]",
+              "label": "Eine Backtest-Einstellung ändern; gültige Daten und Kapital verwenden"
+            }
+          ]
+        },
+        {
+          "title": "Strategieliste",
+          "body": "Links eine Strategie auswählen und Namen sowie aktive Datei prüfen.",
+          "expected": "Links eine Strategie auswählen und Namen sowie aktive Datei prüfen.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Strategieliste"
+          ],
+          "tasks": [
+            {
+              "event": "strategy-select",
+              "selector": "[data-control=\"strategy-select\"]",
+              "label": "Beispielstrategie auswählen und backtest.py prüfen"
+            }
+          ]
+        },
+        {
+          "title": "Strategieeditor",
+          "body": "Python-Regeln bearbeiten, Änderungsanzeige prüfen und vor dem Start speichern.",
+          "expected": "Python-Regeln bearbeiten, Änderungsanzeige prüfen und vor dem Start speichern.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Strategieeditor"
+          ],
+          "tasks": [
+            {
+              "event": "parameter-edit",
+              "selector": "[data-control=\"parameter-edit\"]",
+              "label": "short_window = 5 auf 8 ändern (gültige Ganzzahl)"
+            }
+          ]
+        },
+        {
+          "title": "Laufprotokolle",
+          "body": "Aufgabenfortschritt und Protokollstufen lesen; den ersten relevanten Fehler suchen.",
+          "expected": "Aufgabenfortschritt und Protokollstufen lesen; den ersten relevanten Fehler suchen.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Laufprotokolle"
+          ],
+          "tasks": [
+            {
+              "event": "log-filter",
+              "selector": "[data-control=\"log-filter\"]",
+              "label": "Protokollfilter auf ERROR setzen"
+            }
+          ]
+        },
+        {
+          "title": "Ergebnisanalyse",
+          "body": "Zuerst den Lauf identifizieren, danach Rendite, Drawdown, Diagramme und Trades vergleichen.",
+          "expected": "Zuerst den Lauf identifizieren, danach Rendite, Drawdown, Diagramme und Trades vergleichen.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Ergebnisanalyse"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "Ergebnisdetails öffnen und Parameter und Zeitraum prüfen"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "Ergebnisdetails schließen"
+            },
+            {
+              "event": "csv-export",
+              "selector": "[data-control=\"csv-export\"]",
+              "label": "Beispiel als CSV exportieren"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "first-backtest",
+        "data",
+        "code",
+        "results"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Navigation und Konto",
+          "meaning": "Die Reiter Backtest und Optimierung verwenden; Daten- und Anzeigeeinstellungen stehen im Kontomenü."
+        },
+        {
+          "name": "Backtest-Einstellungen",
+          "meaning": "Zeitraum, Kapital, Frequenz und Benchmark mit verfügbaren Daten abgleichen."
+        },
+        {
+          "name": "Strategieliste",
+          "meaning": "Links eine Strategie auswählen und Namen sowie aktive Datei prüfen."
+        },
+        {
+          "name": "Strategieeditor",
+          "meaning": "Python-Regeln bearbeiten, Änderungsanzeige prüfen und vor dem Start speichern."
+        },
+        {
+          "name": "Laufprotokolle",
+          "meaning": "Aufgabenfortschritt und Protokollstufen lesen; den ersten relevanten Fehler suchen."
+        },
+        {
+          "name": "Ergebnisanalyse",
+          "meaning": "Zuerst den Lauf identifizieren, danach Rendite, Drawdown, Diagramme und Trades vergleichen."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Navigation und Konto",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Backtest-Einstellungen",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Strategieliste",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Strategieeditor",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Laufprotokolle",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Ergebnisanalyse",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        }
+      ]
+    },
+    {
+      "id": "first-backtest",
+      "group": 0,
+      "title": "Ihr erster Backtest",
+      "intro": "Eine nachvollziehbare Reihenfolge von Vorbereitung bis Vergleich durchlaufen.",
+      "scope": "Eine nachvollziehbare Reihenfolge von Vorbereitung bis Vergleich durchlaufen.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "Daten und Strategie vorbereiten",
+          "body": "Datenabdeckung bestätigen, Beispielstrategie und backtest.py wählen und Initialisierungs- sowie Orderregeln vor Änderungen lesen.",
+          "expected": "Datenabdeckung bestätigen, Beispielstrategie und backtest.py wählen und Initialisierungs- sowie Orderregeln vor Änderungen lesen.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Daten und Strategie vorbereiten"
+          ],
+          "tasks": [
+            {
+              "event": "data-open",
+              "selector": "[data-control=\"data-open\"]",
+              "label": "Datenverwaltung öffnen und Zeitraum prüfen"
+            },
+            {
+              "event": "data-close",
+              "selector": "[data-control=\"data-close\"]",
+              "label": "Datenverwaltung schließen"
+            },
+            {
+              "event": "strategy-select",
+              "selector": "[data-control=\"strategy-select\"]",
+              "label": "Beispielstrategie auswählen und backtest.py prüfen"
+            }
+          ]
+        },
+        {
+          "title": "Bearbeiten, speichern und starten",
+          "body": "Einen Parameter ändern, speichern, Datum/Kapital/Frequenz/Benchmark einstellen und starten. Browserübung erkennt nur Beispiel-MA-Ganzzahlen und führt kein Python aus.",
+          "expected": "Einen Parameter ändern, speichern, Datum/Kapital/Frequenz/Benchmark einstellen und starten. Browserübung erkennt nur Beispiel-MA-Ganzzahlen und führt kein Python aus.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Bearbeiten, speichern und starten"
+          ],
+          "tasks": [
+            {
+              "event": "parameter-edit",
+              "selector": "[data-control=\"parameter-edit\"]",
+              "label": "short_window = 5 auf 8 ändern (gültige Ganzzahl)"
+            },
+            {
+              "event": "save",
+              "selector": "[data-control=\"save\"]",
+              "label": "Änderungen speichern und Speicherstatus prüfen"
+            },
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "Gespeichertes Beispiel ausführen und Abschlussprotokoll prüfen"
+            }
+          ]
+        },
+        {
+          "title": "Analysieren und wiederholen",
+          "body": "Lauf identifizieren, Rendite/Drawdown und Trades prüfen, dann eine Eingabe ändern und unter sonst gleichen Bedingungen vergleichen.",
+          "expected": "Lauf identifizieren, Rendite/Drawdown und Trades prüfen, dann eine Eingabe ändern und unter sonst gleichen Bedingungen vergleichen.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Analysieren und wiederholen"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "Ergebnisdetails öffnen und Parameter und Zeitraum prüfen"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "Ergebnisdetails schließen"
+            },
+            {
+              "event": "csv-export",
+              "selector": "[data-control=\"csv-export\"]",
+              "label": "Beispiel als CSV exportieren"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "code",
+        "run-settings",
+        "results"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Daten und Strategie vorbereiten",
+          "meaning": "Datenabdeckung bestätigen, Beispielstrategie und backtest.py wählen und Initialisierungs- sowie Orderregeln vor Änderungen lesen."
+        },
+        {
+          "name": "Bearbeiten, speichern und starten",
+          "meaning": "Einen Parameter ändern, speichern, Datum/Kapital/Frequenz/Benchmark einstellen und starten. Browserübung erkennt nur Beispiel-MA-Ganzzahlen und führt kein Python aus."
+        },
+        {
+          "name": "Analysieren und wiederholen",
+          "meaning": "Lauf identifizieren, Rendite/Drawdown und Trades prüfen, dann eine Eingabe ändern und unter sonst gleichen Bedingungen vergleichen."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Daten und Strategie vorbereiten",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Bearbeiten, speichern und starten",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Analysieren und wiederholen",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "group": 0,
+      "title": "Marktdaten vorbereiten und aktualisieren",
+      "intro": "Vor dem Start Markt, installierte Version und Datumsabdeckung prüfen.",
+      "scope": "Vor dem Start Markt, installierte Version und Datumsabdeckung prüfen.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "DataManagementDrawer.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Lokale Daten prüfen",
+          "body": "Datenverwaltung im Kontomenü öffnen. CN/US, lokale Version, Exportdatum und Abdeckung prüfen.",
+          "expected": "Datenverwaltung im Kontomenü öffnen. CN/US, lokale Version, Exportdatum und Abdeckung prüfen.",
+          "caution": "Bei leeren Daten Markt prüfen. Bei Statusfehlern Anmeldung und Dienstverbindung prüfen; Updatefehler vor Wiederholung sichern.",
+          "items": [
+            "Lokale Daten prüfen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Serverversion prüfen",
+          "body": "Neueste Version vergleichen. Ein Update-Einstieg wählt automatisch Delta oder vollständige Basis.",
+          "expected": "Neueste Version vergleichen. Ein Update-Einstieg wählt automatisch Delta oder vollständige Basis.",
+          "caution": "Bei leeren Daten Markt prüfen. Bei Statusfehlern Anmeldung und Dienstverbindung prüfen; Updatefehler vor Wiederholung sichern.",
+          "items": [
+            "Serverversion prüfen"
+          ],
+          "tasks": [
+            {
+              "event": "data-update",
+              "selector": "[data-control=\"data-update\"]",
+              "label": "Update-Beispiel ausführen und 100 % Fortschritt prüfen"
+            }
+          ]
+        },
+        {
+          "title": "Download und Verarbeitung",
+          "body": "Download, Entpacken und Zusammenführen beobachten. Wenn möglich abbrechen; vor Wiederholung Fehler prüfen.",
+          "expected": "Download, Entpacken und Zusammenführen beobachten. Wenn möglich abbrechen; vor Wiederholung Fehler prüfen.",
+          "caution": "Bei leeren Daten Markt prüfen. Bei Statusfehlern Anmeldung und Dienstverbindung prüfen; Updatefehler vor Wiederholung sichern.",
+          "items": [
+            "Download und Verarbeitung"
+          ],
+          "tasks": [
+            {
+              "event": "data-failure",
+              "selector": "[data-control=\"data-failure\"]",
+              "label": "Fehlerzustand anzeigen"
+            },
+            {
+              "event": "data-retry",
+              "selector": "[data-control=\"data-retry\"]",
+              "label": "Beispiel erneut versuchen und Bereitschaft prüfen"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "install",
+        "run-settings",
+        "support"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Updatestrategie",
+          "meaning": "Ein Einstieg wählt Delta oder vollständige Basis; erste Installation nutzt vollständige Daten."
+        },
+        {
+          "name": "Abbruch",
+          "meaning": "Während Commit/Merge kann Abbruch fehlen; nutzbare Daten bleiben nach Fehler erhalten."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Bei leeren Daten Markt prüfen. Bei Statusfehlern Anmeldung und Dienstverbindung prüfen; Updatefehler vor Wiederholung sichern."
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "group": 1,
+      "title": "Python-Strategien bearbeiten",
+      "intro": "Strategie auswählen, Datei bearbeiten und einen nachvollziehbaren Forschungsstand speichern.",
+      "scope": "Strategie auswählen, Datei bearbeiten und einen nachvollziehbaren Forschungsstand speichern.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "StrategyPanel.tsx",
+        "EditorPanel.tsx",
+        "PythonEditor.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Strategie und Datei wählen",
+          "body": "Strategie und aktive backtest.py oder vorhandene live.py wählen. Erstellen, Umbenennen und Löschen sind getrennte Aktionen.",
+          "expected": "Strategie und aktive backtest.py oder vorhandene live.py wählen. Erstellen, Umbenennen und Löschen sind getrennte Aktionen.",
+          "caution": "Bei Speicherfehlern Strategie, aktive Datei, Verzeichnis und Fehlermeldung prüfen. Erstellung von live.py erfordert zusätzlich Premium.",
+          "items": [
+            "Strategie und Datei wählen"
+          ],
+          "tasks": [
+            {
+              "event": "strategy-select",
+              "selector": "[data-control=\"strategy-select\"]",
+              "label": "Beispielstrategie auswählen und backtest.py prüfen"
+            }
+          ]
+        },
+        {
+          "title": "Regeln und Parameter bearbeiten",
+          "body": "Python-Regeln oder Parameter ändern. API-Vervollständigung hilft beim Schreiben, bestätigt aber keine PTrade-Kompatibilität.",
+          "expected": "Python-Regeln oder Parameter ändern. API-Vervollständigung hilft beim Schreiben, bestätigt aber keine PTrade-Kompatibilität.",
+          "caution": "Bei Speicherfehlern Strategie, aktive Datei, Verzeichnis und Fehlermeldung prüfen. Erstellung von live.py erfordert zusätzlich Premium.",
+          "items": [
+            "Regeln und Parameter bearbeiten"
+          ],
+          "tasks": [
+            {
+              "event": "parameter-edit",
+              "selector": "[data-control=\"parameter-edit\"]",
+              "label": "short_window = 5 auf 8 ändern (gültige Ganzzahl)"
+            }
+          ]
+        },
+        {
+          "title": "Speichern und Version benennen",
+          "body": "Mit der Schaltfläche oder Strg+S (Cmd+S unter macOS) speichern. Für benannte Versionen eine Nachricht eingeben.",
+          "expected": "Mit der Schaltfläche oder Strg+S (Cmd+S unter macOS) speichern. Für benannte Versionen eine Nachricht eingeben.",
+          "caution": "Bei Speicherfehlern Strategie, aktive Datei, Verzeichnis und Fehlermeldung prüfen. Erstellung von live.py erfordert zusätzlich Premium.",
+          "items": [
+            "Speichern und Version benennen"
+          ],
+          "tasks": [
+            {
+              "event": "save",
+              "selector": "[data-control=\"save\"]",
+              "label": "Änderungen speichern und Speicherstatus prüfen"
+            },
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "Gespeichertes Beispiel ausführen und Abschlussprotokoll prüfen"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "versions",
+        "ptrade",
+        "live"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Strategie und Datei wählen",
+          "meaning": "Strategie und aktive backtest.py oder vorhandene live.py wählen. Erstellen, Umbenennen und Löschen sind getrennte Aktionen."
+        },
+        {
+          "name": "Regeln und Parameter bearbeiten",
+          "meaning": "Python-Regeln oder Parameter ändern. API-Vervollständigung hilft beim Schreiben, bestätigt aber keine PTrade-Kompatibilität."
+        },
+        {
+          "name": "Speichern und Version benennen",
+          "meaning": "Mit der Schaltfläche oder Strg+S (Cmd+S unter macOS) speichern. Für benannte Versionen eine Nachricht eingeben."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Bei Speicherfehlern Strategie, aktive Datei, Verzeichnis und Fehlermeldung prüfen. Erstellung von live.py erfordert zusätzlich Premium."
+        }
+      ]
+    },
+    {
+      "id": "run-settings",
+      "group": 1,
+      "title": "Einen Backtest konfigurieren",
+      "intro": "Die genauen Eingaben für Ihre Forschungsfrage festlegen.",
+      "scope": "Die genauen Eingaben für Ihre Forschungsfrage festlegen.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "RunPanel.tsx",
+        "UserDropdown.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Strategie und Daten prüfen",
+          "body": "Gespeicherte Strategie und Einstiegsdatei wählen. Fehlende Daten oder Kontoprüfung vor dem Start klären.",
+          "expected": "Gespeicherte Strategie und Einstiegsdatei wählen. Fehlende Daten oder Kontoprüfung vor dem Start klären.",
+          "caution": "Bei nicht wählbaren Daten Abdeckung prüfen. Kapital mindestens 1000. Bei deaktiviertem Start Strategieauswahl, Berechtigung und laufende Aufgaben prüfen.",
+          "items": [
+            "Strategie und Daten prüfen"
+          ],
+          "tasks": [
+            {
+              "event": "data-open",
+              "selector": "[data-control=\"data-open\"]",
+              "label": "Datenverwaltung öffnen und Zeitraum prüfen"
+            },
+            {
+              "event": "data-close",
+              "selector": "[data-control=\"data-close\"]",
+              "label": "Datenverwaltung schließen"
+            }
+          ]
+        },
+        {
+          "title": "Zeitraum und Kapital einstellen",
+          "body": "Datumswerte müssen zu lokalen Daten passen; Startkapital standardmäßig 100000, mindestens 1000. Tages- oder Minutenbalken und Benchmark wählen.",
+          "expected": "Datumswerte müssen zu lokalen Daten passen; Startkapital standardmäßig 100000, mindestens 1000. Tages- oder Minutenbalken und Benchmark wählen.",
+          "caution": "Bei nicht wählbaren Daten Abdeckung prüfen. Kapital mindestens 1000. Bei deaktiviertem Start Strategieauswahl, Berechtigung und laufende Aufgaben prüfen.",
+          "items": [
+            "Zeitraum und Kapital einstellen"
+          ],
+          "tasks": [
+            {
+              "event": "settings-change",
+              "selector": "[data-control=\"settings-change\"]",
+              "label": "Eine Backtest-Einstellung ändern; gültige Daten und Kapital verwenden"
+            }
+          ]
+        },
+        {
+          "title": "Starten oder abbrechen",
+          "body": "Start erzeugt eine Aufgabe; eine laufende Aufgabe deaktiviert die Schaltfläche. Abbruch ist kein abgeschlossenes Ergebnis.",
+          "expected": "Start erzeugt eine Aufgabe; eine laufende Aufgabe deaktiviert die Schaltfläche. Abbruch ist kein abgeschlossenes Ergebnis.",
+          "caution": "Bei nicht wählbaren Daten Abdeckung prüfen. Kapital mindestens 1000. Bei deaktiviertem Start Strategieauswahl, Berechtigung und laufende Aufgaben prüfen.",
+          "items": [
+            "Starten oder abbrechen"
+          ],
+          "tasks": [
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "Gespeichertes Beispiel ausführen und Abschlussprotokoll prüfen"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "first-backtest",
+        "logs"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Startkapital",
+          "meaning": "Standard 100000; Minimum 1000; Schritt 10000."
+        },
+        {
+          "name": "Datum",
+          "meaning": "Standard endet gestern, beginnt etwa drei Jahre früher; geladene Daten begrenzen den Bereich."
+        },
+        {
+          "name": "Frequenz",
+          "meaning": "1d täglich, 1m minütlich; passende Daten erforderlich."
+        },
+        {
+          "name": "Benchmark",
+          "meaning": "Aktuell CN: nur CSI 300 (000300.SS); US: SPX.US oder NDX.US."
+        },
+        {
+          "name": "Brokerprofil",
+          "meaning": "Standard auto; verfügbare Profile kommen vom Dienst."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Bei nicht wählbaren Daten Abdeckung prüfen. Kapital mindestens 1000. Bei deaktiviertem Start Strategieauswahl, Berechtigung und laufende Aufgaben prüfen."
+        }
+      ]
+    },
+    {
+      "id": "logs",
+      "group": 1,
+      "title": "Fortschritt und Protokolle",
+      "intro": "Aufgabenstatus und Protokollkontext zur Diagnose verwenden.",
+      "scope": "Aufgabenstatus und Protokollkontext zur Diagnose verwenden.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "LogConsole.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Aufgabe beobachten",
+          "body": "Fortschritt und Laufzeit der aktiven Aufgabe prüfen; nicht mit anderem Modus oder Historieneintrag verwechseln.",
+          "expected": "Fortschritt und Laufzeit der aktiven Aufgabe prüfen; nicht mit anderem Modus oder Historieneintrag verwechseln.",
+          "caution": "Eine getrennte Protokollverbindung beweist keinen Aufgabenfehler. Aufgabenstatus prüfen und ersten relevanten Fehler samt Kontext sichern.",
+          "items": [
+            "Aufgabe beobachten"
+          ],
+          "tasks": [
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "Gespeichertes Beispiel ausführen und Abschlussprotokoll prüfen"
+            }
+          ]
+        },
+        {
+          "title": "Warnungen und Fehler finden",
+          "body": "Protokollstufen filtern und den ersten relevanten Fehler mit vorhergehenden Meldungen untersuchen.",
+          "expected": "Protokollstufen filtern und den ersten relevanten Fehler mit vorhergehenden Meldungen untersuchen.",
+          "caution": "Eine getrennte Protokollverbindung beweist keinen Aufgabenfehler. Aufgabenstatus prüfen und ersten relevanten Fehler samt Kontext sichern.",
+          "items": [
+            "Warnungen und Fehler finden"
+          ],
+          "tasks": [
+            {
+              "event": "log-filter",
+              "selector": "[data-control=\"log-filter\"]",
+              "label": "Protokollfilter auf ERROR setzen"
+            }
+          ]
+        },
+        {
+          "title": "Historische Protokolle lesen",
+          "body": "Gewünschten Historieneintrag öffnen und vor dem Lesen Strategie und Zeitraum bestätigen.",
+          "expected": "Gewünschten Historieneintrag öffnen und vor dem Lesen Strategie und Zeitraum bestätigen.",
+          "caution": "Eine getrennte Protokollverbindung beweist keinen Aufgabenfehler. Aufgabenstatus prüfen und ersten relevanten Fehler samt Kontext sichern.",
+          "items": [
+            "Historische Protokolle lesen"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "support",
+        "history"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Aufgabe beobachten",
+          "meaning": "Fortschritt und Laufzeit der aktiven Aufgabe prüfen; nicht mit anderem Modus oder Historieneintrag verwechseln."
+        },
+        {
+          "name": "Warnungen und Fehler finden",
+          "meaning": "Protokollstufen filtern und den ersten relevanten Fehler mit vorhergehenden Meldungen untersuchen."
+        },
+        {
+          "name": "Historische Protokolle lesen",
+          "meaning": "Gewünschten Historieneintrag öffnen und vor dem Lesen Strategie und Zeitraum bestätigen."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Eine getrennte Protokollverbindung beweist keinen Aufgabenfehler. Aufgabenstatus prüfen und ersten relevanten Fehler samt Kontext sichern."
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "group": 1,
+      "title": "Ergebnisse verstehen",
+      "intro": "Lauf identifizieren und Risiko sowie Rendite mit dem Strategieverhalten verbinden.",
+      "scope": "Lauf identifizieren und Risiko sowie Rendite mit dem Strategieverhalten verbinden.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "ResultPanel.tsx",
+        "TradeDetailTable.tsx",
+        "TradeKlineModal.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Lauf und Kennzahlen identifizieren",
+          "body": "Zuerst Strategie und Zeitraum prüfen. Rendite, annualisierte Rendite und maximalen Drawdown gemeinsam lesen.",
+          "expected": "Zuerst Strategie und Zeitraum prüfen. Rendite, annualisierte Rendite und maximalen Drawdown gemeinsam lesen.",
+          "caution": "Bei fehlenden Ergebnissen Abschluss und gewählten Lauf prüfen. Bei fehlenden Trades Regeln und Daten prüfen. Detailanalysen und Exporte erfordern Premium.",
+          "items": [
+            "Lauf und Kennzahlen identifizieren"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "Ergebnisdetails öffnen und Parameter und Zeitraum prüfen"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "Ergebnisdetails schließen"
+            }
+          ]
+        },
+        {
+          "title": "Diagramme lesen",
+          "body": "Nettovermögen mit Benchmark vergleichen; Handelsmarkierungen, Zoom und gekoppelte Diagramme für einzelne Zeiträume nutzen.",
+          "expected": "Nettovermögen mit Benchmark vergleichen; Handelsmarkierungen, Zoom und gekoppelte Diagramme für einzelne Zeiträume nutzen.",
+          "caution": "Bei fehlenden Ergebnissen Abschluss und gewählten Lauf prüfen. Bei fehlenden Trades Regeln und Daten prüfen. Detailanalysen und Exporte erfordern Premium.",
+          "items": [
+            "Diagramme lesen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Trades prüfen und exportieren",
+          "body": "Wertpapier, Richtung, Stückzahl, Preis und Gebühren prüfen. Detaillierte Eigenmarken-Analysen und Exporte erfordern Premium.",
+          "expected": "Wertpapier, Richtung, Stückzahl, Preis und Gebühren prüfen. Detaillierte Eigenmarken-Analysen und Exporte erfordern Premium.",
+          "caution": "Bei fehlenden Ergebnissen Abschluss und gewählten Lauf prüfen. Bei fehlenden Trades Regeln und Daten prüfen. Detailanalysen und Exporte erfordern Premium.",
+          "items": [
+            "Trades prüfen und exportieren"
+          ],
+          "tasks": [
+            {
+              "event": "csv-export",
+              "selector": "[data-control=\"csv-export\"]",
+              "label": "Beispiel als CSV exportieren"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "history",
+        "ptrade"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Gesamtrendite",
+          "meaning": "Endvermögensänderung gegenüber Startkapital; Handelskosten prüfen."
+        },
+        {
+          "name": "Annualisierte Rendite",
+          "meaning": "Annualisierte Periodenrendite; kurze Stichproben können Werte überhöhen; keine Prognose."
+        },
+        {
+          "name": "Maximaler Drawdown",
+          "meaning": "Größter Vermögensrückgang vom vorherigen Hoch zum späteren Tief."
+        },
+        {
+          "name": "Risikokennzahlen",
+          "meaning": "Sharpe, Sortino und Calmar betrachten Volatilität, Abwärtsrisiko und Drawdown; Nullnenner und kleine Stichproben vorsichtig interpretieren."
+        },
+        {
+          "name": "Benchmark-Kennzahlen",
+          "meaning": "Alpha, Beta und Überschussrendite hängen von Benchmark und Zeitraum ab."
+        },
+        {
+          "name": "Export",
+          "meaning": "Menü exportiert Kennzahlen-CSV, Trades-CSV, Diagramm-PNG und PDF; Eigenmarke erfordert Premium."
+        },
+        {
+          "name": "Trefferquote und Gewinn-/Verluststatistik",
+          "meaning": "Definitionen der Desktop-Engine verwenden. Positive Intervalle im synthetischen Browserbeispiel sind keine echte Handels-Trefferquote."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Bei fehlenden Ergebnissen Abschluss und gewählten Lauf prüfen. Bei fehlenden Trades Regeln und Daten prüfen. Detailanalysen und Exporte erfordern Premium."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "group": 2,
+      "title": "Historie und Vergleiche",
+      "intro": "Läufe unter Beibehaltung ihrer ursprünglichen Einstellungen und Codekontexte vergleichen.",
+      "scope": "Läufe unter Beibehaltung ihrer ursprünglichen Einstellungen und Codekontexte vergleichen.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "ResultPanel.tsx",
+        "ComparePanel.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Lauf finden",
+          "body": "Strategiebereich, Suche und Seiten verwenden. Code- und Low-Code-Historie sind bei beiden Modi getrennt.",
+          "expected": "Strategiebereich, Suche und Seiten verwenden. Code- und Low-Code-Historie sind bei beiden Modi getrennt.",
+          "caution": "Bei fehlenden Einträgen Bereich, Suche, Seiten und Modus prüfen. 2–5 Läufe vergleichen; aktuelle Änderungen vor Wiederherstellung sichern.",
+          "items": [
+            "Lauf finden"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "Ergebnisdetails öffnen und Parameter und Zeitraum prüfen"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "Ergebnisdetails schließen"
+            }
+          ]
+        },
+        {
+          "title": "Läufe vergleichen",
+          "body": "Zwei bis fünf vergleichbare Läufe wählen. Ausgerichtete Kurven und Kennzahlen vergleichen, nicht nur Endrenditen.",
+          "expected": "Zwei bis fünf vergleichbare Läufe wählen. Ausgerichtete Kurven und Kennzahlen vergleichen, nicht nur Endrenditen.",
+          "caution": "Bei fehlenden Einträgen Bereich, Suche, Seiten und Modus prüfen. 2–5 Läufe vergleichen; aktuelle Änderungen vor Wiederherstellung sichern.",
+          "items": [
+            "Läufe vergleichen"
+          ],
+          "tasks": [
+            {
+              "event": "compare-select",
+              "selector": "[data-control=\"compare-select\"]",
+              "label": "2–5 Beispieldatensätze auswählen"
+            },
+            {
+              "event": "compare",
+              "selector": "[data-control=\"compare\"]",
+              "label": "Auswahl vergleichen und Kapitalverläufe prüfen"
+            }
+          ]
+        },
+        {
+          "title": "Code prüfen oder wiederherstellen",
+          "body": "Vor Wiederherstellung Unterschiede prüfen. Code-Wiederherstellung startet keinen neuen Backtest und ändert keine alten Ergebnisse.",
+          "expected": "Vor Wiederherstellung Unterschiede prüfen. Code-Wiederherstellung startet keinen neuen Backtest und ändert keine alten Ergebnisse.",
+          "caution": "Bei fehlenden Einträgen Bereich, Suche, Seiten und Modus prüfen. 2–5 Läufe vergleichen; aktuelle Änderungen vor Wiederherstellung sichern.",
+          "items": [
+            "Code prüfen oder wiederherstellen"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "results",
+        "versions"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Vergleichsanzahl",
+          "meaning": "2–5 Läufe wählen; Datum, Kapital und Gebühren abgleichen."
+        },
+        {
+          "name": "Berechtigung",
+          "meaning": "Basic sieht Listen; Eigenmarken-Details, Trades und Vergleich erfordern Premium."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Bei fehlenden Einträgen Bereich, Suche, Seiten und Modus prüfen. 2–5 Läufe vergleichen; aktuelle Änderungen vor Wiederherstellung sichern."
+        }
+      ]
+    },
+    {
+      "id": "optimization",
+      "group": 2,
+      "title": "Optimierung und Holdout-Validierung",
+      "intro": "Parametersuche von einem unabhängigen Validierungszeitraum trennen.",
+      "scope": "Parametersuche von einem unabhängigen Validierungszeitraum trennen.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "OptimizerRunPanel.tsx",
+        "OptimizerPanel.tsx",
+        "OptimizerResultPanel.tsx"
+      ],
+      "parts": [
+        {
+          "title": "optimizer.py vorbereiten",
+          "body": "Reiter Optimierung mit Premium verwenden. optimizer.py und Suchkonfiguration vor dem Start speichern.",
+          "expected": "Reiter Optimierung mit Premium verwenden. optimizer.py und Suchkonfiguration vor dem Start speichern.",
+          "caution": "Premium, Daten und gespeicherte optimizer.py prüfen. Holdout von Optimierung trennen; ein verworfener Versuch ist kein Aufgabenfehler.",
+          "items": [
+            "optimizer.py vorbereiten"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Zeiträume trennen",
+          "body": "Optimierungs- und Holdout-Zeitraum, Kapital und verfügbare Daten einstellen. Holdout von der Parameterauswahl trennen.",
+          "expected": "Optimierungs- und Holdout-Zeitraum, Kapital und verfügbare Daten einstellen. Holdout von der Parameterauswahl trennen.",
+          "caution": "Premium, Daten und gespeicherte optimizer.py prüfen. Holdout von Optimierung trennen; ein verworfener Versuch ist kein Aufgabenfehler.",
+          "items": [
+            "Zeiträume trennen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Versuche und Validierung lesen",
+          "body": "Abgeschlossene und verworfene Versuche, Parameter und Holdout-Ergebnisse lesen. Optuna läuft im Desktop-Backend, nicht auf dieser Seite.",
+          "expected": "Abgeschlossene und verworfene Versuche, Parameter und Holdout-Ergebnisse lesen. Optuna läuft im Desktop-Backend, nicht auf dieser Seite.",
+          "caution": "Premium, Daten und gespeicherte optimizer.py prüfen. Holdout von Optimierung trennen; ein verworfener Versuch ist kein Aufgabenfehler.",
+          "items": [
+            "Versuche und Validierung lesen"
+          ],
+          "tasks": [
+            {
+              "event": "compare-select",
+              "selector": "[data-control=\"compare-select\"]",
+              "label": "2–5 Beispieldatensätze auswählen"
+            },
+            {
+              "event": "compare",
+              "selector": "[data-control=\"compare\"]",
+              "label": "Auswahl vergleichen und Kapitalverläufe prüfen"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "results",
+        "permissions"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Optimierung und Holdout",
+          "meaning": "Verfügbare Daten reservieren etwa das letzte Jahr als Holdout; erneut prüfen."
+        },
+        {
+          "name": "Optimierungsskript",
+          "meaning": "optimizer.py hat getrennte Bearbeitung, Speicherung und Versionshistorie; kein normaler Backtest-Einstieg."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Premium, Daten und gespeicherte optimizer.py prüfen. Holdout von Optimierung trennen; ein verworfener Versuch ist kein Aufgabenfehler."
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "group": 2,
+      "title": "Versionen und Unterschiede",
+      "intro": "Wichtige Änderungen nachvollziehbar halten und vor Wiederherstellung prüfen.",
+      "scope": "Wichtige Änderungen nachvollziehbar halten und vor Wiederherstellung prüfen.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "VersionPanel.tsx",
+        "EditorPanel.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Snapshot identifizieren",
+          "body": "Versionshistorie einer Strategie öffnen. Automatische Snapshots von ausdrücklich benannten Versionen unterscheiden.",
+          "expected": "Versionshistorie einer Strategie öffnen. Automatische Snapshots von ausdrücklich benannten Versionen unterscheiden.",
+          "caution": "Benannte Versionen erfordern eine Nachricht. Wiederherstellung kann Änderungen ersetzen; Löschziel prüfen. Versions- und Backtest-Historie unterscheiden sich.",
+          "items": [
+            "Snapshot identifizieren"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Unterschiede vergleichen",
+          "body": "Mit der Differenzaktion die gewählte Version mit dem Vergleichsziel vergleichen.",
+          "expected": "Mit der Differenzaktion die gewählte Version mit dem Vergleichsziel vergleichen.",
+          "caution": "Benannte Versionen erfordern eine Nachricht. Wiederherstellung kann Änderungen ersetzen; Löschziel prüfen. Versions- und Backtest-Historie unterscheiden sich.",
+          "items": [
+            "Unterschiede vergleichen"
+          ],
+          "tasks": [
+            {
+              "event": "version-diff",
+              "selector": "[data-control=\"version-diff\"]",
+              "label": "Code-Unterschiede öffnen"
+            },
+            {
+              "event": "dialog-close",
+              "selector": "[data-control=\"dialog-close\"]",
+              "label": "Dialog schließen"
+            }
+          ]
+        },
+        {
+          "title": "Wiederherstellen oder löschen",
+          "body": "Ziel vor Wiederherstellung oder Löschung bestätigen. Ungespeicherte Änderungen sichern; das Lehrbeispiel ändert nur Beispieldaten.",
+          "expected": "Ziel vor Wiederherstellung oder Löschung bestätigen. Ungespeicherte Änderungen sichern; das Lehrbeispiel ändert nur Beispieldaten.",
+          "caution": "Benannte Versionen erfordern eine Nachricht. Wiederherstellung kann Änderungen ersetzen; Löschziel prüfen. Versions- und Backtest-Historie unterscheiden sich.",
+          "items": [
+            "Wiederherstellen oder löschen"
+          ],
+          "tasks": [
+            {
+              "event": "version-restore",
+              "selector": "[data-control=\"version-restore\"]",
+              "label": "Wiederherstellungsbestätigung öffnen"
+            },
+            {
+              "event": "restore-confirm",
+              "selector": "[data-control=\"restore-confirm\"]",
+              "label": "Wiederherstellung bestätigen und Editor prüfen"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "code",
+        "history"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Snapshot identifizieren",
+          "meaning": "Versionshistorie einer Strategie öffnen. Automatische Snapshots von ausdrücklich benannten Versionen unterscheiden."
+        },
+        {
+          "name": "Unterschiede vergleichen",
+          "meaning": "Mit der Differenzaktion die gewählte Version mit dem Vergleichsziel vergleichen."
+        },
+        {
+          "name": "Wiederherstellen oder löschen",
+          "meaning": "Ziel vor Wiederherstellung oder Löschung bestätigen. Ungespeicherte Änderungen sichern; das Lehrbeispiel ändert nur Beispieldaten."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Benannte Versionen erfordern eine Nachricht. Wiederherstellung kann Änderungen ersetzen; Löschziel prüfen. Versions- und Backtest-Historie unterscheiden sich."
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "group": 2,
+      "title": "Terminal verwenden",
+      "intro": "Terminal und Backtest-Protokolle unterscheiden.",
+      "scope": "Terminal und Backtest-Protokolle unterscheiden.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "TerminalPanel.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Terminal öffnen",
+          "body": "Eigenmarken-Premium kann das aktivierte Terminal verwenden. Shell und Arbeitsverzeichnis prüfen.",
+          "expected": "Eigenmarken-Premium kann das aktivierte Terminal verwenden. Shell und Arbeitsverzeichnis prüfen.",
+          "caution": "Bei fehlendem Einstieg Premium und Markenmodul prüfen. Bei Befehlsfehlern Shell und Verzeichnis prüfen; die Seite demonstriert nur help und version.",
+          "items": [
+            "Terminal öffnen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Befehl eingeben",
+          "body": "Desktop-Befehle laufen im Betriebssystem. Befehle vor Verwendung lesen und Ausgabe sowie Fehler prüfen.",
+          "expected": "Desktop-Befehle laufen im Betriebssystem. Befehle vor Verwendung lesen und Ausgabe sowie Fehler prüfen.",
+          "caution": "Bei fehlendem Einstieg Premium und Markenmodul prüfen. Bei Befehlsfehlern Shell und Verzeichnis prüfen; die Seite demonstriert nur help und version.",
+          "items": [
+            "Befehl eingeben"
+          ],
+          "tasks": [
+            {
+              "event": "terminal-command",
+              "selector": "[data-control=\"terminal-command\"]",
+              "label": "help oder version eingeben und Enter drücken"
+            }
+          ]
+        },
+        {
+          "title": "Zur Arbeitsumgebung zurückkehren",
+          "body": "Nach Umgebungsprüfung zum Editor zurückkehren. Terminalausgabe ist kein Backtest-Ergebnis.",
+          "expected": "Nach Umgebungsprüfung zum Editor zurückkehren. Terminalausgabe ist kein Backtest-Ergebnis.",
+          "caution": "Bei fehlendem Einstieg Premium und Markenmodul prüfen. Bei Befehlsfehlern Shell und Verzeichnis prüfen; die Seite demonstriert nur help und version.",
+          "items": [
+            "Zur Arbeitsumgebung zurückkehren"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "support"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Terminal öffnen",
+          "meaning": "Eigenmarken-Premium kann das aktivierte Terminal verwenden. Shell und Arbeitsverzeichnis prüfen."
+        },
+        {
+          "name": "Befehl eingeben",
+          "meaning": "Desktop-Befehle laufen im Betriebssystem. Befehle vor Verwendung lesen und Ausgabe sowie Fehler prüfen."
+        },
+        {
+          "name": "Zur Arbeitsumgebung zurückkehren",
+          "meaning": "Nach Umgebungsprüfung zum Editor zurückkehren. Terminalausgabe ist kein Backtest-Ergebnis."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Bei fehlendem Einstieg Premium und Markenmodul prüfen. Bei Befehlsfehlern Shell und Verzeichnis prüfen; die Seite demonstriert nur help und version."
+        }
+      ]
+    },
+    {
+      "id": "ptrade",
+      "group": 2,
+      "title": "PTrade-Kompatibilität und Migration",
+      "intro": "APIs und Verhaltensunterschiede prüfen, danach mit passenden Daten und Ausführungsregeln validieren.",
+      "scope": "APIs und Verhaltensunterschiede prüfen, danach mit passenden Daten und Ausführungsregeln validieren.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "Support-Matrix prüfen",
+          "body": "SimTradeLab implementiert eine getestete Teilmenge der PTrade-APIs. Full, partial, pending und unsupported unterscheiden Nachweise und Fähigkeiten.",
+          "expected": "SimTradeLab implementiert eine getestete Teilmenge der PTrade-APIs. Full, partial, pending und unsupported unterscheiden Nachweise und Fähigkeiten.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Support-Matrix prüfen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Lebenszyklus und Ausführung prüfen",
+          "body": "Lebenszyklusbeschränkungen prüfen. Lokale Backtests verwenden synchrone sofortige Ausführung und bilden asynchrone offene Orders oder Stornierungen nicht vollständig nach.",
+          "expected": "Lebenszyklusbeschränkungen prüfen. Lokale Backtests verwenden synchrone sofortige Ausführung und bilden asynchrone offene Orders oder Stornierungen nicht vollständig nach.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Lebenszyklus und Ausführung prüfen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Migration schrittweise validieren",
+          "body": "Zuerst Minimalstrategie ausführen, dann Daten- und Handelslogik ergänzen. Datum, Wertpapiere, Anpassungen und Kosten abgleichen; nicht unterstützte Margin-/Futures-Funktionen neu gestalten.",
+          "expected": "Zuerst Minimalstrategie ausführen, dann Daten- und Handelslogik ergänzen. Datum, Wertpapiere, Anpassungen und Kosten abgleichen; nicht unterstützte Margin-/Futures-Funktionen neu gestalten.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Migration schrittweise validieren"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "code",
+        "live"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Support-Matrix prüfen",
+          "meaning": "SimTradeLab implementiert eine getestete Teilmenge der PTrade-APIs. Full, partial, pending und unsupported unterscheiden Nachweise und Fähigkeiten."
+        },
+        {
+          "name": "Lebenszyklus und Ausführung prüfen",
+          "meaning": "Lebenszyklusbeschränkungen prüfen. Lokale Backtests verwenden synchrone sofortige Ausführung und bilden asynchrone offene Orders oder Stornierungen nicht vollständig nach."
+        },
+        {
+          "name": "Migration schrittweise validieren",
+          "meaning": "Zuerst Minimalstrategie ausführen, dann Daten- und Handelslogik ergänzen. Datum, Wertpapiere, Anpassungen und Kosten abgleichen; nicht unterstützte Margin-/Futures-Funktionen neu gestalten."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Support-Matrix prüfen",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Lebenszyklus und Ausführung prüfen",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Migration schrittweise validieren",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "group": 2,
+      "title": "live.py und Ausführungsgrenzen",
+      "intro": "Dateibearbeitung, Erstellung, Ausführung und echten Brokerhandel unterscheiden.",
+      "scope": "Dateibearbeitung, Erstellung, Ausführung und echten Brokerhandel unterscheiden.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "live.py erstellen und bearbeiten",
+          "body": "Vorhandene live.py kann nach lokalen Regeln bearbeitet werden. Erstellung einer fehlenden live.py, auch über Speichern oder Wiederherstellen, erfordert Premium.",
+          "expected": "Vorhandene live.py kann nach lokalen Regeln bearbeitet werden. Erstellung einer fehlenden live.py, auch über Speichern oder Wiederherstellen, erfordert Premium.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "live.py erstellen und bearbeiten"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Aktive Datei und Berechtigung prüfen",
+          "body": "Vor Ausführung aktive Datei prüfen. Ausführen von live.py oder Export einer PTrade-Live-Strategie erfordert Premium und bestätigt keine Brokerverbindung.",
+          "expected": "Vor Ausführung aktive Datei prüfen. Ausführen von live.py oder Export einer PTrade-Live-Strategie erfordert Premium und bestätigt keine Brokerverbindung.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Aktive Datei und Berechtigung prüfen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Zielumgebung getrennt validieren",
+          "body": "Ziel-APIs, Konto, Daten und Ausführungsregeln getrennt validieren. Dieses Handbuch verbindet keine Broker, platziert keine Orders und führt kein Python aus.",
+          "expected": "Ziel-APIs, Konto, Daten und Ausführungsregeln getrennt validieren. Dieses Handbuch verbindet keine Broker, platziert keine Orders und führt kein Python aus.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Zielumgebung getrennt validieren"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "ptrade"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "live.py erstellen und bearbeiten",
+          "meaning": "Vorhandene live.py kann nach lokalen Regeln bearbeitet werden. Erstellung einer fehlenden live.py, auch über Speichern oder Wiederherstellen, erfordert Premium."
+        },
+        {
+          "name": "Aktive Datei und Berechtigung prüfen",
+          "meaning": "Vor Ausführung aktive Datei prüfen. Ausführen von live.py oder Export einer PTrade-Live-Strategie erfordert Premium und bestätigt keine Brokerverbindung."
+        },
+        {
+          "name": "Zielumgebung getrennt validieren",
+          "meaning": "Ziel-APIs, Konto, Daten und Ausführungsregeln getrennt validieren. Dieses Handbuch verbindet keine Broker, platziert keine Orders und führt kein Python aus."
+        }
+      ],
+      "issues": [
+        {
+          "title": "live.py erstellen und bearbeiten",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Aktive Datei und Berechtigung prüfen",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Zielumgebung getrennt validieren",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "group": 3,
+      "title": "Konto, Abonnement und Geräte",
+      "intro": "Kontostatus getrennt von Berechtigungen und Modulverfügbarkeit klären.",
+      "scope": "Kontostatus getrennt von Berechtigungen und Modulverfügbarkeit klären.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "AuthModal.tsx",
+        "UserDropdown.tsx",
+        "UpgradeModal.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Anmelden oder registrieren",
+          "body": "E-Mail/Passwort oder verfügbares GitHub-/Google-Login verwenden. Angezeigte Bedingungen lesen und akzeptieren; gegebenenfalls E-Mail bestätigen.",
+          "expected": "E-Mail/Passwort oder verfügbares GitHub-/Google-Login verwenden. Angezeigte Bedingungen lesen und akzeptieren; gegebenenfalls E-Mail bestätigen.",
+          "caution": "Ungültige Zugangsdaten, unbestätigte E-Mail, Netzwerk und Ratenlimits unterscheiden. Geräte- oder Prüfungsfehler bedeuten nicht automatisch Ablauf.",
+          "items": [
+            "Anmelden oder registrieren"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Abonnement und Geräte prüfen",
+          "body": "Abonnementgültigkeit und Gerätelimits prüfen. Fehlgeschlagene Prüfung bedeutet nicht automatisch Ablauf des Abonnements.",
+          "expected": "Abonnementgültigkeit und Gerätelimits prüfen. Fehlgeschlagene Prüfung bedeutet nicht automatisch Ablauf des Abonnements.",
+          "caution": "Ungültige Zugangsdaten, unbestätigte E-Mail, Netzwerk und Ratenlimits unterscheiden. Geräte- oder Prüfungsfehler bedeuten nicht automatisch Ablauf.",
+          "items": [
+            "Abonnement und Geräte prüfen"
+          ],
+          "tasks": [
+            {
+              "event": "account-state",
+              "selector": "[data-control=\"account-state\"]",
+              "label": "Beispielkontostatus ändern und Rückmeldung lesen"
+            }
+          ]
+        },
+        {
+          "title": "Konto verwalten",
+          "body": "Bei Bedarf Passwortzurücksetzung, Kontoaktionen oder Support nutzen. Die Handbücher senden keine Zugangsdaten und lösen keine Zahlung aus.",
+          "expected": "Bei Bedarf Passwortzurücksetzung, Kontoaktionen oder Support nutzen. Die Handbücher senden keine Zugangsdaten und lösen keine Zahlung aus.",
+          "caution": "Ungültige Zugangsdaten, unbestätigte E-Mail, Netzwerk und Ratenlimits unterscheiden. Geräte- oder Prüfungsfehler bedeuten nicht automatisch Ablauf.",
+          "items": [
+            "Konto verwalten"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "install",
+        "permissions",
+        "support"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Passwort",
+          "meaning": "Aktuelles Formular: mindestens 6 Zeichen; keine echten Passwörter in Lernansichten eingeben."
+        },
+        {
+          "name": "Bedingungen",
+          "meaning": "Angezeigte Bedingungen und Datenschutzerklärung lesen und akzeptieren."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Ungültige Zugangsdaten, unbestätigte E-Mail, Netzwerk und Ratenlimits unterscheiden. Geräte- oder Prüfungsfehler bedeuten nicht automatisch Ablauf."
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "group": 3,
+      "title": "Anzeige, Markt und Verzeichnisse",
+      "intro": "Anzeige und lokale Verzeichnisse anpassen und Forschungseingaben im Blick behalten.",
+      "scope": "Anzeige und lokale Verzeichnisse anpassen und Forschungseingaben im Blick behalten.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "UserDropdown.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Anzeige und Sprache",
+          "body": "Hell, Dunkel oder System sowie Chinesisch, Englisch oder Deutsch wählen; globale Schrift 12–24, Editor 10–24.",
+          "expected": "Hell, Dunkel oder System sowie Chinesisch, Englisch oder Deutsch wählen; globale Schrift 12–24, Editor 10–24.",
+          "caution": "Bei Pfadspeicherfehlern Verzeichnis und Berechtigungen prüfen. Nach Marktwechsel T+1, Daten und Benchmark erneut prüfen; Editorschrift ist unabhängig.",
+          "items": [
+            "Anzeige und Sprache"
+          ],
+          "tasks": [
+            {
+              "event": "theme-change",
+              "selector": "[data-control=\"theme-change\"]",
+              "label": "Design wechseln und beide Ansichten prüfen"
+            }
+          ]
+        },
+        {
+          "title": "Markt und T+1",
+          "body": "CN aktiviert standardmäßig T+1, US deaktiviert es. Einstellung und Benchmark vor dem Start erneut prüfen.",
+          "expected": "CN aktiviert standardmäßig T+1, US deaktiviert es. Einstellung und Benchmark vor dem Start erneut prüfen.",
+          "caution": "Bei Pfadspeicherfehlern Verzeichnis und Berechtigungen prüfen. Nach Marktwechsel T+1, Daten und Benchmark erneut prüfen; Editorschrift ist unabhängig.",
+          "items": [
+            "Markt und T+1"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Daten- und Strategieverzeichnisse",
+          "body": "Verzeichniseinstellungen öffnen, gültige Daten- und Strategieordner wählen und speichern. Pfadänderung verschiebt keine Dateien.",
+          "expected": "Verzeichniseinstellungen öffnen, gültige Daten- und Strategieordner wählen und speichern. Pfadänderung verschiebt keine Dateien.",
+          "caution": "Bei Pfadspeicherfehlern Verzeichnis und Berechtigungen prüfen. Nach Marktwechsel T+1, Daten und Benchmark erneut prüfen; Editorschrift ist unabhängig.",
+          "items": [
+            "Daten- und Strategieverzeichnisse"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "data",
+        "run-settings"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Schriften",
+          "meaning": "Global 12–24; Editor unabhängig, 10–24."
+        },
+        {
+          "name": "Markt und T+1",
+          "meaning": "CN standardmäßig an, US aus; vor Start erneut prüfen."
+        },
+        {
+          "name": "Verzeichnisse",
+          "meaning": "Daten- und Strategieordner sind getrennt; Pfadänderung verschiebt keine Dateien."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Bei Pfadspeicherfehlern Verzeichnis und Berechtigungen prüfen. Nach Marktwechsel T+1, Daten und Benchmark erneut prüfen; Editorschrift ist unabhängig."
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "group": 3,
+      "title": "Updates und Fehlerbehebung",
+      "intro": "Mit dem Symptom beginnen und Daten-, Eingabe-, Dienst- sowie Kontoprobleme eingrenzen.",
+      "scope": "Mit dem Symptom beginnen und Daten-, Eingabe-, Dienst- sowie Kontoprobleme eingrenzen.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [
+        "UpdatePromptModal.tsx",
+        "DiagnosticReportModal.tsx",
+        "UserDropdown.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Anwendungsupdates prüfen",
+          "body": "Updates prüfen im Kontomenü zeigt aktuelle und verfügbare Version. Anwendung und Marktdaten werden getrennt aktualisiert.",
+          "expected": "Updates prüfen im Kontomenü zeigt aktuelle und verfügbare Version. Anwendung und Marktdaten werden getrennt aktualisiert.",
+          "caution": "Anwendungs- und Datenupdates unterscheiden. Version, Reproduktionsschritte und relevante Fehler angeben; Diagnosebeschreibung erlaubt 500 Zeichen.",
+          "items": [
+            "Anwendungsupdates prüfen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Symptom untersuchen",
+          "body": "Fehler notieren und passendes Kapitel prüfen: fehlende Daten, Speicherfehler, Aufgabenfehler, Protokollverbindung oder Berechtigungen.",
+          "expected": "Fehler notieren und passendes Kapitel prüfen: fehlende Daten, Speicherfehler, Aufgabenfehler, Protokollverbindung oder Berechtigungen.",
+          "caution": "Anwendungs- und Datenupdates unterscheiden. Version, Reproduktionsschritte und relevante Fehler angeben; Diagnosebeschreibung erlaubt 500 Zeichen.",
+          "items": [
+            "Symptom untersuchen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Diagnosebericht senden",
+          "body": "Reproduktionsschritte, Version, Erwartung und Ist-Verhalten beschreiben. Die Diagnosebeschreibung erlaubt bis zu 500 Zeichen.",
+          "expected": "Reproduktionsschritte, Version, Erwartung und Ist-Verhalten beschreiben. Die Diagnosebeschreibung erlaubt bis zu 500 Zeichen.",
+          "caution": "Anwendungs- und Datenupdates unterscheiden. Version, Reproduktionsschritte und relevante Fehler angeben; Diagnosebeschreibung erlaubt 500 Zeichen.",
+          "items": [
+            "Diagnosebericht senden"
+          ],
+          "tasks": [
+            {
+              "event": "diagnostic-preview",
+              "selector": "[data-control=\"diagnostic-preview\"]",
+              "label": "Problem beschreiben und lokale Vorschau erstellen"
+            },
+            {
+              "event": "dialog-close",
+              "selector": "[data-control=\"dialog-close\"]",
+              "label": "Dialog schließen"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "account",
+        "permissions"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Diagnosebeschreibung",
+          "meaning": "Bis 500 Zeichen: Version, Schritte, erwartetes und tatsächliches Verhalten."
+        },
+        {
+          "name": "Support",
+          "meaning": "E-Mail kayou@duck.com; WeChat _kayou; QQ 3185289532."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Was prüfen, wenn dieser Schritt fehlschlägt?",
+          "body": "Anwendungs- und Datenupdates unterscheiden. Version, Reproduktionsschritte und relevante Fehler angeben; Diagnosebeschreibung erlaubt 500 Zeichen."
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "group": 3,
+      "title": "Editionen, Abonnements und Berechtigungen",
+      "intro": "Markenmodule, Abonnementstufe, Kontostatus und Geräteprüfung unterscheiden.",
+      "scope": "Markenmodule, Abonnementstufe, Kontostatus und Geräteprüfung unterscheiden.",
+      "states": [
+        "Bereit",
+        "Beispiel abgeschlossen",
+        "Beispielfehler"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "Basic und Premium",
+          "body": "Eigenmarken-Basic bietet Editor, Backtests und Historienliste. Premium ist für Details, Vergleiche, Trades, Export, Optimierung und Terminal erforderlich.",
+          "expected": "Eigenmarken-Basic bietet Editor, Backtests und Historienliste. Premium ist für Details, Vergleiche, Trades, Export, Optimierung und Terminal erforderlich.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Basic und Premium"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Deaktiviertes Modul oder fehlende Berechtigung",
+          "body": "Low-Code, Strategiemarkt und Multi-Strategie sind im aktuellen Eigenmarken-Build deaktiviert. Abonnement-Upgrades aktivieren keine deaktivierten Markenmodule.",
+          "expected": "Low-Code, Strategiemarkt und Multi-Strategie sind im aktuellen Eigenmarken-Build deaktiviert. Abonnement-Upgrades aktivieren keine deaktivierten Markenmodule.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Deaktiviertes Modul oder fehlende Berechtigung"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Ablauf, Geräte und Prüfung",
+          "body": "Abgelaufene Eigenmarken-Konten können vorhandene lokale Dateien bearbeiten, aber keine Strategien oder geschützten Dienste ausführen. Geräte- und Prüfungsfehler getrennt diagnostizieren.",
+          "expected": "Abgelaufene Eigenmarken-Konten können vorhandene lokale Dateien bearbeiten, aber keine Strategien oder geschützten Dienste ausführen. Geräte- und Prüfungsfehler getrennt diagnostizieren.",
+          "caution": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App.",
+          "items": [
+            "Ablauf, Geräte und Prüfung"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "account",
+        "lowcode",
+        "market"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Basic und Premium",
+          "meaning": "Eigenmarken-Basic bietet Editor, Backtests und Historienliste. Premium ist für Details, Vergleiche, Trades, Export, Optimierung und Terminal erforderlich."
+        },
+        {
+          "name": "Deaktiviertes Modul oder fehlende Berechtigung",
+          "meaning": "Low-Code, Strategiemarkt und Multi-Strategie sind im aktuellen Eigenmarken-Build deaktiviert. Abonnement-Upgrades aktivieren keine deaktivierten Markenmodule."
+        },
+        {
+          "name": "Ablauf, Geräte und Prüfung",
+          "meaning": "Abgelaufene Eigenmarken-Konten können vorhandene lokale Dateien bearbeiten, aber keine Strategien oder geschützten Dienste ausführen. Geräte- und Prüfungsfehler getrennt diagnostizieren."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Basic und Premium",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Deaktiviertes Modul oder fehlende Berechtigung",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        },
+        {
+          "title": "Ablauf, Geräte und Prüfung",
+          "body": "Aktionen ändern nur Beispieldaten. Downloads, Anmeldung, Python und Shell-Befehle gehören zur Desktop-App."
+        }
+      ]
+    },
+    {
+      "id": "lowcode",
+      "group": 4,
+      "title": "Low-Code: Funktionen und Ablauf",
+      "intro": "Aktienauswahl, Handel und Risikoforschung mit visuellen Regeln strukturieren. Dieses Kapitel erklärt Bereiche, Speicherung und Prüfung; das Eigenmarken-Modul ist derzeit deaktiviert.",
+      "scope": "Edition und Daten, Universum, Ausschlüsse, technische und Finanzfilter, Rangfolge, Positionsgrößen, Handelsregeln, Zeitpläne, Leerperioden, Risikoregeln, Speicherung, Zurücksetzen, Import/Export und Backtest-Diagnose.",
+      "states": [
+        "Modul deaktiviert",
+        "Konfiguration und Katalog prüfen",
+        "Gespeichert",
+        "Importierte Regeln prüfen",
+        "Backtest-Prüfung"
+      ],
+      "source": [
+        "App.tsx",
+        "lowcode/LowCodeEditor.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Low-Code und Editionsvoraussetzungen verstehen",
+          "body": "Low-Code ordnet Aktienauswahl, Filter, Rangfolge, Positionsgrößen, Handelszeiten und Risikoregeln in einer visuellen Konfiguration. So lassen sich klar definierte Forschungsregeln als prüfbare Strategie formulieren. In der aktuellen SimTradeDesk Eigenmarken-Edition ist das Modul deaktiviert; Premium aktiviert es nicht. Die folgenden Schritte gelten für freigeschaltete Editionen: Edition und Daten prüfen, Bereiche konfigurieren, Strategie benennen und speichern, anschließend mit Backtests und Protokollen prüfen.",
+          "expected": "Funktionsbeschreibung und tatsächlich verfügbare Funktionen unterscheiden.",
+          "caution": "Dieses Kapitel dient zum Lesen und Prüfen. Die Webseite führt keine Low-Code-Aktienauswahl aus und erzeugt keine echten Backtest-Ergebnisse.",
+          "items": [
+            "Auswahl und Ausschlüsse → Filter und Rangfolge → Positionsgrößen und Handelszeiten → Risikoregeln → speichern und prüfen",
+            "Eigenmarken-Modul deaktiviert; Abonnement und Modulfreigabe getrennt prüfen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Aktienuniversum und Ausschlüsse festlegen",
+          "body": "Verfügbares Indexuniversum auswählen oder eigene Wertpapiercodes eingeben. Zuerst Markt, Codeformat und lokale Datenabdeckung prüfen. Ausschlüsse umfassen Märkte, ST-Status, Handelsaussetzung, Delisting, Namensbestandteile und Börsenzulassungsdauer. Indexoptionen hängen von verfügbaren Daten ab. Ist ein importierter Index nicht verfügbar, die Auswahl prüfen; ein leeres Feld bedeutet kein leeres Filterergebnis.",
+          "expected": "Herkunft der Kandidaten und ausgeschlossene Wertpapiere kennen.",
+          "caution": "Zu viele Ausschlüsse oder fehlende Daten können Kandidaten reduzieren; Universum, Ausschlüsse und Daten getrennt prüfen.",
+          "items": [
+            "Indexuniversum und eigene Aktien",
+            "Markt-, ST-, Aussetzungs- und Delisting-Ausschlüsse",
+            "Namensregeln und Börsenzulassungsdauer"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Technische und Finanzfilter konfigurieren",
+          "body": "Filter umfassen Preis, Volumen, Umschlag, Volumenverhältnis, MACD, KDJ und Finanzkennzahlen. Je Regel Feld, Vergleichsrichtung, Schwellenwert und gegebenenfalls Rückblickperiode prüfen. Angezeigte Einheiten beachten; Prozentwerte, Volumen und Preise sind nicht austauschbar. Verfügbare Kennzahlen stammen aus dem aktuellen Feldkatalog. Ladefehler oder nicht mehr unterstützte importierte Felder vor Verwendung der Konfiguration klären.",
+          "expected": "Jede Regel als eindeutige Bedingung beschreiben und Einheiten erklären.",
+          "caution": "Mit wenigen Regeln beginnen und einzeln ergänzen; Filter nicht nur zur Maximierung eines historischen Ergebnisses anhäufen.",
+          "items": [
+            "Preis / Volumen / Umschlag / Volumenverhältnis",
+            "MACD / KDJ / Finanzkennzahlen",
+            "Feld, Richtung, Periode und Schwellenwerteinheit"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Rangfolge, Anzahl und Positionsgrößen einstellen",
+          "body": "Die Rangfolge bestimmt die Priorität; Feld und auf- oder absteigende Sortierung gemeinsam prüfen. Kleine gegenüber großen Marktkapitalisierungen sind unterschiedliche Hypothesen. Positionsgrößen bieten einen Betragsmodus oder feste Anzahl mit zugehörigem Betrag je Aktie, Anzahl und maximalen Positionen. Nur die zum Modus passenden Felder verwenden. Mit Kapital und Risikolimits abgleichen; fehlende Kandidaten oder Mittel garantieren keine volle Investition.",
+          "expected": "Priorität der Kandidaten und geplante Anzahl der Positionen erklären.",
+          "caution": "Positionsmodus, Kapital und Risikolimits müssen zusammenpassen; maximale Positionen garantieren keine Mindestanzahl.",
+          "items": [
+            "Sortierfeld und auf-/absteigende Reihenfolge",
+            "Betragsmodus / feste Anzahl",
+            "Betrag je Aktie und maximale Positionen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Handelsregeln, Umschichtung und Leerperioden prüfen",
+          "body": "Handelszeiten unterstützen tägliche, wöchentliche, monatliche und alle N Tage erfolgende Umschichtung mit passendem Tag oder Intervall. Leerperioden definieren Kalenderbereiche ohne Positionen. Handelsregeln umfassen etwa kein Verkauf bei Eröffnung am oberen Kurslimit. Automatische Reverse Repos und IPO-Zeichnungen gehören zur Live-Konfiguration; ihre Existenz bedeutet keine Simulation entsprechender Erträge im lokalen Backtest. Zielplattform, Konto und Exportanleitung separat prüfen.",
+          "expected": "Zeitpunkte für Umschichtung und Leerperioden sowie Live-only-Optionen kennen.",
+          "caution": "Leerperioden innerhalb des Backtests können lange Handelsunterbrechungen verursachen; zuerst Kalender prüfen.",
+          "items": [
+            "Umschichtungsfrequenz, Tag oder Intervall",
+            "Kalenderbasierte Leerperioden",
+            "Eröffnungs-Kurslimitregel; Live-only-Optionen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Positionslimits und Aktienrisikoregeln konfigurieren",
+          "body": "Risikoregeln umfassen Limits je Aktie und für das gesamte Portfolio sowie parametrisierte Aktienrisikoregeln. Regelname, Einheiten und Auslöser prüfen und mit Positionsmodus, maximalen Positionen und Umschichtung abgleichen. Ein nicht gesetztes Limit bedeutet nicht automatisch null Engagement; aktuelle Feld- und Regelbeschreibung beachten. Wirkung anhand von Handelsaufzeichnungen prüfen, statt Ausführung aus einer aktivierten Option abzuleiten.",
+          "expected": "Erklären, was jedes Limit oder jede Regel begrenzt, und zugehörige Trades prüfen.",
+          "caution": "Stopps und Positionslimits garantieren keine Verlustgrenze; Kurslücken, Aussetzungen, Kurslimits und Ausführungsannahmen bleiben relevant.",
+          "items": [
+            "Limit je Aktie",
+            "Gesamtpositionslimit",
+            "Aktienrisikoregeln und Parameter"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Benennen, speichern, zurücksetzen, importieren und exportieren",
+          "body": "Im Editorfuß stehen Strategiename, Speichern, Zurücksetzen, Backtest, Konfigurationsimport und Strategieexport. Namen identifizieren Forschungsstände; Speichern erhält die Konfiguration, Zurücksetzen stellt Standardwerte her. Wichtige Stände vorher sichern. Nach Import Universum, Felder und Parameter prüfen, besonders nach Versionswechseln nicht mehr verfügbare Optionen. Konfigurationsimport stellt visuelle Regeln wieder her; Strategieexport liefert Code. Artefakte und Zwecke sind verschieden.",
+          "expected": "Gespeicherte Strategien erkennen, importierte Regeln prüfen und Exporte zweckgemäß sichern.",
+          "caution": "Exportformat und Zielplattform prüfen; das Handbuch simuliert keine erfolgreichen realen Importe, Exporte oder Desktop-Dateispeicherungen.",
+          "items": [
+            "Strategiename und Speichern",
+            "Konfiguration vor Zurücksetzen sichern",
+            "Konfigurationsimport und Codeexport getrennt prüfen"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Minimale Basis prüfen und Regeln schrittweise ergänzen",
+          "body": "In einer freigeschalteten Edition mit einem datenmäßig abgedeckten Universum und wenigen Filtern beginnen. Rangfolge, Positionsgrößen und Umschichtung definieren, benennen, speichern und Basis-Backtest starten. Vorher Daten, Kapital und Benchmark prüfen; danach Protokolle, Kandidaten, Trades, Rendite und Drawdown. Im zweiten Lauf nur eine Regel ändern und übrige Bedingungen beibehalten; Historie vergleichen. Ohne Trades nacheinander Universum, Ausschlüsse, Schwellen, Leerperioden, Kapital und Daten prüfen.",
+          "expected": "Ergebnisänderungen einer konkreten Regeländerung zuordnen und häufige Ursachen fehlender Trades erkennen.",
+          "caution": "Der Ablauf empfiehlt keine Parameterwerte; Historienvergleich, Handelsdetails und Exporte hängen ebenfalls von Edition und Berechtigung ab.",
+          "items": [
+            "Minimale Basis erstellen",
+            "Daten, Kapital und Benchmark prüfen",
+            "Jeweils eine Regel ändern; Protokolle und Trades prüfen"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "data",
+        "run-settings",
+        "logs",
+        "results",
+        "history",
+        "code"
+      ],
+      "availability": "disabled",
+      "fields": [
+        {
+          "name": "Aktienuniversum",
+          "meaning": "Verfügbare Indizes oder eigene Wertpapiere wählen; Markt und historische Daten prüfen."
+        },
+        {
+          "name": "Ausschlüsse",
+          "meaning": "Markt-, ST-, Aussetzungs-, Delisting-, Namens- und Zulassungsregeln getrennt prüfen."
+        },
+        {
+          "name": "Technische und Finanzfilter",
+          "meaning": "Kennzahl, Vergleich, Periode und Einheiten anhand des aktuellen Katalogs prüfen."
+        },
+        {
+          "name": "Rangfolge",
+          "meaning": "Feld und Richtung bestimmen Kandidatenpriorität, keine garantierte Ausführungsreihenfolge."
+        },
+        {
+          "name": "Positionsmodus und Anzahl",
+          "meaning": "Betrags- und Anzahlmodus nutzen unterschiedliche Parameter; Beträge und maximale Positionen mit Kapital abgleichen."
+        },
+        {
+          "name": "Handelsregeln",
+          "meaning": "Eröffnungs-Kurslimitregeln prüfen; automatische Reverse Repos und IPO-Zeichnungen sind Live-Konfiguration."
+        },
+        {
+          "name": "Umschichtung und Leerperioden",
+          "meaning": "Frequenz bestimmt Tag oder Intervall; Leerperioden mit Backtest-Daten abgleichen."
+        },
+        {
+          "name": "Positionslimits und Risikoregeln",
+          "meaning": "Limits je Aktie und gesamt sowie Regelparameter prüfen; Wirkung in Handelsdaten kontrollieren."
+        },
+        {
+          "name": "Name und Speichern",
+          "meaning": "Konfiguration unter erkennbarem Namen sichern, um Forschungsstände zu unterscheiden."
+        },
+        {
+          "name": "Zurücksetzen",
+          "meaning": "Standardwerte wiederherstellen; Forschungsstände vorher speichern oder sichern."
+        },
+        {
+          "name": "Konfigurationsimport",
+          "meaning": "Nach Wiederherstellung visueller Regeln nicht verfügbare Indizes, Felder und Parameter prüfen."
+        },
+        {
+          "name": "Strategieexport und Backtest",
+          "meaning": "Exportziel prüfen; im Backtest Daten, Kapital, Benchmark, Protokolle und Ergebniszuordnung kontrollieren."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Warum fehlt der Low-Code-Einstieg?",
+          "body": "Eigenmarken-Modul deaktiviert; Premium aktiviert es nicht. Marke und Edition prüfen, statt Screenshots anderer Editionen zu folgen."
+        },
+        {
+          "title": "Leere Indizes oder Felder; geänderte Importoptionen",
+          "body": "Datenbereitschaft, Indexverfügbarkeit und Feldkatalog prüfen. Nach Versionswechsel Bereichen nachgehen; leere Felder beweisen keine fehlenden Kandidaten."
+        },
+        {
+          "title": "Warum gibt es keine Trades?",
+          "body": "Universum, Ausschlüsse, Schwellen, Leerperioden, Umschichtung, Kapital und Daten prüfen; mit wenigen Regeln beginnen."
+        },
+        {
+          "title": "Sind Konfigurationsimport und Strategieexport austauschbar?",
+          "body": "Nicht ohne Prüfung austauschbar: eines stellt Regeln wieder her, das andere liefert Code. Importhinweise und Exportziel beachten."
+        },
+        {
+          "title": "Wie stelle ich Forschung nach Zurücksetzen wieder her?",
+          "body": "Gespeicherte Stände oder Sicherungen prüfen. Forschung vor Zurücksetzen sichern; keine allgemeine Rückgängig-Funktion annehmen."
+        },
+        {
+          "title": "Fließen automatische Repos oder IPO-Zeichnungen in lokale Backtests ein?",
+          "body": "Dies sind Live-Einstellungen; ihre Existenz bestätigt keine simulierten Erträge. Exportanleitung und Zielplattform separat prüfen."
+        }
+      ],
+      "scene": {
+        "notice": "Oberflächenvorschau · Felder oder Schaltflächen für Erklärungen anklicken. Beispielwerte dienen der Darstellung; keine reale Strategie wird konfiguriert oder ausgeführt.",
+        "strategyList": "Low-Code-Strategien",
+        "strategyName": "Strategiename",
+        "name": "Forschungsbeispiel 01",
+        "modeTitle": "Modus und Strategieliste",
+        "actionsTitle": "Strategiename und Aktionen",
+        "import": "Konfiguration importieren",
+        "export": "Strategie exportieren",
+        "reset": "Zurücksetzen",
+        "run": "Backtest starten",
+        "groups": [
+          {
+            "step": 1,
+            "title": "Aktienauswahl",
+            "sections": [
+              {
+                "title": "Aktienauswahl",
+                "fields": [
+                  {
+                    "label": "Indexuniversum",
+                    "value": "399101.SZ",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Eigene Aktien",
+                    "value": "Nicht angegeben",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "title": "Ausschlussregeln",
+            "sections": [
+              {
+                "title": "Ausschlussregeln",
+                "fields": [
+                  {
+                    "label": "ST ausschließen",
+                    "value": "Aktiviert",
+                    "kind": "check"
+                  },
+                  {
+                    "label": "Ausgesetzte ausschließen",
+                    "value": "Aktiviert",
+                    "kind": "check"
+                  },
+                  {
+                    "label": "Delisting ausschließen",
+                    "value": "Aktiviert",
+                    "kind": "check"
+                  },
+                  {
+                    "label": "Name einschließen / ausschließen",
+                    "value": "Nicht angegeben",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "title": "Technische und Finanzfilter",
+            "sections": [
+              {
+                "title": "Technische und Finanzfilter",
+                "fields": [
+                  {
+                    "label": "Preis / Volumen",
+                    "value": "Bedingung hinzufügen…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Umschlag / Volumenverhältnis",
+                    "value": "Bedingung hinzufügen…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "MACD / KDJ",
+                    "value": "Bedingung hinzufügen…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Finanzkennzahlen",
+                    "value": "Aus Feldkatalog wählen…",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "title": "Rangfolge",
+            "sections": [
+              {
+                "title": "Rangfolge",
+                "fields": [
+                  {
+                    "label": "Sortierfeld",
+                    "value": "Streubesitz-Marktkapitalisierung",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Sortierrichtung",
+                    "value": "Aufsteigend",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "title": "Positionsgrößen",
+            "sections": [
+              {
+                "title": "Positionsgrößen",
+                "fields": [
+                  {
+                    "label": "Positionsmodus",
+                    "value": "Nach Betrag",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Betrag je Aktie",
+                    "value": "5000",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Maximale Positionen",
+                    "value": "10",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "title": "Handelsregeln",
+            "sections": [
+              {
+                "title": "Handelsregeln",
+                "fields": [
+                  {
+                    "label": "Kein Verkauf am Eröffnungs-Kurslimit",
+                    "value": "Nicht aktiviert",
+                    "kind": "check-off"
+                  },
+                  {
+                    "label": "Automatische Repos / IPO-Zeichnung",
+                    "value": "Live-Einstellungen",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "title": "Handelszeitplan",
+            "sections": [
+              {
+                "title": "Handelszeitplan",
+                "fields": [
+                  {
+                    "label": "Umschichtungsfrequenz",
+                    "value": "Wöchentlich",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Umschichtungstag / Intervall",
+                    "value": "Passend zur Frequenz einstellen…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Leerperioden",
+                    "value": "Kalenderbereiche…",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "title": "Risikoregeln",
+            "sections": [
+              {
+                "title": "Risikoregeln",
+                "fields": [
+                  {
+                    "label": "Limit je Aktie",
+                    "value": "Nicht gesetzt",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Gesamtpositionslimit",
+                    "value": "Nicht gesetzt",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Aktienrisikoregeln",
+                    "value": "Regel hinzufügen…",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "market",
+      "group": 4,
+      "title": "Strategiemarkt: Ansicht, Details und Lieferung",
+      "intro": "Listenfilter, Strategiemerkmale, historische Ergebnisse und PTrade-Dateilieferung verstehen. Ansicht, Download und Ausführung unterscheiden. Das Modul ist in der Eigenmarken-Edition deaktiviert.",
+      "scope": "Edition, Stufenfilter und Sortierung, Karten und Details, Halteprofil, Backtest-Kennzahlen und Kurven, Anmeldung und Lieferrechte, PTrade-Dateien und Anleitungen, Speicherung, Nachweissynchronisierung und Zielumgebung.",
+      "states": [
+        "Modul deaktiviert",
+        "Liste und Details",
+        "Anmeldung oder Rechte erforderlich",
+        "Lieferung nicht verfügbar",
+        "Dateien gespeichert",
+        "Nachweissynchronisierung fehlgeschlagen"
+      ],
+      "source": [
+        "StrategyMarketView.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Edition, Einstieg und Listenansicht",
+          "body": "Der Strategiemarkt dient zum Durchsuchen angebotener Strategien, Lesen historischer Forschungsdaten und Erhalten berechtigter Lieferdateien. Die Eigenmarken-Edition besitzt keinen Markteinstieg; Premium aktiviert das Modul nicht. Freigeschaltete Editionen zeigen Kontostufe und Downloadstatus, filtern nach Strategiestufe und sortieren nach Downloads, Jahresrendite, neuesten Einträgen oder Namen. Aktualisieren lädt die Liste neu. Downloadzahlen garantieren weder Rendite noch Qualität.",
+          "expected": "Marktfreigabe bestätigen und Filter, Sortierung und Aktualisierung unterscheiden.",
+          "caution": "Dieses Kapitel dient als Lesereferenz und simuliert keine reale Anmeldung, Käufe, Abonnements oder erfolgreiche Lieferung.",
+          "items": [
+            "Kontostufe und Downloadstatus",
+            "Stufenfilter und vier Sortierungen",
+            "Aktualisierung, leere Liste und Ladefehler"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Strategiekarten und Handelsmerkmale lesen",
+          "body": "Name, Anbieter, Beschreibung und erforderliche Stufe lesen, anschließend Positionszahl, durchschnittliche Haltedauer, Umschichtungsfrequenz, Stil und Instrumente prüfen. Jahresrendite und maximaler Drawdown auf Karten erleichtern die Orientierung, ersetzen aber keine Details. Fehlende oder nicht berechenbare Werte erscheinen als \"--\"; dies bedeutet weder null Risiko noch null Rendite. Daten und Ausführungskosten für verschiedene Instrumente, Haltedauern und Frequenzen getrennt prüfen.",
+          "expected": "Instrumente, Halteverhalten und Nutzungsvoraussetzungen zusammenfassen.",
+          "caution": "Nicht allein nach Rangliste oder höchster Jahresrendite wählen; Forschungsbedingungen mit eigener Umgebung abgleichen.",
+          "items": [
+            "Name, Anbieter und Stufe",
+            "Positionszahl, Haltedauer und Umschichtung",
+            "Stil, Instrumente und fehlende Werte"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Historische Zeiträume, Kennzahlen und Kapitalverläufe prüfen",
+          "body": "In Details Backtest-Beginn, Dauer, Gesamtrendite, annualisierte Rendite und maximalen Drawdown prüfen, dann Kapitalverlauf, Benchmark und Drawdown-Zeitraum. Annualisierung skaliert nach Forschungsdauer und kann kurze Zeiträume stark vergrößern. Die Kurve beschreibt den Verlauf, nicht nur den Endpunkt. Fehlende Benchmark- oder Kurvendaten nicht ergänzend erraten. Strategieidentität und Zeitraum bei lokalen Vergleichen zusammenhalten.",
+          "expected": "Zeitraum sowie Bedeutung von Drawdown und Benchmark für den Verlauf erklären.",
+          "caution": "Angezeigte Ergebnisse sind historische Simulationen, keine Live-Ergebnisse oder Vorhersagen künftiger Renditen.",
+          "items": [
+            "Backtest-Daten und Dauer",
+            "Gesamtrendite, Jahresrendite und maximaler Drawdown",
+            "Kapitalverlauf, Benchmark und Drawdown-Zeitraum"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Anmeldung, Stufe und Lieferberechtigung prüfen",
+          "body": "Der Dienst prüft Identität und Berechtigung für Ansicht und Lieferung. Bei Aufforderung anmelden und anschließend aktualisieren. Detailansicht bedeutet keine Downloadberechtigung. Bei deaktiviertem Download den angezeigten Grund lesen und Kontostatus, erforderliche Stufe und Lieferstatus getrennt prüfen. Beschrieben werden Ansicht und Dateierhalt; Download ist kein hier bestätigter einzelner Kauf- oder Zahlungsvorgang.",
+          "expected": "Anmelde-, Berechtigungs-, Modul- und Strategie-Lieferprobleme unterscheiden.",
+          "caution": "Bei deaktiviertem Eigenmarken-Modul machen wiederholte Anmeldung oder Upgrades den Einstieg nicht verfügbar; Editionshinweise prüfen.",
+          "items": [
+            "Anmeldestatus",
+            "Konto- und Strategiestufe",
+            "Grund für fehlende Lieferbarkeit"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "PTrade-Lieferdateien herunterladen und Rückmeldung prüfen",
+          "body": "Der geprüfte Markt-Download exportiert eine PTrade-Strategie zusammen mit der Nutzungsanleitung. Schreibbaren Ordner wählen und Dateinamen, Anleitung und Rückmeldung prüfen. Abbruch der Ordnerauswahl schließt das Speichern nicht ab. Danach synchronisiert der Dienst den Downloadnachweis. Bei erfolgreicher Lieferung und fehlgeschlagener Nachweissynchronisierung lokale Dateien prüfen und behalten, statt Verlust anzunehmen oder wiederholt zu überschreiben. Für Unterstützung Strategiename, Ort und vollständigen Fehler festhalten.",
+          "expected": "Strategie und Anleitung erhalten und Dateispeicherung von Nachweissynchronisierung unterscheiden.",
+          "caution": "Die Lieferung richtet sich an PTrade; sie ist kein beliebiges Python-Skript oder unverändert nutzbarer lokaler Backtest-Einstieg.",
+          "items": [
+            "Strategiedatei und Anleitung",
+            "Schreibbarer Ordner und Speicherabbruch",
+            "Lieferstatus und Nachweissynchronisierung"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Lieferung und Zielumgebung prüfen",
+          "body": "Vor Ausführung Anleitung, Strategie und Version, PTrade-Zielplattform, Konto und Rechte, Daten, Abhängigkeiten und Ausführungsbedingungen prüfen. Prüf- oder Nachweisinformationen in Lieferdateien erhalten. Für Migration zu lokalen SimTradeLab-Backtests die PTrade-API-Matrix prüfen und einen Minimalfall mit gleichen Daten, Wertpapieren, Kursanpassungen, Kosten und Trades vergleichen. Marktkennzahlen, synthetische Webseitenbeispiele und eigene Ergebnisse sind verschiedene Aufzeichnungen. Live-Ausführung separat auf der Zielplattform prüfen.",
+          "expected": "Zielumgebung bestimmen und Unterschiede zu angezeigten historischen Forschungsbedingungen erklären.",
+          "caution": "Dateierhalt, Anmeldung oder historische Renditen bestätigen weder Brokerverbindung noch Live-Handelsbereitschaft.",
+          "items": [
+            "Anleitung, Version, Rechte und Daten prüfen",
+            "Prüf- und Liefernachweise erhalten",
+            "API-Matrix für Migration prüfen; Live-Handel separat validieren"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "account",
+        "ptrade",
+        "live",
+        "results",
+        "support"
+      ],
+      "availability": "disabled",
+      "fields": [
+        {
+          "name": "Stufenfilter und Sortierung",
+          "meaning": "Nach Stufe filtern; Downloads, Jahresrendite, Eintragsdatum oder Name sortieren, keine Qualitätsbewertung."
+        },
+        {
+          "name": "Strategieidentität und Anbieter",
+          "meaning": "Name, Anbieter, Beschreibung und erforderliche Stufe prüfen; gelieferte Versionsinformationen sichern."
+        },
+        {
+          "name": "Halte- und Umschichtungsprofil",
+          "meaning": "Positionszahl, durchschnittliche Haltedauer und Umschichtung beschreiben das Handelsverhalten."
+        },
+        {
+          "name": "Stil und Instrumente",
+          "meaning": "Benötigte Daten, Markt und Ausführungsumgebung bestimmen; Ranglisten ersetzen diese Prüfung nicht."
+        },
+        {
+          "name": "Gesamt- und annualisierte Rendite",
+          "meaning": "Daten und Dauer prüfen; Annualisierung ist eine Skalierung, -- bedeutet nicht null."
+        },
+        {
+          "name": "Maximaler Drawdown und Kurven",
+          "meaning": "Kapitalverlauf, Benchmark und Drawdown gemeinsam prüfen statt nur Endrendite."
+        },
+        {
+          "name": "Downloadstatus und Gründe",
+          "meaning": "Ansicht bedeutet keine Downloadberechtigung; konto-, stufen- und lieferbezogenen Grund lesen."
+        },
+        {
+          "name": "PTrade-Datei und Anleitung",
+          "meaning": "Export speichert Strategie und Anleitung gemeinsam; Plattform und Voraussetzungen daraus prüfen."
+        },
+        {
+          "name": "Speicherordner",
+          "meaning": "Schreibbaren Ordner wählen; Abbruch bedeutet keinen Speichererfolg."
+        },
+        {
+          "name": "Downloadnachweis-Synchronisierung",
+          "meaning": "Lokale Lieferung und Nachweissynchronisierung haben getrennte Ergebnisse; bei Synchronisierungsfehler gespeicherte Dateien behalten."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Ist ein fehlender Einstieg dasselbe wie fehlende Anmeldung?",
+          "body": "Nein. Anmeldung und Upgrades ändern keine deaktivierten Eigenmarken-Module. Anmeldefehler freigeschalteter Editionen über Kontoschritte behandeln."
+        },
+        {
+          "title": "Leerer Markt, Ladefehler oder fehlende Strategie",
+          "body": "Fehler lesen, Anmeldung und Verbindung prüfen, aktualisieren und Stufenfilter entfernen. Eine leere Liste kann auch keine passenden Einträge bedeuten."
+        },
+        {
+          "title": "Details sichtbar, Download nicht verfügbar",
+          "body": "Ansicht, Kontostufe und Lieferrechte getrennt prüfen. Angezeigten Grund lesen, statt grundsätzlich Zahlung anzunehmen."
+        },
+        {
+          "title": "Bedeutet Synchronisierungsfehler verlorene Dateien?",
+          "body": "Nicht unbedingt. Bei Liefererfolg Strategie und Anleitung lokal prüfen und behalten. Speicherung und Synchronisierung sind getrennte Schritte; vollständigen Fehler melden."
+        },
+        {
+          "title": "Kennzahlen zeigen -- oder lokale Renditen weichen ab",
+          "body": "-- zeigt fehlende oder nicht berechenbare Daten. Version, Wertpapiere, Daten, Benchmark, Anpassungen, Kosten und Ausführung vergleichen; angezeigte Kurven sind keine eigenen Laufaufzeichnungen."
+        },
+        {
+          "title": "Kann eine gelieferte PTrade-Datei sofort live handeln?",
+          "body": "Anleitung lesen und Plattform, Konto, Rechte, Daten und Ausführung prüfen. Lieferung bestätigt keine Brokerverbindung; für lokale Migration API-Matrix beachten."
+        }
+      ]
+    }
+  ]
+}

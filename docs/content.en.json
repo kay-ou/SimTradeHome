@@ -1,0 +1,2459 @@
+{
+  "ui": {
+    "manual": "User handbook",
+    "draft": "User guide · 0.8.3",
+    "home": "Website ↗",
+    "contents": "Contents",
+    "searchLabel": "Find a feature or problem",
+    "searchPlaceholder": "Search: backtest, data, save…",
+    "reference": "For SimTradeDesk own-brand 0.8.3. Features depend on edition and access.",
+    "version": "Own brand · reference 0.8.3",
+    "explore": "Explore UI",
+    "tutorial": "Walkthrough",
+    "referenceMode": "Reference",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Copy failed; copy the address bar URL.",
+    "preview": "Interactive teaching interface",
+    "schematic": "Teaching simulation · example data, no real account",
+    "openDemo": "Open backtest example ↗",
+    "scopeTitle": "Chapter scope",
+    "restart": "Restart",
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Next chapter",
+    "finished": "End of handbook; restart or download the offline guide.",
+    "progress": "Step {current} of {total}",
+    "chapterPosition": "Chapter {current} of {total}",
+    "previousChapter": "← Previous: ",
+    "nextChapter": "Next: ",
+    "firstChapter": "First chapter",
+    "lastChapter": "Last chapter",
+    "explanationExplore": "Select a control",
+    "explanationTutorial": "Follow the steps",
+    "explanationReference": "Chapter index",
+    "stepCounter": "Step {current} / {total}",
+    "expected": "Expected outcome",
+    "caution": "Important details",
+    "designNote": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+    "demoTitle": "Backtest teaching example",
+    "demoBoundary": "Synthetic example: only supported MA parameters affect simulation. No Python, real downloads or trades.",
+    "close": "Close",
+    "noResults": "No matching chapter; try a shorter keyword.",
+    "searchCount": "{count} chapters found",
+    "allChapters": "All {count} chapters",
+    "hintExplore": "Select a number or try example controls; explanations appear on the right. All results are teaching examples.",
+    "hintTutorial": "Follow the current task using the highlighted control; continue when complete or explicitly skip the exercise. This page uses teaching examples only.",
+    "hintReference": "Read steps, fields, troubleshooting and related chapters, or download the full offline handbook.",
+    "lowcode": "Low-code",
+    "code": "Python code",
+    "backtest": "Backtest",
+    "optimizer": "Optimizer",
+    "chartLabel": "NAV and benchmark",
+    "sceneCaption": "Controls and workflows follow the product; this is a web teaching view, not the desktop application.",
+    "skip": "Skip to content",
+    "language": "Handbook language",
+    "download": "Download offline guide",
+    "print": "Print chapter / save PDF",
+    "fieldTitle": "Fields and actions",
+    "fieldName": "Item",
+    "fieldMeaning": "Purpose and rules",
+    "troubleshooting": "Troubleshooting",
+    "related": "Related chapters",
+    "editionNotice": "This module is disabled in the current own-brand edition; this chapter explains edition differences.",
+    "nextHelp": "Read the linked chapters and check data, inputs, account and services.",
+    "updated": "Content checked: 2026-12-10",
+    "offlineTitle": "SimTradeDesk complete user handbook",
+    "offlineNote": "Offline text edition; use /docs/ on the website for interactive teaching.",
+    "loadFailure": "Handbook failed to load; refresh and retry.",
+    "sample": "Example",
+    "save": "Save",
+    "run": "Run example",
+    "cancel": "Cancel",
+    "reset": "Reset example",
+    "status": "Status",
+    "empty": "No data",
+    "ready": "Ready",
+    "error": "Example error",
+    "completed": "Example complete",
+    "dirty": "Unsaved",
+    "saved": "Saved",
+    "start": "Start date",
+    "end": "End date",
+    "capital": "Initial capital",
+    "frequency": "Frequency",
+    "benchmark": "Benchmark",
+    "broker": "Broker profile",
+    "daily": "Daily",
+    "minute": "Minute",
+    "versionLabel": "Data version",
+    "dateRange": "Coverage",
+    "update": "Demonstrate update",
+    "retry": "Retry example",
+    "data": "Data Management",
+    "strategy": "Strategy",
+    "editor": "Strategy editor",
+    "log": "Logs",
+    "result": "Results",
+    "history": "History",
+    "compare": "Compare selected runs",
+    "totalReturn": "Total return",
+    "annualReturn": "Annual return",
+    "maxDrawdown": "Max drawdown",
+    "trades": "Trades",
+    "newVersion": "Name version",
+    "restore": "Restore example version",
+    "confirm": "Confirm",
+    "differences": "Code differences",
+    "showFailure": "Show failure state",
+    "showSuccess": "Show success state",
+    "buy": "Buy",
+    "sell": "Sell",
+    "date": "Date",
+    "side": "Side",
+    "equity": "Example equity",
+    "short": "Short period",
+    "long": "Long period",
+    "invalid": "Invalid inputs: periods must be integers 1–60, short ≤ long; capital ≥ 1000 and start ≤ end.",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "login": "Log in",
+    "register": "Register",
+    "consent": "Read and accept terms and privacy policy",
+    "accountState": "Example account state",
+    "expired": "Expired",
+    "device": "Device limit",
+    "verification": "Verification unavailable",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "font": "Font size",
+    "path": "Folder path",
+    "diagnostic": "Diagnostic report",
+    "description": "Description (up to 500 characters)",
+    "previewReport": "Create local preview",
+    "noUpload": "Teaching preview; nothing is uploaded.",
+    "periodOptimization": "Optimization period",
+    "periodHoldout": "Holdout period",
+    "trial": "Trial",
+    "trialNote": "This only compares synthetic parameter examples; no Optuna or real optimization task runs.",
+    "shellNote": "This teaching terminal accepts only help and version; no system shell runs.",
+    "terminal": "Terminal",
+    "delete": "Delete example",
+    "unsupported": "Disabled for this brand",
+    "support": "Support",
+    "referenceLink": "PTrade API support matrix ↗",
+    "groups": [
+      "Getting started",
+      "Strategy and backtesting",
+      "Research and management",
+      "Account and maintenance",
+      "Edition differences"
+    ],
+    "languageNames": {
+      "zh": "中文",
+      "en": "English",
+      "de": "Deutsch"
+    },
+    "system": "System",
+    "tutorialTask": "Current task",
+    "tutorialPending": "Complete these actions in order before continuing.",
+    "tutorialDone": "This task is complete. You can continue.",
+    "tutorialReading": "Reading step: review the explanation, then continue. Installation, sign-in and unavailable features must be checked in the desktop app.",
+    "locateTask": "Locate current action",
+    "skipTask": "Skip this exercise",
+    "continueTutorial": "Continue tutorial",
+    "saveFirst": "Save your changes before running the example.",
+    "noResult": "Run the example before inspecting its result.",
+    "resultDetails": "View result details"
+  },
+  "chapters": [
+    {
+      "id": "install",
+      "group": 0,
+      "title": "Installation and first launch",
+      "intro": "Start with the official installer, then check version, folders, account and local services.",
+      "scope": "Start with the official installer, then check version, folders, account and local services.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "Get the installer",
+          "body": "Download the matching Windows, macOS or Linux installer from official Releases; confirm its filename and version.",
+          "expected": "Download the matching Windows, macOS or Linux installer from official Releases; confirm its filename and version.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Get the installer"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Install and check folders",
+          "body": "Install and launch. If needed, set writable data and strategy folders in account settings; path changes do not move files.",
+          "expected": "Install and launch. If needed, set writable data and strategy folders in account settings; path changes do not move files.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Install and check folders"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Sign in and prepare data",
+          "body": "Sign in and confirm email if required. Check market, version and coverage in Data Management; first installation uses a full baseline.",
+          "expected": "Sign in and confirm email if required. Check market, version and coverage in Data Management; first installation uses a full baseline.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Sign in and prepare data"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "account",
+        "data",
+        "first-backtest"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Get the installer",
+          "meaning": "Download the matching Windows, macOS or Linux installer from official Releases; confirm its filename and version."
+        },
+        {
+          "name": "Install and check folders",
+          "meaning": "Install and launch. If needed, set writable data and strategy folders in account settings; path changes do not move files."
+        },
+        {
+          "name": "Sign in and prepare data",
+          "meaning": "Sign in and confirm email if required. Check market, version and coverage in Data Management; first installation uses a full baseline."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Get the installer",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Install and check folders",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Sign in and prepare data",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "group": 0,
+      "title": "Meet your workspace",
+      "intro": "Find the strategy, settings, logs and results before your first backtest.",
+      "scope": "Find the strategy, settings, logs and results before your first backtest.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "App.tsx",
+        "UserDropdown.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Navigation and account",
+          "body": "Use the Backtest and Optimizer tabs; the account menu contains data and display settings.",
+          "expected": "Use the Backtest and Optimizer tabs; the account menu contains data and display settings.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Navigation and account"
+          ],
+          "tasks": [
+            {
+              "event": "data-open",
+              "selector": "[data-control=\"data-open\"]",
+              "label": "Open data management and check the date range"
+            },
+            {
+              "event": "data-close",
+              "selector": "[data-control=\"data-close\"]",
+              "label": "Close data management"
+            }
+          ]
+        },
+        {
+          "title": "Run settings",
+          "body": "Check the date range, capital, frequency and benchmark against available data.",
+          "expected": "Check the date range, capital, frequency and benchmark against available data.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Run settings"
+          ],
+          "tasks": [
+            {
+              "event": "settings-change",
+              "selector": "[data-control=\"settings-change\"]",
+              "label": "Change a backtest setting; keep dates and capital valid"
+            }
+          ]
+        },
+        {
+          "title": "Strategy list",
+          "body": "Choose a strategy on the left and confirm its name and active file.",
+          "expected": "Choose a strategy on the left and confirm its name and active file.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Strategy list"
+          ],
+          "tasks": [
+            {
+              "event": "strategy-select",
+              "selector": "[data-control=\"strategy-select\"]",
+              "label": "Select the example strategy and check backtest.py"
+            }
+          ]
+        },
+        {
+          "title": "Strategy editor",
+          "body": "Edit the Python rules, check the unsaved indicator and save before running.",
+          "expected": "Edit the Python rules, check the unsaved indicator and save before running.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Strategy editor"
+          ],
+          "tasks": [
+            {
+              "event": "parameter-edit",
+              "selector": "[data-control=\"parameter-edit\"]",
+              "label": "Change short_window = 5 to 8 (a valid integer)"
+            }
+          ]
+        },
+        {
+          "title": "Run logs",
+          "body": "Read task progress and log levels; identify the first relevant error.",
+          "expected": "Read task progress and log levels; identify the first relevant error.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Run logs"
+          ],
+          "tasks": [
+            {
+              "event": "log-filter",
+              "selector": "[data-control=\"log-filter\"]",
+              "label": "Switch the log filter to ERROR"
+            }
+          ]
+        },
+        {
+          "title": "Result analysis",
+          "body": "Confirm the run identity, then compare return, drawdown, charts and trades.",
+          "expected": "Confirm the run identity, then compare return, drawdown, charts and trades.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Result analysis"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "Open result details and check the parameters and dates"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "Close result details"
+            },
+            {
+              "event": "csv-export",
+              "selector": "[data-control=\"csv-export\"]",
+              "label": "Export the example CSV"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "first-backtest",
+        "data",
+        "code",
+        "results"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Navigation and account",
+          "meaning": "Use the Backtest and Optimizer tabs; the account menu contains data and display settings."
+        },
+        {
+          "name": "Run settings",
+          "meaning": "Check the date range, capital, frequency and benchmark against available data."
+        },
+        {
+          "name": "Strategy list",
+          "meaning": "Choose a strategy on the left and confirm its name and active file."
+        },
+        {
+          "name": "Strategy editor",
+          "meaning": "Edit the Python rules, check the unsaved indicator and save before running."
+        },
+        {
+          "name": "Run logs",
+          "meaning": "Read task progress and log levels; identify the first relevant error."
+        },
+        {
+          "name": "Result analysis",
+          "meaning": "Confirm the run identity, then compare return, drawdown, charts and trades."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Navigation and account",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Run settings",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Strategy list",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Strategy editor",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Run logs",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Result analysis",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        }
+      ]
+    },
+    {
+      "id": "first-backtest",
+      "group": 0,
+      "title": "Your first backtest",
+      "intro": "Follow a reproducible sequence from preparation to comparison.",
+      "scope": "Follow a reproducible sequence from preparation to comparison.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "Prepare data and strategy",
+          "body": "Confirm data coverage, select an example strategy and backtest.py, and read its initialization and order rules before editing.",
+          "expected": "Confirm data coverage, select an example strategy and backtest.py, and read its initialization and order rules before editing.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Prepare data and strategy"
+          ],
+          "tasks": [
+            {
+              "event": "data-open",
+              "selector": "[data-control=\"data-open\"]",
+              "label": "Open data management and check the date range"
+            },
+            {
+              "event": "data-close",
+              "selector": "[data-control=\"data-close\"]",
+              "label": "Close data management"
+            },
+            {
+              "event": "strategy-select",
+              "selector": "[data-control=\"strategy-select\"]",
+              "label": "Select the example strategy and check backtest.py"
+            }
+          ]
+        },
+        {
+          "title": "Edit, save and run",
+          "body": "Change one parameter, save, set dates/capital/frequency/benchmark and run. The browser exercise recognizes only sample MA integers and never executes Python.",
+          "expected": "Change one parameter, save, set dates/capital/frequency/benchmark and run. The browser exercise recognizes only sample MA integers and never executes Python.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Edit, save and run"
+          ],
+          "tasks": [
+            {
+              "event": "parameter-edit",
+              "selector": "[data-control=\"parameter-edit\"]",
+              "label": "Change short_window = 5 to 8 (a valid integer)"
+            },
+            {
+              "event": "save",
+              "selector": "[data-control=\"save\"]",
+              "label": "Save the changes and check the saved status"
+            },
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "Run the saved example and check the completion log"
+            }
+          ]
+        },
+        {
+          "title": "Analyze and repeat",
+          "body": "Confirm run identity, inspect return/drawdown and trades, then change one input and compare runs with other conditions unchanged.",
+          "expected": "Confirm run identity, inspect return/drawdown and trades, then change one input and compare runs with other conditions unchanged.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Analyze and repeat"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "Open result details and check the parameters and dates"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "Close result details"
+            },
+            {
+              "event": "csv-export",
+              "selector": "[data-control=\"csv-export\"]",
+              "label": "Export the example CSV"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "code",
+        "run-settings",
+        "results"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Prepare data and strategy",
+          "meaning": "Confirm data coverage, select an example strategy and backtest.py, and read its initialization and order rules before editing."
+        },
+        {
+          "name": "Edit, save and run",
+          "meaning": "Change one parameter, save, set dates/capital/frequency/benchmark and run. The browser exercise recognizes only sample MA integers and never executes Python."
+        },
+        {
+          "name": "Analyze and repeat",
+          "meaning": "Confirm run identity, inspect return/drawdown and trades, then change one input and compare runs with other conditions unchanged."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Prepare data and strategy",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Edit, save and run",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Analyze and repeat",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "group": 0,
+      "title": "Prepare and update market data",
+      "intro": "Check market, installed version and date coverage before running.",
+      "scope": "Check market, installed version and date coverage before running.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "DataManagementDrawer.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Check local data",
+          "body": "Open Data Management from the account menu. Check CN/US, installed version, export date and coverage.",
+          "expected": "Open Data Management from the account menu. Check CN/US, installed version, export date and coverage.",
+          "caution": "If data is empty, check the market. If status queries fail, check sign-in and service connectivity; retain update errors before retrying.",
+          "items": [
+            "Check local data"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Check the remote version",
+          "body": "Compare the latest version. One update entry chooses a delta or full baseline automatically.",
+          "expected": "Compare the latest version. One update entry chooses a delta or full baseline automatically.",
+          "caution": "If data is empty, check the market. If status queries fail, check sign-in and service connectivity; retain update errors before retrying.",
+          "items": [
+            "Check the remote version"
+          ],
+          "tasks": [
+            {
+              "event": "data-update",
+              "selector": "[data-control=\"data-update\"]",
+              "label": "Run the update example and check 100% progress"
+            }
+          ]
+        },
+        {
+          "title": "Download and processing",
+          "body": "Observe download, extraction and merging. Cancel when available; inspect errors before retrying.",
+          "expected": "Observe download, extraction and merging. Cancel when available; inspect errors before retrying.",
+          "caution": "If data is empty, check the market. If status queries fail, check sign-in and service connectivity; retain update errors before retrying.",
+          "items": [
+            "Download and processing"
+          ],
+          "tasks": [
+            {
+              "event": "data-failure",
+              "selector": "[data-control=\"data-failure\"]",
+              "label": "Show the failure state"
+            },
+            {
+              "event": "data-retry",
+              "selector": "[data-control=\"data-retry\"]",
+              "label": "Retry the example and check the ready state"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "install",
+        "run-settings",
+        "support"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Update strategy",
+          "meaning": "One entry chooses delta or full baseline; first install uses full data."
+        },
+        {
+          "name": "Cancel",
+          "meaning": "Cancellation may be unavailable during commit/merge; usable existing data is preserved after failure."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "If data is empty, check the market. If status queries fail, check sign-in and service connectivity; retain update errors before retrying."
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "group": 1,
+      "title": "Edit Python strategies",
+      "intro": "Select a strategy, edit its file and save a reproducible research version.",
+      "scope": "Select a strategy, edit its file and save a reproducible research version.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "StrategyPanel.tsx",
+        "EditorPanel.tsx",
+        "PythonEditor.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Choose strategy and file",
+          "body": "Select the strategy and active backtest.py or existing live.py file. Create, rename and delete are separate actions.",
+          "expected": "Select the strategy and active backtest.py or existing live.py file. Create, rename and delete are separate actions.",
+          "caution": "If saving fails, check strategy, active file, folder and error message. Creating live.py also requires Premium.",
+          "items": [
+            "Choose strategy and file"
+          ],
+          "tasks": [
+            {
+              "event": "strategy-select",
+              "selector": "[data-control=\"strategy-select\"]",
+              "label": "Select the example strategy and check backtest.py"
+            }
+          ]
+        },
+        {
+          "title": "Edit rules and parameters",
+          "body": "Change Python rules or parameters. API completion assists editing; it does not certify PTrade compatibility.",
+          "expected": "Change Python rules or parameters. API completion assists editing; it does not certify PTrade compatibility.",
+          "caution": "If saving fails, check strategy, active file, folder and error message. Creating live.py also requires Premium.",
+          "items": [
+            "Edit rules and parameters"
+          ],
+          "tasks": [
+            {
+              "event": "parameter-edit",
+              "selector": "[data-control=\"parameter-edit\"]",
+              "label": "Change short_window = 5 to 8 (a valid integer)"
+            }
+          ]
+        },
+        {
+          "title": "Save and name a version",
+          "body": "Save with the button or Ctrl+S (Cmd+S on macOS). Use a nonempty message when creating a named version.",
+          "expected": "Save with the button or Ctrl+S (Cmd+S on macOS). Use a nonempty message when creating a named version.",
+          "caution": "If saving fails, check strategy, active file, folder and error message. Creating live.py also requires Premium.",
+          "items": [
+            "Save and name a version"
+          ],
+          "tasks": [
+            {
+              "event": "save",
+              "selector": "[data-control=\"save\"]",
+              "label": "Save the changes and check the saved status"
+            },
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "Run the saved example and check the completion log"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "versions",
+        "ptrade",
+        "live"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Choose strategy and file",
+          "meaning": "Select the strategy and active backtest.py or existing live.py file. Create, rename and delete are separate actions."
+        },
+        {
+          "name": "Edit rules and parameters",
+          "meaning": "Change Python rules or parameters. API completion assists editing; it does not certify PTrade compatibility."
+        },
+        {
+          "name": "Save and name a version",
+          "meaning": "Save with the button or Ctrl+S (Cmd+S on macOS). Use a nonempty message when creating a named version."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "If saving fails, check strategy, active file, folder and error message. Creating live.py also requires Premium."
+        }
+      ]
+    },
+    {
+      "id": "run-settings",
+      "group": 1,
+      "title": "Configure a backtest",
+      "intro": "Define the exact inputs for the question you want to investigate.",
+      "scope": "Define the exact inputs for the question you want to investigate.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "RunPanel.tsx",
+        "UserDropdown.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Check strategy and data",
+          "body": "Choose a saved strategy and entry file. Resolve missing data or account verification before starting.",
+          "expected": "Choose a saved strategy and entry file. Resolve missing data or account verification before starting.",
+          "caution": "If dates are unavailable, check data coverage. Capital must be at least 1000. Check strategy selection, access and existing tasks if Run is unavailable.",
+          "items": [
+            "Check strategy and data"
+          ],
+          "tasks": [
+            {
+              "event": "data-open",
+              "selector": "[data-control=\"data-open\"]",
+              "label": "Open data management and check the date range"
+            },
+            {
+              "event": "data-close",
+              "selector": "[data-control=\"data-close\"]",
+              "label": "Close data management"
+            }
+          ]
+        },
+        {
+          "title": "Set dates and capital",
+          "body": "Dates must fit installed data; capital defaults to 100000 and the minimum is 1000. Select daily or minute bars and a benchmark.",
+          "expected": "Dates must fit installed data; capital defaults to 100000 and the minimum is 1000. Select daily or minute bars and a benchmark.",
+          "caution": "If dates are unavailable, check data coverage. Capital must be at least 1000. Check strategy selection, access and existing tasks if Run is unavailable.",
+          "items": [
+            "Set dates and capital"
+          ],
+          "tasks": [
+            {
+              "event": "settings-change",
+              "selector": "[data-control=\"settings-change\"]",
+              "label": "Change a backtest setting; keep dates and capital valid"
+            }
+          ]
+        },
+        {
+          "title": "Start or cancel",
+          "body": "Run starts one task; another running task disables the button. Cancellation is not a completed result.",
+          "expected": "Run starts one task; another running task disables the button. Cancellation is not a completed result.",
+          "caution": "If dates are unavailable, check data coverage. Capital must be at least 1000. Check strategy selection, access and existing tasks if Run is unavailable.",
+          "items": [
+            "Start or cancel"
+          ],
+          "tasks": [
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "Run the saved example and check the completion log"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "first-backtest",
+        "logs"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Initial capital",
+          "meaning": "Default 100000; minimum 1000; step 10000."
+        },
+        {
+          "name": "Dates",
+          "meaning": "Default ends yesterday, starts about three years earlier; loaded data limits the range."
+        },
+        {
+          "name": "Frequency",
+          "meaning": "1d daily, 1m minute; matching data required."
+        },
+        {
+          "name": "Benchmark",
+          "meaning": "Current CN: CSI 300 (000300.SS) only; US: SPX.US or NDX.US."
+        },
+        {
+          "name": "Broker profile",
+          "meaning": "Default auto; available profiles come from the service."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "If dates are unavailable, check data coverage. Capital must be at least 1000. Check strategy selection, access and existing tasks if Run is unavailable."
+        }
+      ]
+    },
+    {
+      "id": "logs",
+      "group": 1,
+      "title": "Progress and logs",
+      "intro": "Use the task state and log context to diagnose a run.",
+      "scope": "Use the task state and log context to diagnose a run.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "LogConsole.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Monitor the task",
+          "body": "Check progress and elapsed time for the active task; do not confuse another mode or history entry.",
+          "expected": "Check progress and elapsed time for the active task; do not confuse another mode or history entry.",
+          "caution": "A disconnected log stream does not prove task failure. Check task state and retain the first relevant error and its context.",
+          "items": [
+            "Monitor the task"
+          ],
+          "tasks": [
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "Run the saved example and check the completion log"
+            }
+          ]
+        },
+        {
+          "title": "Find warnings and errors",
+          "body": "Filter log levels and inspect the first relevant error with its surrounding messages.",
+          "expected": "Filter log levels and inspect the first relevant error with its surrounding messages.",
+          "caution": "A disconnected log stream does not prove task failure. Check task state and retain the first relevant error and its context.",
+          "items": [
+            "Find warnings and errors"
+          ],
+          "tasks": [
+            {
+              "event": "log-filter",
+              "selector": "[data-control=\"log-filter\"]",
+              "label": "Switch the log filter to ERROR"
+            }
+          ]
+        },
+        {
+          "title": "Read historical logs",
+          "body": "Open the desired history entry and confirm its strategy and dates before reading its logs.",
+          "expected": "Open the desired history entry and confirm its strategy and dates before reading its logs.",
+          "caution": "A disconnected log stream does not prove task failure. Check task state and retain the first relevant error and its context.",
+          "items": [
+            "Read historical logs"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "support",
+        "history"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Monitor the task",
+          "meaning": "Check progress and elapsed time for the active task; do not confuse another mode or history entry."
+        },
+        {
+          "name": "Find warnings and errors",
+          "meaning": "Filter log levels and inspect the first relevant error with its surrounding messages."
+        },
+        {
+          "name": "Read historical logs",
+          "meaning": "Open the desired history entry and confirm its strategy and dates before reading its logs."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "A disconnected log stream does not prove task failure. Check task state and retain the first relevant error and its context."
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "group": 1,
+      "title": "Interpret results",
+      "intro": "Identify the run, then connect its risk and return to actual strategy behavior.",
+      "scope": "Identify the run, then connect its risk and return to actual strategy behavior.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "ResultPanel.tsx",
+        "TradeDetailTable.tsx",
+        "TradeKlineModal.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Identify run and metrics",
+          "body": "Check strategy and date range first. Read return, annual return and maximum drawdown together.",
+          "expected": "Check strategy and date range first. Read return, annual return and maximum drawdown together.",
+          "caution": "For missing results, confirm completion and the selected run. For no trades, check rules and data. Detailed analytics and exports require Premium.",
+          "items": [
+            "Identify run and metrics"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "Open result details and check the parameters and dates"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "Close result details"
+            }
+          ]
+        },
+        {
+          "title": "Read charts",
+          "body": "Compare NAV with the benchmark; use trade markers, zoom and linked charts to inspect particular periods.",
+          "expected": "Compare NAV with the benchmark; use trade markers, zoom and linked charts to inspect particular periods.",
+          "caution": "For missing results, confirm completion and the selected run. For no trades, check rules and data. Detailed analytics and exports require Premium.",
+          "items": [
+            "Read charts"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Inspect trades and export",
+          "body": "Inspect security, side, quantity, price and fees. Premium access is required for own-brand detailed analytics and exports.",
+          "expected": "Inspect security, side, quantity, price and fees. Premium access is required for own-brand detailed analytics and exports.",
+          "caution": "For missing results, confirm completion and the selected run. For no trades, check rules and data. Detailed analytics and exports require Premium.",
+          "items": [
+            "Inspect trades and export"
+          ],
+          "tasks": [
+            {
+              "event": "csv-export",
+              "selector": "[data-control=\"csv-export\"]",
+              "label": "Export the example CSV"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "history",
+        "ptrade"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Total return",
+          "meaning": "Final equity change relative to initial capital; review trading costs."
+        },
+        {
+          "name": "Annual return",
+          "meaning": "Annualized period return; short samples may exaggerate it; not a forecast."
+        },
+        {
+          "name": "Maximum drawdown",
+          "meaning": "Largest equity fall from a previous peak to a later trough."
+        },
+        {
+          "name": "Risk ratios",
+          "meaning": "Sharpe, Sortino and Calmar consider volatility, downside risk and drawdown; interpret zero denominators and small samples carefully."
+        },
+        {
+          "name": "Benchmark metrics",
+          "meaning": "Alpha, Beta and excess return depend on benchmark and interval."
+        },
+        {
+          "name": "Export",
+          "meaning": "Actual menu exports metrics CSV, trades CSV, chart PNG and PDF; own-brand requires Premium."
+        },
+        {
+          "name": "Win rate and win/loss statistics",
+          "meaning": "Use the desktop engine definitions. Positive intervals in the browser synthetic example are not a real trading win rate."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "For missing results, confirm completion and the selected run. For no trades, check rules and data. Detailed analytics and exports require Premium."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "group": 2,
+      "title": "History and comparisons",
+      "intro": "Compare runs while retaining their original settings and code context.",
+      "scope": "Compare runs while retaining their original settings and code context.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "ResultPanel.tsx",
+        "ComparePanel.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Find a run",
+          "body": "Use strategy scope, search and pagination. Code and low-code histories are separate where both modes exist.",
+          "expected": "Use strategy scope, search and pagination. Code and low-code histories are separate where both modes exist.",
+          "caution": "If records are missing, check scope, search, pagination and mode. Compare 2–5 runs; protect current edits before restoring.",
+          "items": [
+            "Find a run"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "Open result details and check the parameters and dates"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "Close result details"
+            }
+          ]
+        },
+        {
+          "title": "Compare runs",
+          "body": "Select two to five comparable runs. Compare aligned NAV curves and metrics, not only final returns.",
+          "expected": "Select two to five comparable runs. Compare aligned NAV curves and metrics, not only final returns.",
+          "caution": "If records are missing, check scope, search, pagination and mode. Compare 2–5 runs; protect current edits before restoring.",
+          "items": [
+            "Compare runs"
+          ],
+          "tasks": [
+            {
+              "event": "compare-select",
+              "selector": "[data-control=\"compare-select\"]",
+              "label": "Select 2–5 example records"
+            },
+            {
+              "event": "compare",
+              "selector": "[data-control=\"compare\"]",
+              "label": "Compare the selection and inspect the equity curves"
+            }
+          ]
+        },
+        {
+          "title": "Inspect or restore code",
+          "body": "Inspect differences before restoring. Restoring code does not rerun a backtest or change the historical result.",
+          "expected": "Inspect differences before restoring. Restoring code does not rerun a backtest or change the historical result.",
+          "caution": "If records are missing, check scope, search, pagination and mode. Compare 2–5 runs; protect current edits before restoring.",
+          "items": [
+            "Inspect or restore code"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "results",
+        "versions"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Comparison count",
+          "meaning": "Select 2–5 runs; match dates, capital and fees."
+        },
+        {
+          "name": "Access",
+          "meaning": "Basic can view lists; own-brand details, trades and comparison require Premium."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "If records are missing, check scope, search, pagination and mode. Compare 2–5 runs; protect current edits before restoring."
+        }
+      ]
+    },
+    {
+      "id": "optimization",
+      "group": 2,
+      "title": "Optimization and holdout validation",
+      "intro": "Separate parameter search from an independent validation period.",
+      "scope": "Separate parameter search from an independent validation period.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "OptimizerRunPanel.tsx",
+        "OptimizerPanel.tsx",
+        "OptimizerResultPanel.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Prepare optimizer.py",
+          "body": "Use the Optimizer tab with Premium access. Save optimizer.py and its search configuration before starting.",
+          "expected": "Use the Optimizer tab with Premium access. Save optimizer.py and its search configuration before starting.",
+          "caution": "Confirm Premium, data and a saved optimizer.py. Keep holdout separate from optimization; a pruned trial is not a failed task.",
+          "items": [
+            "Prepare optimizer.py"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Separate periods",
+          "body": "Set optimization and holdout ranges, capital and available data. Keep the holdout separate from parameter selection.",
+          "expected": "Set optimization and holdout ranges, capital and available data. Keep the holdout separate from parameter selection.",
+          "caution": "Confirm Premium, data and a saved optimizer.py. Keep holdout separate from optimization; a pruned trial is not a failed task.",
+          "items": [
+            "Separate periods"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Read trials and validation",
+          "body": "Read completed and pruned trials, candidate parameters and holdout results. Optuna runs in the desktop engine, not this page.",
+          "expected": "Read completed and pruned trials, candidate parameters and holdout results. Optuna runs in the desktop engine, not this page.",
+          "caution": "Confirm Premium, data and a saved optimizer.py. Keep holdout separate from optimization; a pruned trial is not a failed task.",
+          "items": [
+            "Read trials and validation"
+          ],
+          "tasks": [
+            {
+              "event": "compare-select",
+              "selector": "[data-control=\"compare-select\"]",
+              "label": "Select 2–5 example records"
+            },
+            {
+              "event": "compare",
+              "selector": "[data-control=\"compare\"]",
+              "label": "Compare the selection and inspect the equity curves"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "results",
+        "permissions"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Optimization and holdout",
+          "meaning": "Available data defaults reserve roughly the last year as holdout; recheck."
+        },
+        {
+          "name": "Optimizer script",
+          "meaning": "optimizer.py has separate editing, saving and version history; not the normal backtest entry."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "Confirm Premium, data and a saved optimizer.py. Keep holdout separate from optimization; a pruned trial is not a failed task."
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "group": 2,
+      "title": "Versions and differences",
+      "intro": "Keep important edits traceable and inspect changes before restoring.",
+      "scope": "Keep important edits traceable and inspect changes before restoring.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "VersionPanel.tsx",
+        "EditorPanel.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Identify a snapshot",
+          "body": "Open a strategy's version history. Distinguish automatic snapshots from explicitly named versions.",
+          "expected": "Open a strategy's version history. Distinguish automatic snapshots from explicitly named versions.",
+          "caution": "Named versions require a nonempty message. Restoring may replace edits; confirm deletion targets. Version and backtest histories are different.",
+          "items": [
+            "Identify a snapshot"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Compare differences",
+          "body": "Use the difference action to inspect the selected version against the comparison target.",
+          "expected": "Use the difference action to inspect the selected version against the comparison target.",
+          "caution": "Named versions require a nonempty message. Restoring may replace edits; confirm deletion targets. Version and backtest histories are different.",
+          "items": [
+            "Compare differences"
+          ],
+          "tasks": [
+            {
+              "event": "version-diff",
+              "selector": "[data-control=\"version-diff\"]",
+              "label": "Open the code diff"
+            },
+            {
+              "event": "dialog-close",
+              "selector": "[data-control=\"dialog-close\"]",
+              "label": "Close the dialog"
+            }
+          ]
+        },
+        {
+          "title": "Restore or delete",
+          "body": "Confirm the target before restoring or deleting. Protect unsaved edits; the teaching example only changes example state.",
+          "expected": "Confirm the target before restoring or deleting. Protect unsaved edits; the teaching example only changes example state.",
+          "caution": "Named versions require a nonempty message. Restoring may replace edits; confirm deletion targets. Version and backtest histories are different.",
+          "items": [
+            "Restore or delete"
+          ],
+          "tasks": [
+            {
+              "event": "version-restore",
+              "selector": "[data-control=\"version-restore\"]",
+              "label": "Open the restore confirmation"
+            },
+            {
+              "event": "restore-confirm",
+              "selector": "[data-control=\"restore-confirm\"]",
+              "label": "Confirm restore and check the editor"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "code",
+        "history"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Identify a snapshot",
+          "meaning": "Open a strategy's version history. Distinguish automatic snapshots from explicitly named versions."
+        },
+        {
+          "name": "Compare differences",
+          "meaning": "Use the difference action to inspect the selected version against the comparison target."
+        },
+        {
+          "name": "Restore or delete",
+          "meaning": "Confirm the target before restoring or deleting. Protect unsaved edits; the teaching example only changes example state."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "Named versions require a nonempty message. Restoring may replace edits; confirm deletion targets. Version and backtest histories are different."
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "group": 2,
+      "title": "Use the terminal",
+      "intro": "Understand the terminal separately from backtest logs.",
+      "scope": "Understand the terminal separately from backtest logs.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "TerminalPanel.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Open the terminal",
+          "body": "Own-brand Premium can use the terminal when the module is enabled. Check the shell and working directory.",
+          "expected": "Own-brand Premium can use the terminal when the module is enabled. Check the shell and working directory.",
+          "caution": "If the entry is missing, check Premium and the brand module. Check shell and folder for command errors; the page only demonstrates help and version.",
+          "items": [
+            "Open the terminal"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Enter a command",
+          "body": "Desktop commands execute in your operating system. Read commands before using them and inspect output and errors.",
+          "expected": "Desktop commands execute in your operating system. Read commands before using them and inspect output and errors.",
+          "caution": "If the entry is missing, check Premium and the brand module. Check shell and folder for command errors; the page only demonstrates help and version.",
+          "items": [
+            "Enter a command"
+          ],
+          "tasks": [
+            {
+              "event": "terminal-command",
+              "selector": "[data-control=\"terminal-command\"]",
+              "label": "Enter help or version and press Enter"
+            }
+          ]
+        },
+        {
+          "title": "Return to the workflow",
+          "body": "After checking the environment, return to the editor. Terminal output is not a backtest result.",
+          "expected": "After checking the environment, return to the editor. Terminal output is not a backtest result.",
+          "caution": "If the entry is missing, check Premium and the brand module. Check shell and folder for command errors; the page only demonstrates help and version.",
+          "items": [
+            "Return to the workflow"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "support"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Open the terminal",
+          "meaning": "Own-brand Premium can use the terminal when the module is enabled. Check the shell and working directory."
+        },
+        {
+          "name": "Enter a command",
+          "meaning": "Desktop commands execute in your operating system. Read commands before using them and inspect output and errors."
+        },
+        {
+          "name": "Return to the workflow",
+          "meaning": "After checking the environment, return to the editor. Terminal output is not a backtest result."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "If the entry is missing, check Premium and the brand module. Check shell and folder for command errors; the page only demonstrates help and version."
+        }
+      ]
+    },
+    {
+      "id": "ptrade",
+      "group": 2,
+      "title": "PTrade compatibility and migration",
+      "intro": "Check APIs and behavioral differences before validating with matching data and execution rules.",
+      "scope": "Check APIs and behavioral differences before validating with matching data and execution rules.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "Check the support matrix",
+          "body": "SimTradeLab implements a tested subset of PTrade APIs. Full, partial, pending and unsupported classifications describe different evidence and capabilities.",
+          "expected": "SimTradeLab implements a tested subset of PTrade APIs. Full, partial, pending and unsupported classifications describe different evidence and capabilities.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Check the support matrix"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Check lifecycle and execution",
+          "body": "Check lifecycle restrictions. Local backtests use synchronous immediate fills and do not fully reproduce asynchronous pending orders or cancellation.",
+          "expected": "Check lifecycle restrictions. Local backtests use synchronous immediate fills and do not fully reproduce asynchronous pending orders or cancellation.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Check lifecycle and execution"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Validate migration incrementally",
+          "body": "Run a minimal strategy first, then add data and trading logic. Match dates, securities, adjustments and costs; unsupported margin/futures require redesign.",
+          "expected": "Run a minimal strategy first, then add data and trading logic. Match dates, securities, adjustments and costs; unsupported margin/futures require redesign.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Validate migration incrementally"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "code",
+        "live"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Check the support matrix",
+          "meaning": "SimTradeLab implements a tested subset of PTrade APIs. Full, partial, pending and unsupported classifications describe different evidence and capabilities."
+        },
+        {
+          "name": "Check lifecycle and execution",
+          "meaning": "Check lifecycle restrictions. Local backtests use synchronous immediate fills and do not fully reproduce asynchronous pending orders or cancellation."
+        },
+        {
+          "name": "Validate migration incrementally",
+          "meaning": "Run a minimal strategy first, then add data and trading logic. Match dates, securities, adjustments and costs; unsupported margin/futures require redesign."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Check the support matrix",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Check lifecycle and execution",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Validate migration incrementally",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "group": 2,
+      "title": "live.py and execution boundaries",
+      "intro": "Separate file editing, creation, execution and real broker trading.",
+      "scope": "Separate file editing, creation, execution and real broker trading.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "Create and edit live.py",
+          "body": "Existing live.py may be edited under local rules. Creating a missing live.py, including through save or restore, requires Premium.",
+          "expected": "Existing live.py may be edited under local rules. Creating a missing live.py, including through save or restore, requires Premium.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Create and edit live.py"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Check active file and access",
+          "body": "Confirm the active file before execution. Running live.py or exporting a PTrade live strategy requires Premium and does not prove a broker connection.",
+          "expected": "Confirm the active file before execution. Running live.py or exporting a PTrade live strategy requires Premium and does not prove a broker connection.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Check active file and access"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Validate the target environment",
+          "body": "Validate target APIs, account, data and execution rules separately. This handbook never connects to brokers, places orders or executes Python.",
+          "expected": "Validate target APIs, account, data and execution rules separately. This handbook never connects to brokers, places orders or executes Python.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Validate the target environment"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "ptrade"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Create and edit live.py",
+          "meaning": "Existing live.py may be edited under local rules. Creating a missing live.py, including through save or restore, requires Premium."
+        },
+        {
+          "name": "Check active file and access",
+          "meaning": "Confirm the active file before execution. Running live.py or exporting a PTrade live strategy requires Premium and does not prove a broker connection."
+        },
+        {
+          "name": "Validate the target environment",
+          "meaning": "Validate target APIs, account, data and execution rules separately. This handbook never connects to brokers, places orders or executes Python."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Create and edit live.py",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Check active file and access",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Validate the target environment",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "group": 3,
+      "title": "Account, subscription and devices",
+      "intro": "Resolve account state separately from permissions and module availability.",
+      "scope": "Resolve account state separately from permissions and module availability.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "AuthModal.tsx",
+        "UserDropdown.tsx",
+        "UpgradeModal.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Log in or register",
+          "body": "Use email/password or the available GitHub/Google sign-in. Read and accept the displayed terms; confirm registration email if requested.",
+          "expected": "Use email/password or the available GitHub/Google sign-in. Read and accept the displayed terms; confirm registration email if requested.",
+          "caution": "Distinguish invalid credentials, unconfirmed email, network and rate limits. Device or verification failures do not automatically mean expiry.",
+          "items": [
+            "Log in or register"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Check subscription and devices",
+          "body": "Check subscription validity and device limits. Verification failure does not automatically mean your subscription has expired.",
+          "expected": "Check subscription validity and device limits. Verification failure does not automatically mean your subscription has expired.",
+          "caution": "Distinguish invalid credentials, unconfirmed email, network and rate limits. Device or verification failures do not automatically mean expiry.",
+          "items": [
+            "Check subscription and devices"
+          ],
+          "tasks": [
+            {
+              "event": "account-state",
+              "selector": "[data-control=\"account-state\"]",
+              "label": "Change the example account status and read the feedback"
+            }
+          ]
+        },
+        {
+          "title": "Manage account",
+          "body": "Use password reset, account actions or support as applicable. The handbooks never send credentials or initiate payments.",
+          "expected": "Use password reset, account actions or support as applicable. The handbooks never send credentials or initiate payments.",
+          "caution": "Distinguish invalid credentials, unconfirmed email, network and rate limits. Device or verification failures do not automatically mean expiry.",
+          "items": [
+            "Manage account"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "install",
+        "permissions",
+        "support"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Password",
+          "meaning": "Current form minimum: 6 characters; never enter real passwords in teaching views."
+        },
+        {
+          "name": "Terms",
+          "meaning": "Read and accept the displayed terms and privacy policy."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "Distinguish invalid credentials, unconfirmed email, network and rate limits. Device or verification failures do not automatically mean expiry."
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "group": 3,
+      "title": "Appearance, market and paths",
+      "intro": "Adjust display and local paths without losing track of research inputs.",
+      "scope": "Adjust display and local paths without losing track of research inputs.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "UserDropdown.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Appearance and language",
+          "body": "Choose light, dark or system theme; Chinese, English or German; global font 12–24 and editor font 10–24.",
+          "expected": "Choose light, dark or system theme; Chinese, English or German; global font 12–24 and editor font 10–24.",
+          "caution": "Check folder validity and permissions if saving paths fails. Recheck T+1, data and benchmark after changing market; editor font is independent.",
+          "items": [
+            "Appearance and language"
+          ],
+          "tasks": [
+            {
+              "event": "theme-change",
+              "selector": "[data-control=\"theme-change\"]",
+              "label": "Change the theme and check that both views update"
+            }
+          ]
+        },
+        {
+          "title": "Market and T+1",
+          "body": "Selecting CN defaults T+1 on; US defaults it off. Recheck the setting and benchmark before running.",
+          "expected": "Selecting CN defaults T+1 on; US defaults it off. Recheck the setting and benchmark before running.",
+          "caution": "Check folder validity and permissions if saving paths fails. Recheck T+1, data and benchmark after changing market; editor font is independent.",
+          "items": [
+            "Market and T+1"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Data and strategy folders",
+          "body": "Expand path settings, select valid data and strategy folders, then save. Changing a path does not move existing files.",
+          "expected": "Expand path settings, select valid data and strategy folders, then save. Changing a path does not move existing files.",
+          "caution": "Check folder validity and permissions if saving paths fails. Recheck T+1, data and benchmark after changing market; editor font is independent.",
+          "items": [
+            "Data and strategy folders"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "data",
+        "run-settings"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Fonts",
+          "meaning": "Global 12–24; editor independent, 10–24."
+        },
+        {
+          "name": "Market and T+1",
+          "meaning": "CN defaults on, US off; recheck before running."
+        },
+        {
+          "name": "Folders",
+          "meaning": "Data and strategy folders are separate; changing paths does not move files."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "Check folder validity and permissions if saving paths fails. Recheck T+1, data and benchmark after changing market; editor font is independent."
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "group": 3,
+      "title": "Updates and troubleshooting",
+      "intro": "Start with the symptom, then isolate data, input, service and account issues.",
+      "scope": "Start with the symptom, then isolate data, input, service and account issues.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [
+        "UpdatePromptModal.tsx",
+        "DiagnosticReportModal.tsx",
+        "UserDropdown.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Check application updates",
+          "body": "Check Updates in the account menu shows the current version and available release. Application and market-data updates are separate.",
+          "expected": "Check Updates in the account menu shows the current version and available release. Application and market-data updates are separate.",
+          "caution": "Separate application and data updates. Include version, reproduction steps and relevant errors; diagnostic descriptions allow 500 characters.",
+          "items": [
+            "Check application updates"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Investigate the symptom",
+          "body": "Record the error and check the relevant chapter: no data, save failure, failed task, disconnected logs or permissions.",
+          "expected": "Record the error and check the relevant chapter: no data, save failure, failed task, disconnected logs or permissions.",
+          "caution": "Separate application and data updates. Include version, reproduction steps and relevant errors; diagnostic descriptions allow 500 characters.",
+          "items": [
+            "Investigate the symptom"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Send a diagnostic report",
+          "body": "Describe reproduction steps, version, expected and actual behavior. The diagnostic description allows up to 500 characters.",
+          "expected": "Describe reproduction steps, version, expected and actual behavior. The diagnostic description allows up to 500 characters.",
+          "caution": "Separate application and data updates. Include version, reproduction steps and relevant errors; diagnostic descriptions allow 500 characters.",
+          "items": [
+            "Send a diagnostic report"
+          ],
+          "tasks": [
+            {
+              "event": "diagnostic-preview",
+              "selector": "[data-control=\"diagnostic-preview\"]",
+              "label": "Describe a problem and generate a local preview"
+            },
+            {
+              "event": "dialog-close",
+              "selector": "[data-control=\"dialog-close\"]",
+              "label": "Close the dialog"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "account",
+        "permissions"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Diagnostic description",
+          "meaning": "Up to 500 characters: version, steps, expected and actual behavior."
+        },
+        {
+          "name": "Support",
+          "meaning": "Email kayou@duck.com; WeChat _kayou; QQ 3185289532."
+        }
+      ],
+      "issues": [
+        {
+          "title": "What should I check if this step fails?",
+          "body": "Separate application and data updates. Include version, reproduction steps and relevant errors; diagnostic descriptions allow 500 characters."
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "group": 3,
+      "title": "Editions, subscriptions and permissions",
+      "intro": "Distinguish brand modules, subscription tier, account state and device verification.",
+      "scope": "Distinguish brand modules, subscription tier, account state and device verification.",
+      "states": [
+        "Ready",
+        "Example complete",
+        "Example error"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "Basic and Premium",
+          "body": "Own-brand Basic provides editing, backtests and history lists. Premium is needed for detailed history, comparison, trades, export, optimizer and terminal.",
+          "expected": "Own-brand Basic provides editing, backtests and history lists. Premium is needed for detailed history, comparison, trades, export, optimizer and terminal.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Basic and Premium"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Disabled module versus denied access",
+          "body": "Low-code, strategy market and multi-strategy are disabled in the current own-brand build. Upgrading a subscription cannot enable disabled brand modules.",
+          "expected": "Low-code, strategy market and multi-strategy are disabled in the current own-brand build. Upgrading a subscription cannot enable disabled brand modules.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Disabled module versus denied access"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Expiry, devices and verification",
+          "body": "Expired own-brand users may edit existing local files but cannot run strategies or protected services. Device and verification failures require separate diagnosis.",
+          "expected": "Expired own-brand users may edit existing local files but cannot run strategies or protected services. Device and verification failures require separate diagnosis.",
+          "caution": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app.",
+          "items": [
+            "Expiry, devices and verification"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "account",
+        "lowcode",
+        "market"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Basic and Premium",
+          "meaning": "Own-brand Basic provides editing, backtests and history lists. Premium is needed for detailed history, comparison, trades, export, optimizer and terminal."
+        },
+        {
+          "name": "Disabled module versus denied access",
+          "meaning": "Low-code, strategy market and multi-strategy are disabled in the current own-brand build. Upgrading a subscription cannot enable disabled brand modules."
+        },
+        {
+          "name": "Expiry, devices and verification",
+          "meaning": "Expired own-brand users may edit existing local files but cannot run strategies or protected services. Device and verification failures require separate diagnosis."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Basic and Premium",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Disabled module versus denied access",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        },
+        {
+          "title": "Expiry, devices and verification",
+          "body": "Actions affect example state only. Downloads, login, Python and shell commands belong to the desktop app."
+        }
+      ]
+    },
+    {
+      "id": "lowcode",
+      "group": 4,
+      "title": "Low-code: features and workflow",
+      "intro": "Organize stock selection, trading and risk research with visual rules. This chapter explains configuration sections, persistence and validation; the current own-brand edition disables the module.",
+      "scope": "Edition and data requirements, universe, exclusions, technical and financial filters, ranking, sizing, trading rules, schedules, cash periods, risk controls, saving, reset, import/export and backtest diagnosis.",
+      "states": [
+        "Module disabled",
+        "Review configuration and catalog",
+        "Saved",
+        "Review imported rules",
+        "Backtest validation"
+      ],
+      "source": [
+        "App.tsx",
+        "lowcode/LowCodeEditor.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Understand low-code and edition requirements",
+          "body": "Low-code organizes stock selection, filters, ranking, position sizing, trading schedules and risk controls into visual configuration. It helps express rule-based research ideas as inspectable strategies. The current SimTradeDesk own-brand edition disables this module; upgrading to Premium does not enable it. The following instructions describe editions where it is enabled: check the edition and data, configure the sections, name and save the strategy, then validate it through backtests and logs.",
+          "expected": "Distinguish the feature reference from capabilities available in your edition.",
+          "caution": "This is a reading reference. The webpage does not run a low-code stock-selection engine or generate real backtest results.",
+          "items": [
+            "Selection and exclusions → filters and ranking → sizing and trading schedule → risk controls → save and validate",
+            "The own-brand edition disables the module; check subscription and module availability separately"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Define the stock universe and exclusions",
+          "body": "Select an available index universe or enter custom security codes. Check the market, code format and local data coverage first. Exclusions cover markets, ST status, suspension, delisting, name inclusion or exclusion, and listing-age conditions. Index options depend on available data. If an imported index is unavailable, review the selection instead of treating an empty control as an empty screening result.",
+          "expected": "Know where candidates originate and which securities are excluded.",
+          "caution": "Too many exclusions or missing data can reduce candidates; check universe, exclusions and data separately.",
+          "items": [
+            "Index universe and custom stocks",
+            "Market, ST, suspension and delisting exclusions",
+            "Name inclusion/exclusion and listing age"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Configure technical and financial filters",
+          "body": "Filters cover price, volume, turnover, volume ratio, MACD, KDJ and financial indicators. For each rule, check the field, comparison direction, threshold and any required lookback period. Follow the displayed units; percentages, volumes and prices are not interchangeable. Available indicators come from the current field catalog. Resolve catalog-loading failures or unsupported imported fields before relying on the configuration.",
+          "expected": "Describe each rule as an explicit condition and explain its units.",
+          "caution": "Start with few rules and add them one at a time; avoid stacking filters only to maximize one historical result.",
+          "items": [
+            "Price / volume / turnover / volume ratio",
+            "MACD / KDJ / financial indicators",
+            "Field, direction, lookback and threshold units"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Set ranking, selection count and position sizing",
+          "body": "Ranking determines candidate priority; check both the field and ascending or descending order. Ranking by smaller versus larger market capitalization expresses different hypotheses. Position sizing offers amount-based or fixed-count modes with the corresponding per-stock amount, count and maximum-position settings. Use the fields relevant to the selected mode. Check these settings against capital and risk caps; insufficient candidates or cash do not guarantee a fully invested portfolio.",
+          "expected": "Explain candidate priority and the planned number of holdings.",
+          "caution": "Sizing mode, capital and risk caps must agree; maximum positions are not a minimum-holdings guarantee.",
+          "items": [
+            "Ranking field and ascending/descending order",
+            "Amount-based / fixed count",
+            "Per-stock amount and maximum positions"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Review trading rules, rebalancing and cash periods",
+          "body": "Trading schedules support daily, weekly, monthly and every-N-days rebalancing, with the relevant day or interval setting. Cash periods specify calendar ranges without holdings. Trading rules also include not selling at an opening limit-up. Automatic reverse repos and IPO subscriptions are live-side settings; their presence does not mean local backtests simulate those returns. Validate them separately against the target platform, account and export guide.",
+          "expected": "Know when holdings change, when the portfolio stays in cash, and which options are live-only.",
+          "caution": "Cash periods overlapping the backtest can cause long stretches without trades; check the calendar first.",
+          "items": [
+            "Rebalancing frequency, day or interval",
+            "Calendar cash periods",
+            "Opening limit-up rule; live-only options"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Configure exposure caps and stock risk rules",
+          "body": "Risk controls include per-stock and total exposure caps, plus parameterized stock risk rules. Check the rule name, units and trigger conditions, then review consistency with sizing mode, maximum holdings and rebalancing frequency. Do not interpret an unset cap as zero exposure; follow the current control and rule description. Validate effects in trade records rather than assuming a checked option guarantees execution.",
+          "expected": "Explain what each cap or rule limits and inspect the corresponding trades.",
+          "caution": "Stops and exposure caps do not guarantee a loss limit; gaps, suspensions, price limits and execution assumptions still matter.",
+          "items": [
+            "Per-stock exposure cap",
+            "Total exposure cap",
+            "Stock risk rules and parameters"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Name, save, reset, import and export",
+          "body": "The editor footer contains the strategy name, Save, Reset, Run backtest, Import configuration and Export strategy actions. Names identify research records; Save retains the configuration and Reset restores defaults, so preserve important research states beforehand. After import, check the universe, fields and parameters, especially options unavailable after version changes. Configuration import restores visual rules; strategy export delivers code. They are different artifacts with different purposes.",
+          "expected": "Identify saved strategies, review imported rules and retain exports for their intended purpose.",
+          "caution": "Check the export format and target platform; this handbook does not simulate successful real imports, exports or desktop file saves.",
+          "items": [
+            "Strategy name and Save",
+            "Preserve configuration before Reset",
+            "Review configuration import and code export separately"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Validate a minimal baseline, then add rules",
+          "body": "In an enabled edition, start with a universe covered by data and few filters. Define ranking, sizing and rebalancing, name and save the configuration, then run a baseline. Check dates, capital and benchmark before running; inspect logs, candidates, trades, returns and drawdown afterward. Change only one rule for the second run while keeping other settings fixed, and compare historical records. For no trades, check universe, exclusions, thresholds, cash periods, capital and data in sequence.",
+          "expected": "Relate a result change to one configuration change and diagnose common no-trade causes.",
+          "caution": "This workflow does not recommend parameter values; history comparison, trade details and exports also depend on edition and access.",
+          "items": [
+            "Build a minimal baseline",
+            "Check dates, capital and benchmark",
+            "Change one rule at a time; inspect logs and trades"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "data",
+        "run-settings",
+        "logs",
+        "results",
+        "history",
+        "code"
+      ],
+      "availability": "disabled",
+      "fields": [
+        {
+          "name": "Stock universe",
+          "meaning": "Select available indices or custom securities; check market and historical data coverage."
+        },
+        {
+          "name": "Exclusions",
+          "meaning": "Review market, ST, suspension, delisting, name and listing-age rules separately."
+        },
+        {
+          "name": "Technical and financial filters",
+          "meaning": "Check indicator, comparison, lookback and threshold units against the current catalog."
+        },
+        {
+          "name": "Ranking",
+          "meaning": "Field and direction determine candidate priority, not a guaranteed execution order."
+        },
+        {
+          "name": "Sizing mode and count",
+          "meaning": "Amount and fixed-count modes use different settings; review amounts and maximum holdings against capital."
+        },
+        {
+          "name": "Trading rules",
+          "meaning": "Review opening limit-up rules; automatic reverse repos and IPO subscriptions are live-side settings."
+        },
+        {
+          "name": "Rebalancing and cash periods",
+          "meaning": "Frequency determines day or interval settings; compare cash periods with backtest dates."
+        },
+        {
+          "name": "Exposure caps and risk rules",
+          "meaning": "Review per-stock and total caps and rule parameters; inspect effects in trade records."
+        },
+        {
+          "name": "Name and Save",
+          "meaning": "Retain the configuration under an identifiable name to distinguish research records."
+        },
+        {
+          "name": "Reset",
+          "meaning": "Restore defaults; save or back up research states beforehand."
+        },
+        {
+          "name": "Import configuration",
+          "meaning": "After restoring visual rules, review unavailable indices, fields and parameters."
+        },
+        {
+          "name": "Export strategy and Run backtest",
+          "meaning": "Check the export target; for backtests check dates, capital, benchmark, logs and result identity."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Why is there no low-code entry?",
+          "body": "The own-brand edition disables the module; Premium does not enable it. Check brand and edition rather than following another edition’s screenshot."
+        },
+        {
+          "title": "Empty indices or fields; changed import options",
+          "body": "Check data readiness, index availability and field-catalog loading. Review sections after version changes; empty controls do not establish zero candidates."
+        },
+        {
+          "title": "Why are there no trades?",
+          "body": "Check universe, exclusions, thresholds, cash periods, rebalance dates, capital and data; start with few rules."
+        },
+        {
+          "title": "Are configuration imports and strategy exports interchangeable?",
+          "body": "Do not assume interchangeability: one restores visual rules, the other delivers code. Follow import instructions and export targets."
+        },
+        {
+          "title": "How do I recover research after Reset?",
+          "body": "Check saved records or configuration backups. Preserve research before resetting; do not assume a universal undo."
+        },
+        {
+          "title": "Do automatic repos or IPO subscriptions contribute to local backtests?",
+          "body": "These are live-side settings; their presence does not establish simulated returns. Check the export guide and target platform separately."
+        }
+      ],
+      "scene": {
+        "notice": "Interface preview · click fields or buttons to read their explanations. Example values are illustrative; no real strategy is configured or executed.",
+        "strategyList": "Low-code strategies",
+        "strategyName": "Strategy name",
+        "name": "Research example 01",
+        "modeTitle": "Mode and strategy list",
+        "actionsTitle": "Strategy name and actions",
+        "import": "Import configuration",
+        "export": "Export strategy",
+        "reset": "Reset",
+        "run": "Run backtest",
+        "groups": [
+          {
+            "step": 1,
+            "title": "Stock selection",
+            "sections": [
+              {
+                "title": "Stock selection",
+                "fields": [
+                  {
+                    "label": "Index universe",
+                    "value": "399101.SZ",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Custom stocks",
+                    "value": "Not entered",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "title": "Exclusion rules",
+            "sections": [
+              {
+                "title": "Exclusion rules",
+                "fields": [
+                  {
+                    "label": "Exclude ST",
+                    "value": "Checked",
+                    "kind": "check"
+                  },
+                  {
+                    "label": "Exclude suspended",
+                    "value": "Checked",
+                    "kind": "check"
+                  },
+                  {
+                    "label": "Exclude delisting",
+                    "value": "Checked",
+                    "kind": "check"
+                  },
+                  {
+                    "label": "Include / exclude name",
+                    "value": "Not entered",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "title": "Technical and financial filters",
+            "sections": [
+              {
+                "title": "Technical and financial filters",
+                "fields": [
+                  {
+                    "label": "Price / volume",
+                    "value": "Add condition…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Turnover / volume ratio",
+                    "value": "Add condition…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "MACD / KDJ",
+                    "value": "Add condition…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Financial indicators",
+                    "value": "Select from field catalog…",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "title": "Ranking",
+            "sections": [
+              {
+                "title": "Ranking",
+                "fields": [
+                  {
+                    "label": "Ranking field",
+                    "value": "Free-float market cap",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Sort direction",
+                    "value": "Ascending",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "title": "Position sizing",
+            "sections": [
+              {
+                "title": "Position sizing",
+                "fields": [
+                  {
+                    "label": "Sizing mode",
+                    "value": "By amount",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Amount per stock",
+                    "value": "5000",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Maximum positions",
+                    "value": "10",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "title": "Trading rules",
+            "sections": [
+              {
+                "title": "Trading rules",
+                "fields": [
+                  {
+                    "label": "Do not sell at opening limit-up",
+                    "value": "Unchecked",
+                    "kind": "check-off"
+                  },
+                  {
+                    "label": "Automatic repos / IPO subscription",
+                    "value": "Live-side settings",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "title": "Trading schedule",
+            "sections": [
+              {
+                "title": "Trading schedule",
+                "fields": [
+                  {
+                    "label": "Rebalance frequency",
+                    "value": "Weekly",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Rebalance day / interval",
+                    "value": "Set for selected frequency…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Cash periods",
+                    "value": "Calendar ranges…",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "title": "Risk controls",
+            "sections": [
+              {
+                "title": "Risk controls",
+                "fields": [
+                  {
+                    "label": "Per-stock exposure cap",
+                    "value": "Not set",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Total exposure cap",
+                    "value": "Not set",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "Stock risk rules",
+                    "value": "Add rule…",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "market",
+      "group": 4,
+      "title": "Strategy market: browsing, details and delivery",
+      "intro": "Learn list filtering, strategy characteristics, historical results and PTrade file delivery. Distinguish browsing, downloading and execution requirements. The current own-brand edition disables this module.",
+      "scope": "Edition requirements, tier filtering and sorting, cards and details, holding profile, backtest metrics and curves, sign-in and delivery access, PTrade files and guides, folder saving, record synchronization and target-environment checks.",
+      "states": [
+        "Module disabled",
+        "List and details",
+        "Sign-in or access required",
+        "Delivery unavailable",
+        "Files saved",
+        "Record synchronization failed"
+      ],
+      "source": [
+        "StrategyMarketView.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "Edition requirements, entry and browsing",
+          "body": "The strategy market lets users browse service-provided strategies, review historical research and obtain delivery files when eligible. The current own-brand edition has no market entry; Premium does not enable the module. Enabled editions show the account tier and download status, filter by strategy tier, and sort by downloads, annual return, newest listing or name. Refresh reloads the list. Download counts are usage records, not evidence of guaranteed returns or quality.",
+          "expected": "Confirm market availability and distinguish filtering, sorting and refresh.",
+          "caution": "This chapter is a reading reference and does not simulate real sign-in, purchases, subscriptions or successful delivery.",
+          "items": [
+            "Account tier and download status",
+            "Tier filter and four sort modes",
+            "Refresh, empty list and loading failure"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Read strategy cards and trading characteristics",
+          "body": "Read the name, provider, description and required tier, then check holding count, average holding days, rebalancing frequency, style and instruments. Card-level annual return and maximum drawdown help navigate research but do not replace the full details. Missing or uncomputable values appear as \"--\"; that does not mean zero risk or zero return. Check data and execution costs separately for different instruments, holding periods and schedules.",
+          "expected": "Summarize the instruments, holding pattern and usage requirements.",
+          "caution": "Do not choose solely by ranking or highest annual return; check whether research conditions fit your environment.",
+          "items": [
+            "Name, provider and tier",
+            "Holding count, average holding days and rebalancing",
+            "Style, instruments and missing values"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Review historical dates, metrics and equity curves",
+          "body": "In details, check the backtest start, duration, total return, annualized return and maximum drawdown, then inspect the equity curve, benchmark and drawdown window. Annualization scales results by the research period and can amplify short-period values. The curve describes the path, not just its endpoint. If benchmark or curve data is absent, use only the available information. Keep strategy identity and research dates together when comparing local results.",
+          "expected": "Explain the research period and how drawdown and benchmark reveal the return path.",
+          "caution": "Displayed results are historical simulations, not live performance or predictions of future returns.",
+          "items": [
+            "Backtest dates and duration",
+            "Total return, annual return and maximum drawdown",
+            "Equity, benchmark and drawdown window"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Check sign-in, tier and delivery eligibility",
+          "body": "The service checks identity and access for browsing and delivery. Use the sign-in entry when requested, then refresh. Viewing details does not establish download permission. If Download is unavailable, read the displayed reason and check account status, required tier and the strategy delivery state separately. These instructions describe browsing and obtaining files; the download action is not presented as a verified standalone checkout or payment flow.",
+          "expected": "Distinguish sign-in, access, disabled-module and strategy-delivery problems.",
+          "caution": "If the own-brand module is disabled, repeated sign-in or upgrades will not expose it; check the edition reference.",
+          "items": [
+            "Sign-in status",
+            "Account tier and strategy tier",
+            "Delivery-unavailable reason"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Download PTrade delivery files and check feedback",
+          "body": "The reviewed market download flow exports a strategy for PTrade together with its usage guide. Choose a writable folder and check filenames, the guide and feedback afterward. Canceling folder selection does not complete the save. After saving, the service synchronizes the download record. If delivery succeeds but record synchronization fails, check and retain the local files rather than assuming they were lost or repeatedly overwriting them. For support, record the strategy name, location and full error.",
+          "expected": "Obtain the strategy and guide, and distinguish file saving from download-record synchronization.",
+          "caution": "The delivery targets PTrade; do not treat it as an arbitrary Python script or a zero-change local backtest entry.",
+          "items": [
+            "Strategy file and companion guide",
+            "Writable folder and canceled save",
+            "Delivery feedback and record synchronization"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "Validate delivery and the target environment",
+          "body": "Before running, read the guide and check strategy identity and version, the target PTrade platform, account access, data, dependencies and execution requirements. Preserve validation or receipt information in the delivery file. For migration to SimTradeLab local backtests, consult the PTrade API matrix and compare a minimal case using matching dates, securities, adjustments, costs and trades. Market metrics, synthetic webpage examples and your own results are separate records. Validate live execution independently on the target platform.",
+          "expected": "Identify the target environment and explain differences from the displayed historical research.",
+          "caution": "Obtaining a file, signing in or seeing historical returns does not establish broker connectivity or live-trading readiness.",
+          "items": [
+            "Read the guide; check version, access and data",
+            "Preserve validation and delivery-record information",
+            "Check the API matrix for migration; validate live trading separately"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "account",
+        "ptrade",
+        "live",
+        "results",
+        "support"
+      ],
+      "availability": "disabled",
+      "fields": [
+        {
+          "name": "Tier filter and sorting",
+          "meaning": "Filter by tier; sort by downloads, annual return, listing date or name, not quality ratings."
+        },
+        {
+          "name": "Strategy identity and provider",
+          "meaning": "Check name, provider, description and required tier; retain delivered version information."
+        },
+        {
+          "name": "Holding and rebalancing profile",
+          "meaning": "Holding count, average holding days and rebalancing describe the trading pattern."
+        },
+        {
+          "name": "Style and instruments",
+          "meaning": "Identify required data, market and execution environment; rankings cannot replace this check."
+        },
+        {
+          "name": "Total and annualized return",
+          "meaning": "Check dates and duration; annualization is a scaled metric, and -- does not mean zero."
+        },
+        {
+          "name": "Maximum drawdown and curves",
+          "meaning": "Read equity, benchmark and drawdown window together instead of only endpoint returns."
+        },
+        {
+          "name": "Download status and reasons",
+          "meaning": "Browsing does not imply downloading; read the account, tier and delivery-specific reason."
+        },
+        {
+          "name": "PTrade file and guide",
+          "meaning": "Export saves strategy and guide together; use the guide to check platform and requirements."
+        },
+        {
+          "name": "Save folder",
+          "meaning": "Choose a writable folder; cancellation is not a successful save."
+        },
+        {
+          "name": "Download-record synchronization",
+          "meaning": "Local delivery and record synchronization have separate outcomes; retain saved files if synchronization fails."
+        }
+      ],
+      "issues": [
+        {
+          "title": "Is a missing entry the same as being signed out?",
+          "body": "No. Sign-in and upgrades do not change a disabled own-brand module. Use account steps for sign-in errors in enabled editions."
+        },
+        {
+          "title": "Empty market, loading failure or missing strategy",
+          "body": "Read the error, check sign-in and connection, refresh and clear tier filters. An empty list can also mean no matching items."
+        },
+        {
+          "title": "Details are visible but downloading is unavailable",
+          "body": "Check browsing, account tier and delivery access separately. Read the unavailable reason instead of assuming payment is required."
+        },
+        {
+          "title": "Does record-sync failure mean the files were lost?",
+          "body": "Not necessarily. If delivery succeeded, check and retain the strategy and guide. File saving and record synchronization are separate stages; report the full error."
+        },
+        {
+          "title": "Metrics show -- or local returns differ",
+          "body": "-- indicates missing or uncomputable data. Compare version, securities, dates, benchmark, adjustments, costs and execution assumptions; displayed curves are not your run records."
+        },
+        {
+          "title": "Can a delivered PTrade file be traded live immediately?",
+          "body": "Read the guide and validate platform, account access, data and execution conditions. Delivery does not establish a broker connection; consult the API matrix for local migration."
+        }
+      ]
+    }
+  ]
+}

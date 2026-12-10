@@ -7,7 +7,7 @@ if (process.env.npm_lifecycle_event === 'test:live' && !liveURL) throw new Error
 
 export default defineConfig({
     testDir: './tests/ui',
-    testMatch: liveURL ? '**/live-flow.spec.mjs' : ['**/home.spec.mjs', '**/analytics.spec.mjs'],
+    testMatch: liveURL ? '**/live-flow.spec.mjs' : ['**/home.spec.mjs', '**/analytics.spec.mjs', '**/manual.spec.mjs'],
     workers: 1,
     timeout: 30000,
     reporter: 'list',

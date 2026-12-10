@@ -157,7 +157,11 @@
     "privacy": "隐私政策",
     "terms": "使用条款",
     "docs": "文档",
-    "contact": "联系我们"
+    "contact": "联系我们",
+    "email": "邮箱",
+    "wechat": "微信",
+    "qq": "QQ",
+    "manual": "用户手册"
   },
   "home": {
     "skip": "跳至正文",

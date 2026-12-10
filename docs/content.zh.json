@@ -1,0 +1,2566 @@
+{
+  "ui": {
+    "manual": "用户手册",
+    "draft": "使用指南 · 0.8.3",
+    "home": "返回官网 ↗",
+    "contents": "手册目录",
+    "searchLabel": "查找功能或问题",
+    "searchPlaceholder": "搜索：回测、数据、保存…",
+    "reference": "适用：SimTradeDesk 自有品牌 0.8.3。部分模块与功能受品牌及授权限制。",
+    "version": "自有品牌 · 参考版本 0.8.3",
+    "explore": "界面探索",
+    "tutorial": "分步教程",
+    "referenceMode": "详细说明",
+    "copyLink": "复制本节链接",
+    "copied": "本节链接已复制",
+    "copyFailed": "未能复制，请从地址栏复制链接。",
+    "preview": "交互教学界面",
+    "schematic": "教学模拟 · 示例数据，不连接真实账户",
+    "openDemo": "打开完整回测示例 ↗",
+    "scopeTitle": "本章覆盖范围",
+    "restart": "重新学习",
+    "previous": "上一步",
+    "next": "下一步",
+    "finish": "进入下一章",
+    "finished": "已到手册末尾，可重新学习或下载离线手册。",
+    "progress": "当前第 {current} / {total} 步",
+    "chapterPosition": "第 {current} 章 / 共 {total} 章",
+    "previousChapter": "← 上一章：",
+    "nextChapter": "下一章：",
+    "firstChapter": "已是第一章",
+    "lastChapter": "已是最后一章",
+    "explanationExplore": "点击控件，了解用途",
+    "explanationTutorial": "按步骤完成学习",
+    "explanationReference": "本章功能索引",
+    "stepCounter": "步骤 {current} / {total}",
+    "expected": "预期结果",
+    "caution": "注意事项",
+    "designNote": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+    "demoTitle": "回测教学示例",
+    "demoBoundary": "合成行情示例，仅指定均线参数参与模拟；不执行 Python、真实下载或交易。",
+    "close": "关闭",
+    "noResults": "没有匹配章节，请尝试更短的关键词。",
+    "searchCount": "找到 {count} 个章节",
+    "allChapters": "全部 {count} 个章节",
+    "hintExplore": "点击编号或操作示例控件，右侧显示对应说明。所有结果均为教学示例。",
+    "hintTutorial": "按当前任务操作高亮控件；完成后继续，也可明确跳过练习。网页只使用教学示例。",
+    "hintReference": "查看操作步骤、字段说明、问题排查与相关章节，也可下载完整离线手册。",
+    "lowcode": "低代码",
+    "code": "Python 代码",
+    "backtest": "回测",
+    "optimizer": "参数优化",
+    "chartLabel": "净值与基准",
+    "sceneCaption": "教学界面依据实际控件与流程组织，视觉为网页实现；不代替桌面软件。",
+    "skip": "跳到正文",
+    "language": "手册语言",
+    "download": "下载离线手册",
+    "print": "打印本章 / 保存 PDF",
+    "fieldTitle": "字段与操作说明",
+    "fieldName": "项目",
+    "fieldMeaning": "用途与规则",
+    "troubleshooting": "问题排查",
+    "related": "相关章节",
+    "editionNotice": "当前自有品牌未开放此模块；本章解释版本差异，不表示你的软件具备该入口。",
+    "nextHelp": "继续阅读对应章节，核对数据、参数、账户和服务状态。",
+    "updated": "内容核对日期：2026-12-10",
+    "offlineTitle": "SimTradeDesk 完整用户手册",
+    "offlineNote": "离线文字版；交互教学请访问官网 /docs/。",
+    "loadFailure": "手册加载失败，请刷新重试。",
+    "sample": "示例",
+    "save": "保存",
+    "run": "运行示例",
+    "cancel": "取消",
+    "reset": "重置示例",
+    "status": "状态",
+    "empty": "暂无数据",
+    "ready": "已就绪",
+    "error": "示例错误",
+    "completed": "示例完成",
+    "dirty": "未保存",
+    "saved": "已保存",
+    "start": "开始日期",
+    "end": "结束日期",
+    "capital": "初始资金",
+    "frequency": "频率",
+    "benchmark": "基准",
+    "broker": "券商口径",
+    "daily": "日线",
+    "minute": "分钟线",
+    "versionLabel": "数据版本",
+    "dateRange": "覆盖日期",
+    "update": "演示更新",
+    "retry": "重试示例",
+    "data": "数据管理",
+    "strategy": "策略",
+    "editor": "策略编辑",
+    "log": "日志",
+    "result": "结果",
+    "history": "历史",
+    "compare": "对比所选结果",
+    "totalReturn": "累计收益",
+    "annualReturn": "年化收益",
+    "maxDrawdown": "最大回撤",
+    "trades": "交易记录",
+    "newVersion": "命名版本",
+    "restore": "还原示例版本",
+    "confirm": "确认",
+    "differences": "代码差异",
+    "showFailure": "查看失败状态",
+    "showSuccess": "查看成功状态",
+    "buy": "买入",
+    "sell": "卖出",
+    "date": "日期",
+    "side": "方向",
+    "equity": "示例资产",
+    "short": "短周期",
+    "long": "长周期",
+    "invalid": "参数无效：周期须为 1–60 的整数，短周期不大于长周期；资金至少 1000，开始日期不晚于结束日期。",
+    "name": "名称",
+    "email": "邮箱",
+    "password": "密码",
+    "login": "登录",
+    "register": "注册",
+    "consent": "阅读并同意服务协议与隐私政策",
+    "accountState": "账户状态示例",
+    "expired": "已过期",
+    "device": "设备限制",
+    "verification": "验证暂不可用",
+    "theme": "主题",
+    "light": "浅色",
+    "dark": "深色",
+    "font": "字体大小",
+    "path": "路径",
+    "diagnostic": "诊断报告",
+    "description": "问题描述（最多 500 字符）",
+    "previewReport": "生成本地预览",
+    "noUpload": "教学预览，不上传任何内容。",
+    "periodOptimization": "优化期",
+    "periodHoldout": "样本外留存期",
+    "trial": "试验",
+    "trialNote": "此处仅比较合成行情参数示例，不执行 Optuna 或真实优化任务。",
+    "shellNote": "此网页终端只接受 help 和 version 教学命令，不执行系统 Shell。",
+    "terminal": "终端",
+    "delete": "删除示例",
+    "unsupported": "当前品牌未开放",
+    "support": "技术支持",
+    "referenceLink": "PTrade API 支持矩阵 ↗",
+    "groups": [
+      "开始使用",
+      "策略与回测",
+      "研究与管理",
+      "账户与维护",
+      "版本差异"
+    ],
+    "languageNames": {
+      "zh": "中文",
+      "en": "English",
+      "de": "Deutsch"
+    },
+    "system": "跟随系统",
+    "tutorialTask": "本步操作",
+    "tutorialPending": "请按顺序完成下列操作，再继续。",
+    "tutorialDone": "本步操作已完成，可以继续。",
+    "tutorialReading": "本步为阅读与核对：阅读说明后继续。实际安装、登录及未开放功能需在桌面软件中核对。",
+    "locateTask": "定位当前操作",
+    "skipTask": "跳过本步练习",
+    "continueTutorial": "继续教程",
+    "saveFirst": "请先保存当前修改，再运行示例。",
+    "noResult": "请先运行示例，再查看本次结果。",
+    "resultDetails": "查看结果详情"
+  },
+  "chapters": [
+    {
+      "id": "install",
+      "group": 0,
+      "title": "安装与首次启动",
+      "intro": "从官方安装包开始，确认版本、目录、账户和本地服务，再准备行情。",
+      "scope": "从官方安装包开始，确认版本、目录、账户和本地服务，再准备行情。",
+      "states": [
+        "已就绪",
+        "示例完成",
+        "示例错误"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "获取对应系统安装包",
+          "body": "从 SimTradeDesk 官方 Releases 下载与你的 Windows、macOS 或 Linux 对应的安装包。确认文件名及版本；不要将网页示例当成可安装客户端。",
+          "expected": "从 SimTradeDesk 官方 Releases 下载与你的 Windows、macOS 或 Linux 对应的安装包。确认文件名及版本；不要将网页示例当成可安装客户端。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "获取对应系统安装包"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "安装并检查目录",
+          "body": "按安装程序指引完成安装并启动。需要调整数据和策略位置时，在账户菜单展开路径设置，选择可读写目录后保存；改变路径不自动搬迁文件。",
+          "expected": "按安装程序指引完成安装并启动。需要调整数据和策略位置时，在账户菜单展开路径设置，选择可读写目录后保存；改变路径不自动搬迁文件。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "安装并检查目录"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "登录并准备首次数据",
+          "body": "按账户章节完成登录及必要邮箱确认。进入数据管理，检查市场、版本与日期范围。首次安装会采用完整基线；数据就绪后再开始回测。",
+          "expected": "按账户章节完成登录及必要邮箱确认。进入数据管理，检查市场、版本与日期范围。首次安装会采用完整基线；数据就绪后再开始回测。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "登录并准备首次数据"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "account",
+        "data",
+        "first-backtest"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "获取对应系统安装包",
+          "meaning": "从 SimTradeDesk 官方 Releases 下载与你的 Windows、macOS 或 Linux 对应的安装包。确认文件名及版本；不要将网页示例当成可安装客户端。"
+        },
+        {
+          "name": "安装并检查目录",
+          "meaning": "按安装程序指引完成安装并启动。需要调整数据和策略位置时，在账户菜单展开路径设置，选择可读写目录后保存；改变路径不自动搬迁文件。"
+        },
+        {
+          "name": "登录并准备首次数据",
+          "meaning": "按账户章节完成登录及必要邮箱确认。进入数据管理，检查市场、版本与日期范围。首次安装会采用完整基线；数据就绪后再开始回测。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "获取对应系统安装包",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        },
+        {
+          "title": "安装并检查目录",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        },
+        {
+          "title": "登录并准备首次数据",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "group": 0,
+      "title": "认识你的工作台",
+      "intro": "先找到策略、回测设置、日志和结果的位置，再沿着一次回测的流程理解它们如何配合。",
+      "scope": "工作台分区、回测与优化入口、面板显示、账户菜单和首次使用顺序。",
+      "states": [
+        "首次进入",
+        "切换编辑模式",
+        "折叠与展开面板"
+      ],
+      "source": [
+        "App.tsx",
+        "UserDropdown.tsx"
+      ],
+      "parts": [
+        {
+          "title": "导航与账户",
+          "body": "顶部提供回测与参数优化入口，右侧可调整面板显示并打开账户、数据和设置。当前自有品牌不开放低代码与策略市场入口。",
+          "expected": "策略与编辑区域对应当前模式，账户菜单提供相关设置入口。",
+          "caution": "本手册面向自有品牌版本；其他品牌或授权配置可能隐藏部分入口。",
+          "items": [
+            "Python 代码 / 低代码",
+            "回测 / 参数优化",
+            "账户与设置"
+          ],
+          "tasks": [
+            {
+              "event": "data-open",
+              "selector": "[data-control=\"data-open\"]",
+              "label": "打开数据管理，核对覆盖日期"
+            },
+            {
+              "event": "data-close",
+              "selector": "[data-control=\"data-close\"]",
+              "label": "关闭数据管理"
+            }
+          ]
+        },
+        {
+          "title": "回测设置",
+          "body": "运行前确认日期、资金、频率和基准。设置决定本次回测研究的问题，也决定需要哪些行情数据。",
+          "expected": "顶部设置栏显示你准备使用的条件。",
+          "caution": "设置区间要落在已准备的数据覆盖范围内。",
+          "items": [
+            "日期范围",
+            "初始资金",
+            "频率 · 基准"
+          ],
+          "tasks": [
+            {
+              "event": "settings-change",
+              "selector": "[data-control=\"settings-change\"]",
+              "label": "修改一项回测设置，保持日期与资金有效"
+            }
+          ]
+        },
+        {
+          "title": "策略列表",
+          "body": "从左侧选取需要研究的策略，再检查编辑区显示的内容。代码模式与低代码模式使用各自的策略状态。",
+          "expected": "编辑区显示所选策略，策略名称保持一致。",
+          "caution": "切换前处理未保存修改，避免将旧结果与新策略混淆。",
+          "items": [
+            "双均线示例",
+            "策略名称",
+            "创建 / 选择"
+          ],
+          "tasks": [
+            {
+              "event": "strategy-select",
+              "selector": "[data-control=\"strategy-select\"]",
+              "label": "选择示例策略，检查 backtest.py"
+            }
+          ]
+        },
+        {
+          "title": "策略编辑器",
+          "body": "中间区域编辑 Python 策略。修改完成后先保存，再运行；当前自有品牌不提供低代码编辑。",
+          "expected": "保存状态更新，编辑内容与所选策略一致。",
+          "caution": "网页示例仅模拟指定参数；桌面版运行策略需要实际引擎和数据。",
+          "items": [
+            "backtest.py",
+            "保存状态",
+            "代码 / 规则"
+          ],
+          "tasks": [
+            {
+              "event": "parameter-edit",
+              "selector": "[data-control=\"parameter-edit\"]",
+              "label": "将 short_window = 5 改为 8（有效整数）"
+            }
+          ]
+        },
+        {
+          "title": "运行日志",
+          "body": "底部日志展示任务状态和诊断信息。运行失败时先查看错误内容，再检查输入与数据。",
+          "expected": "任务开始后出现进度及相应日志。",
+          "caution": "查看某次历史结果时，确认日志也属于该次运行。",
+          "items": [
+            "运行进度",
+            "INFO / WARN / ERROR",
+            "诊断信息"
+          ],
+          "tasks": [
+            {
+              "event": "log-filter",
+              "selector": "[data-control=\"log-filter\"]",
+              "label": "将日志级别切换为 ERROR"
+            }
+          ]
+        },
+        {
+          "title": "结果分析",
+          "body": "右侧查看收益、风险、图表、交易和历史记录。先确认结果所属策略、运行条件及数据区间。",
+          "expected": "结果能够与本次运行的策略和设置对应。",
+          "caution": "高收益不代表策略稳健，应同时比较回撤、成本与样本外表现。",
+          "items": [
+            "累计收益 · 回撤",
+            "净值与基准",
+            "交易 / 历史"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "打开结果详情，核对本次参数与日期"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "关闭结果详情"
+            },
+            {
+              "event": "csv-export",
+              "selector": "[data-control=\"csv-export\"]",
+              "label": "导出示例 CSV"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "first-backtest",
+        "data",
+        "code",
+        "results"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "导航与账户",
+          "meaning": "顶部用于切换工作区域、调整面板显示，并进入账户、数据与界面设置。先确认你所在的编辑模式。"
+        },
+        {
+          "name": "回测设置",
+          "meaning": "运行前确认日期、资金、频率和基准。设置决定本次回测研究的问题，也决定需要哪些行情数据。"
+        },
+        {
+          "name": "策略列表",
+          "meaning": "从左侧选取需要研究的策略，再检查编辑区显示的内容。代码模式与低代码模式使用各自的策略状态。"
+        },
+        {
+          "name": "策略编辑器",
+          "meaning": "中间区域编辑 Python 策略。修改完成后先保存，再运行；当前自有品牌不提供低代码编辑。"
+        },
+        {
+          "name": "运行日志",
+          "meaning": "底部日志展示任务状态和诊断信息。运行失败时先查看错误内容，再检查输入与数据。"
+        },
+        {
+          "name": "结果分析",
+          "meaning": "右侧查看收益、风险、图表、交易和历史记录。先确认结果所属策略、运行条件及数据区间。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "导航与账户",
+          "body": "本手册面向自有品牌版本；其他品牌或授权配置可能隐藏部分入口。"
+        },
+        {
+          "title": "回测设置",
+          "body": "设置区间要落在已准备的数据覆盖范围内。"
+        },
+        {
+          "title": "策略列表",
+          "body": "切换前处理未保存修改，避免将旧结果与新策略混淆。"
+        },
+        {
+          "title": "策略编辑器",
+          "body": "网页示例仅模拟指定参数；桌面版运行策略需要实际引擎和数据。"
+        },
+        {
+          "title": "运行日志",
+          "body": "查看某次历史结果时，确认日志也属于该次运行。"
+        },
+        {
+          "title": "结果分析",
+          "body": "高收益不代表策略稳健，应同时比较回撤、成本与样本外表现。"
+        }
+      ]
+    },
+    {
+      "id": "first-backtest",
+      "group": 0,
+      "title": "完成第一次回测",
+      "intro": "按可复现的顺序完成准备、编辑、运行、分析与对比。",
+      "scope": "按可复现的顺序完成准备、编辑、运行、分析与对比。",
+      "states": [
+        "已就绪",
+        "示例完成",
+        "示例错误"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "准备数据和策略",
+          "body": "确认数据覆盖计划区间，选择已有示例策略和 backtest.py。先阅读初始化、选股或下单规则，记录准备修改的参数，不直接使用未了解的策略。",
+          "expected": "确认数据覆盖计划区间，选择已有示例策略和 backtest.py。先阅读初始化、选股或下单规则，记录准备修改的参数，不直接使用未了解的策略。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "准备数据和策略"
+          ],
+          "tasks": [
+            {
+              "event": "data-open",
+              "selector": "[data-control=\"data-open\"]",
+              "label": "打开数据管理，核对覆盖日期"
+            },
+            {
+              "event": "data-close",
+              "selector": "[data-control=\"data-close\"]",
+              "label": "关闭数据管理"
+            },
+            {
+              "event": "strategy-select",
+              "selector": "[data-control=\"strategy-select\"]",
+              "label": "选择示例策略，检查 backtest.py"
+            }
+          ]
+        },
+        {
+          "title": "修改、保存并运行",
+          "body": "修改一项参数后保存。设置起止日期、初始资金、频率和基准；运行后检查任务开始反馈与日志。网页练习只识别示例整数均线参数，不执行 Python。",
+          "expected": "修改一项参数后保存。设置起止日期、初始资金、频率和基准；运行后检查任务开始反馈与日志。网页练习只识别示例整数均线参数，不执行 Python。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "修改、保存并运行"
+          ],
+          "tasks": [
+            {
+              "event": "parameter-edit",
+              "selector": "[data-control=\"parameter-edit\"]",
+              "label": "将 short_window = 5 改为 8（有效整数）"
+            },
+            {
+              "event": "save",
+              "selector": "[data-control=\"save\"]",
+              "label": "保存修改，确认已保存状态"
+            },
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "运行已保存的示例，观察完成日志"
+            }
+          ]
+        },
+        {
+          "title": "分析并重复实验",
+          "body": "先确认结果的策略及设置，再看收益与回撤、曲线和交易记录。只改变一项设置重新回测，对比两次记录；保持其他条件一致，避免将旧结果与新代码混淆。",
+          "expected": "先确认结果的策略及设置，再看收益与回撤、曲线和交易记录。只改变一项设置重新回测，对比两次记录；保持其他条件一致，避免将旧结果与新代码混淆。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "分析并重复实验"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "打开结果详情，核对本次参数与日期"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "关闭结果详情"
+            },
+            {
+              "event": "csv-export",
+              "selector": "[data-control=\"csv-export\"]",
+              "label": "导出示例 CSV"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "code",
+        "run-settings",
+        "results"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "准备数据和策略",
+          "meaning": "确认数据覆盖计划区间，选择已有示例策略和 backtest.py。先阅读初始化、选股或下单规则，记录准备修改的参数，不直接使用未了解的策略。"
+        },
+        {
+          "name": "修改、保存并运行",
+          "meaning": "修改一项参数后保存。设置起止日期、初始资金、频率和基准；运行后检查任务开始反馈与日志。网页练习只识别示例整数均线参数，不执行 Python。"
+        },
+        {
+          "name": "分析并重复实验",
+          "meaning": "先确认结果的策略及设置，再看收益与回撤、曲线和交易记录。只改变一项设置重新回测，对比两次记录；保持其他条件一致，避免将旧结果与新代码混淆。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "准备数据和策略",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        },
+        {
+          "title": "修改、保存并运行",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        },
+        {
+          "title": "分析并重复实验",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "group": 0,
+      "title": "准备与更新行情数据",
+      "intro": "回测前先确认市场、数据版本和覆盖日期。数据管理抽屉提供统一更新入口，并反馈下载与处理状态。",
+      "scope": "本地数据状态、远程版本、首次下载、增量更新、完整回退、取消与失败重试。",
+      "states": [
+        "无本地数据",
+        "有更新",
+        "下载中",
+        "处理中",
+        "完成",
+        "失败与重试"
+      ],
+      "source": [
+        "DataManagementDrawer.tsx"
+      ],
+      "parts": [
+        {
+          "title": "确认市场与本地状态",
+          "body": "从账户菜单进入数据管理，检查当前市场、已安装版本、导出日期和数据覆盖范围。",
+          "expected": "你知道本地是否有数据，以及它能覆盖哪些日期。",
+          "caution": "账户权限或连接问题也可能导致状态查询失败，应先区分它们与无数据。",
+          "items": [
+            "A 股 / 美股",
+            "本地版本",
+            "覆盖日期"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "检查远程更新",
+          "body": "比较远程最新版本与本地状态。统一入口会依据可用基线和增量决定更新路径。",
+          "expected": "界面显示最新版本及可用更新信息。",
+          "caution": "不需要自行选择完整或增量；首次安装及必要恢复会使用完整基线。",
+          "items": [
+            "远程最新版本",
+            "更新状态",
+            "下载大小"
+          ],
+          "tasks": [
+            {
+              "event": "data-update",
+              "selector": "[data-control=\"data-update\"]",
+              "label": "演示更新，确认进度达到 100%"
+            }
+          ]
+        },
+        {
+          "title": "观察下载与处理",
+          "body": "启动更新后观察下载进度、速度以及解压或合并状态；需要时可以取消并检查日志。",
+          "expected": "完成后本地版本与数据范围得到更新。",
+          "caution": "失败时先查看错误与重试入口，原有可用数据应保留；教学界面不会真实下载。",
+          "items": [
+            "下载进度 / 速度",
+            "解压 / 合并",
+            "取消 / 重试"
+          ],
+          "tasks": [
+            {
+              "event": "data-failure",
+              "selector": "[data-control=\"data-failure\"]",
+              "label": "查看失败状态"
+            },
+            {
+              "event": "data-retry",
+              "selector": "[data-control=\"data-retry\"]",
+              "label": "重试示例，确认恢复就绪"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "install",
+        "run-settings",
+        "support"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "更新策略",
+          "meaning": "统一入口自动选择增量或完整基线；首次安装使用完整数据。"
+        },
+        {
+          "name": "取消",
+          "meaning": "提交合并阶段可能不能取消；失败后原有可用数据保留。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "数据为空时先核对市场；查询失败时检查登录和服务连接，更新失败时保留错误信息后重试。"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "group": 1,
+      "title": "编辑 Python 策略",
+      "intro": "理解策略列表、文件编辑、参数修改与保存状态，确保运行的是你准备验证的版本。",
+      "scope": "策略选择与创建、Python 编辑、文件入口、保存、未保存修改和版本入口。",
+      "states": [
+        "已保存",
+        "未保存",
+        "切换策略",
+        "保存失败"
+      ],
+      "source": [
+        "StrategyPanel.tsx",
+        "EditorPanel.tsx",
+        "PythonEditor.tsx"
+      ],
+      "parts": [
+        {
+          "title": "选择策略与文件",
+          "body": "在策略列表中选择目标，确认文件标签和编辑区内容，区分回测入口与其他文件。",
+          "expected": "策略名和文件名清楚可见。",
+          "caution": "入口文件用途需结合策略实际代码，不能只凭文件名判断运行行为。",
+          "items": [
+            "策略列表",
+            "文件标签",
+            "backtest.py"
+          ],
+          "tasks": [
+            {
+              "event": "strategy-select",
+              "selector": "[data-control=\"strategy-select\"]",
+              "label": "选择示例策略，检查 backtest.py"
+            }
+          ]
+        },
+        {
+          "title": "修改规则与参数",
+          "body": "使用编辑器修改策略逻辑或参数，结合补全与提示检查 API 调用。",
+          "expected": "修改后出现未保存状态，代码与预期一致。",
+          "caution": "接口可迁移范围应查支持矩阵；不会因自动补全存在就保证完整兼容。",
+          "items": [
+            "Python 编辑区",
+            "API 补全",
+            "字体大小"
+          ],
+          "tasks": [
+            {
+              "event": "parameter-edit",
+              "selector": "[data-control=\"parameter-edit\"]",
+              "label": "将 short_window = 5 改为 8（有效整数）"
+            }
+          ]
+        },
+        {
+          "title": "保存再运行",
+          "body": "保存当前内容，检查状态反馈，再进入回测设置。需要保留明确研究节点时使用版本功能。 保存快捷键为 Windows/Linux 的 Ctrl+S 或 macOS 的 Cmd+S；编辑器字体为 10–24。",
+          "expected": "保存状态确认后可以核对运行条件。",
+          "caution": "保存、命名版本和生成回测结果是不同操作。",
+          "items": [
+            "保存",
+            "命名版本",
+            "运行前核对"
+          ],
+          "tasks": [
+            {
+              "event": "save",
+              "selector": "[data-control=\"save\"]",
+              "label": "保存修改，确认已保存状态"
+            },
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "运行已保存的示例，观察完成日志"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "versions",
+        "ptrade",
+        "live"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "选择策略与文件",
+          "meaning": "在策略列表中选择目标，确认文件标签和编辑区内容，区分回测入口与其他文件。"
+        },
+        {
+          "name": "修改规则与参数",
+          "meaning": "使用编辑器修改策略逻辑或参数，结合补全与提示检查 API 调用。"
+        },
+        {
+          "name": "保存再运行",
+          "meaning": "保存当前内容，检查状态反馈，再进入回测设置。需要保留明确研究节点时使用版本功能。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "保存失败时核对当前策略、活动文件、路径和错误提示。创建 live.py 还需要 Premium。"
+        }
+      ]
+    },
+    {
+      "id": "run-settings",
+      "group": 1,
+      "title": "设置一次回测",
+      "intro": "把研究问题转化为具体的运行条件：策略、日期、资金、市场规则、频率与基准。",
+      "scope": "回测条件、数据前提、市场与交易设置、运行入口、输入错误。",
+      "states": [
+        "数据未就绪",
+        "设置可用",
+        "参数无效",
+        "任务运行中"
+      ],
+      "source": [
+        "RunPanel.tsx",
+        "UserDropdown.tsx"
+      ],
+      "parts": [
+        {
+          "title": "确认策略、入口和数据",
+          "body": "确认所选策略、活动文件与所需市场数据，检查账户与引擎是否就绪。",
+          "expected": "运行条件对应当前策略，数据覆盖研究区间。",
+          "caution": "先解决无数据、权限或连接问题，再调整策略参数。",
+          "items": [
+            "策略 / 文件",
+            "市场数据",
+            "服务状态"
+          ],
+          "tasks": [
+            {
+              "event": "data-open",
+              "selector": "[data-control=\"data-open\"]",
+              "label": "打开数据管理，核对覆盖日期"
+            },
+            {
+              "event": "data-close",
+              "selector": "[data-control=\"data-close\"]",
+              "label": "关闭数据管理"
+            }
+          ]
+        },
+        {
+          "title": "设置日期、资金与比较基准",
+          "body": "选择有效日期范围和初始资金，明确频率及比较基准。市场、券商口径和交易设置需按桌面版本核对。",
+          "expected": "设置栏反映此次运行的研究条件。",
+          "caution": "网页示例中的日期映射和配置项并不等于桌面版的真实频率与执行规则。",
+          "items": [
+            "日期范围",
+            "初始资金 / 频率",
+            "基准"
+          ],
+          "tasks": [
+            {
+              "event": "settings-change",
+              "selector": "[data-control=\"settings-change\"]",
+              "label": "修改一项回测设置，保持日期与资金有效"
+            }
+          ]
+        },
+        {
+          "title": "启动与取消任务",
+          "body": "确认策略已保存后启动任务，观察开始反馈和取消入口。",
+          "expected": "任务进入运行状态，进度和日志开始更新。",
+          "caution": "取消不等于成功完成；结果可用性需以任务反馈为准。",
+          "items": [
+            "运行回测",
+            "任务状态",
+            "取消"
+          ],
+          "tasks": [
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "运行已保存的示例，观察完成日志"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "first-backtest",
+        "logs"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "初始资金",
+          "meaning": "默认 100000，最低 1000；步长 10000。"
+        },
+        {
+          "name": "日期",
+          "meaning": "默认到昨天、向前约三年；加载数据后会限制到数据范围。"
+        },
+        {
+          "name": "频率",
+          "meaning": "1d 日线、1m 分钟线，需匹配数据频率。"
+        },
+        {
+          "name": "基准",
+          "meaning": "当前 A 股仅沪深300（000300.SS）；美股 SPX.US 或 NDX.US。"
+        },
+        {
+          "name": "券商口径",
+          "meaning": "默认 auto，实际选项来自服务返回。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "日期不可选时检查数据覆盖范围；资金最低 1000；按钮不可用时核对策略选择、权限与已有任务。"
+        }
+      ]
+    },
+    {
+      "id": "logs",
+      "group": 1,
+      "title": "查看进度与运行日志",
+      "intro": "通过任务状态与日志定位问题，并区分普通信息、警告和错误。",
+      "scope": "运行进度、日志级别、错误定位、当前运行与历史日志的区别。",
+      "states": [
+        "等待运行",
+        "运行中",
+        "完成",
+        "取消",
+        "失败"
+      ],
+      "source": [
+        "LogConsole.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "观察任务进度",
+          "body": "查看任务运行状态、已用时间和进度信息，不在任务进行中混淆其他模式或历史结果。",
+          "expected": "进度与当前任务对应。",
+          "caution": "日志连接中断和引擎执行失败不是同一个原因。",
+          "items": [
+            "任务状态",
+            "进度",
+            "时间"
+          ],
+          "tasks": [
+            {
+              "event": "run",
+              "selector": "[data-control=\"run\"]",
+              "label": "运行已保存的示例，观察完成日志"
+            }
+          ]
+        },
+        {
+          "title": "定位警告与错误",
+          "body": "按日志级别浏览信息，从首个相关错误开始检查策略、参数、行情或服务连接。",
+          "expected": "能够找到与失败有关的具体信息。",
+          "caution": "不要只凭最后一条日志判断根因，应保留相关上下文。",
+          "items": [
+            "INFO / WARN",
+            "ERROR / DEBUG",
+            "上下文"
+          ],
+          "tasks": [
+            {
+              "event": "log-filter",
+              "selector": "[data-control=\"log-filter\"]",
+              "label": "将日志级别切换为 ERROR"
+            }
+          ]
+        },
+        {
+          "title": "核对历史日志",
+          "body": "打开历史结果时确认策略、日期和运行记录，再读取对应日志。",
+          "expected": "日志与选中的结果属于同一次运行。",
+          "caution": "当前编辑内容可能已经改变，历史日志不能代表尚未运行的新代码。",
+          "items": [
+            "历史记录",
+            "运行条件",
+            "对应日志"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "support",
+        "history"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "观察任务进度",
+          "meaning": "查看任务运行状态、已用时间和进度信息，不在任务进行中混淆其他模式或历史结果。"
+        },
+        {
+          "name": "定位警告与错误",
+          "meaning": "按日志级别浏览信息，从首个相关错误开始检查策略、参数、行情或服务连接。"
+        },
+        {
+          "name": "核对历史日志",
+          "meaning": "打开历史结果时确认策略、日期和运行记录，再读取对应日志。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "日志连接中断不等于任务失败。先检查任务状态，再保留第一条相关错误及上下文。"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "group": 1,
+      "title": "理解回测结果",
+      "intro": "从结果身份开始，再看收益与风险，最后通过图表和交易记录解释策略行为。",
+      "scope": "关键指标、净值与基准、回撤、交易明细、图表交互、导出。",
+      "states": [
+        "暂无结果",
+        "运行完成",
+        "查看历史",
+        "图表展开",
+        "导出"
+      ],
+      "source": [
+        "ResultPanel.tsx",
+        "TradeDetailTable.tsx",
+        "TradeKlineModal.tsx"
+      ],
+      "parts": [
+        {
+          "title": "确认结果与关键指标",
+          "body": "先核对策略、日期及运行条件，再比较累计收益、年化收益和最大回撤等指标。",
+          "expected": "你能明确说出这份结果来自哪次运行。",
+          "caution": "真实回测指标与网页合成实验的统计口径不同，应查相应定义。",
+          "items": [
+            "策略 / 日期",
+            "收益指标",
+            "风险指标"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "打开结果详情，核对本次参数与日期"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "关闭结果详情"
+            }
+          ]
+        },
+        {
+          "title": "通过图表解释过程",
+          "body": "查看净值与基准、盈亏或持仓图表，结合买卖标记定位收益和回撤形成的阶段。",
+          "expected": "能够把曲线变化与策略行为联系起来。",
+          "caution": "先看完整区间，再缩放局部，避免只挑选有利片段。",
+          "items": [
+            "净值 / 基准",
+            "买卖标记",
+            "缩放 / 联动"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "检查交易并导出",
+          "body": "查看交易日期、证券、方向、数量、成交价格与费用，再按需导出报告数据或图表。 自有品牌交易详情和结果导出需要 Premium；菜单还提供 PDF 报告。",
+          "expected": "导出的内容对应你当前查看的结果。",
+          "caution": "导出能力随版本或授权变化；不要将结果中的模拟成交视为真实交易。",
+          "items": [
+            "交易明细",
+            "CSV",
+            "图表 PNG"
+          ],
+          "tasks": [
+            {
+              "event": "csv-export",
+              "selector": "[data-control=\"csv-export\"]",
+              "label": "导出示例 CSV"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "history",
+        "ptrade"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "累计收益",
+          "meaning": "期末资产相对初始资金的变化；同时核对交易成本。"
+        },
+        {
+          "name": "年化收益",
+          "meaning": "区间收益的年化换算；短样本可能放大数值，不是预测。"
+        },
+        {
+          "name": "最大回撤",
+          "meaning": "从此前资产高点到随后低点的最大跌幅。"
+        },
+        {
+          "name": "风险指标",
+          "meaning": "夏普、索提诺、卡玛分别考虑波动、下行风险和回撤；零分母和小样本需谨慎。"
+        },
+        {
+          "name": "基准指标",
+          "meaning": "Alpha、Beta、超额收益依赖基准和区间，应先确认比较对象。"
+        },
+        {
+          "name": "导出",
+          "meaning": "实际菜单提供指标 CSV、交易 CSV、图表 PNG 和 PDF；自有品牌需要 Premium。"
+        },
+        {
+          "name": "胜率与胜负统计",
+          "meaning": "按桌面引擎的统计定义阅读，不能把网页合成样本的正收益区间占比当作真实交易胜率。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "无结果时先确认任务完成和当前记录；无交易时检查策略条件及数据。详细分析和导出需要 Premium。"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "group": 2,
+      "title": "回测历史与结果对比",
+      "intro": "找回研究过程，比较不同运行条件，并理解历史结果与当前编辑代码的关系。",
+      "scope": "历史列表与搜索、结果详情、日志、曲线和指标比较、代码对比与还原。",
+      "states": [
+        "历史列表",
+        "选择详情",
+        "多选比较",
+        "无记录",
+        "还原确认"
+      ],
+      "source": [
+        "ResultPanel.tsx",
+        "ComparePanel.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "找到目标运行",
+          "body": "根据策略、模式及可用搜索条件寻找历史记录，查看对应设置和日志。",
+          "expected": "结果详情准确对应所选运行记录。",
+          "caution": "代码与低代码历史存在模式边界，先确认过滤条件。",
+          "items": [
+            "历史列表",
+            "搜索 / 策略范围",
+            "详情 / 日志"
+          ],
+          "tasks": [
+            {
+              "event": "result-review",
+              "selector": "[data-control=\"result-review\"]",
+              "label": "打开结果详情，核对本次参数与日期"
+            },
+            {
+              "event": "result-close",
+              "selector": "[data-control=\"result-close\"]",
+              "label": "关闭结果详情"
+            }
+          ]
+        },
+        {
+          "title": "比较结果",
+          "body": "选取可比较的运行记录，对比时间轴对齐的净值和关键指标。",
+          "expected": "你能解释差异来自参数、区间还是其他设置。",
+          "caution": "条件不同的结果不宜仅凭最终收益排名。",
+          "items": [
+            "净值叠加",
+            "指标对比",
+            "运行条件"
+          ],
+          "tasks": [
+            {
+              "event": "compare-select",
+              "selector": "[data-control=\"compare-select\"]",
+              "label": "勾选 2–5 条示例记录"
+            },
+            {
+              "event": "compare",
+              "selector": "[data-control=\"compare\"]",
+              "label": "对比所选结果，观察多条净值曲线"
+            }
+          ]
+        },
+        {
+          "title": "检查代码差异与还原",
+          "body": "对照历史研究节点与当前代码，必要时按确认流程还原。",
+          "expected": "还原目标和影响清楚可见。",
+          "caution": "还原会影响当前工作内容，应先处理未保存修改。",
+          "items": [
+            "代码差异",
+            "历史版本",
+            "确认还原"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "results",
+        "versions"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "对比数量",
+          "meaning": "选择 2–5 次运行，先核对日期、资金和费用。"
+        },
+        {
+          "name": "权限",
+          "meaning": "Basic 可看列表；自有品牌详情、交易和对比需要 Premium。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "记录缺失时检查策略范围、搜索、分页和模式。对比选择 2–5 条；还原前保护当前修改。"
+        }
+      ]
+    },
+    {
+      "id": "optimization",
+      "group": 2,
+      "title": "参数优化与样本外验证",
+      "intro": "将参数搜索与样本外验证分开，理解试验结果、修剪状态和稳健性，而不是只追求最高收益。",
+      "scope": "优化入口、优化期与留存期、资金、搜索配置、试验结果、取消和失败。",
+      "states": [
+        "待配置",
+        "优化中",
+        "已完成",
+        "已修剪",
+        "取消",
+        "失败"
+      ],
+      "source": [
+        "OptimizerRunPanel.tsx",
+        "OptimizerPanel.tsx",
+        "OptimizerResultPanel.tsx"
+      ],
+      "parts": [
+        {
+          "title": "准备优化配置",
+          "body": "在支持优化的代码模式中确认策略及搜索配置，检查数据和授权前提。",
+          "expected": "优化任务对应当前策略和参数配置。",
+          "caution": "优化入口可能受版本和授权控制；低代码模式的入口与代码模式不同。",
+          "items": [
+            "策略",
+            "搜索配置",
+            "数据 / 授权"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "分开优化期与留存期",
+          "body": "设置用于搜索的区间和用于样本外评估的留存区间，并检查数据覆盖。",
+          "expected": "两个区间用途明确，运行条件有效。",
+          "caution": "不要反复依据留存集结果调参后仍把它当成独立样本外验证。",
+          "items": [
+            "优化期",
+            "留存期",
+            "初始资金"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "分析试验与稳健性",
+          "body": "阅读完成和修剪试验、最佳参数及验证结果，再检查不同场景的表现。",
+          "expected": "能够解释候选参数及其验证依据。",
+          "caution": "最佳参数不是未来收益保证；教学界面不执行 Optuna 搜索。",
+          "items": [
+            "试验列表",
+            "参数 / 指标",
+            "样本外评估"
+          ],
+          "tasks": [
+            {
+              "event": "compare-select",
+              "selector": "[data-control=\"compare-select\"]",
+              "label": "勾选 2–5 条示例记录"
+            },
+            {
+              "event": "compare",
+              "selector": "[data-control=\"compare\"]",
+              "label": "对比所选结果，观察多条净值曲线"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "results",
+        "permissions"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "优化与留存区间",
+          "meaning": "数据范围加载后默认最后约一年留作样本外；需要再次核对。"
+        },
+        {
+          "name": "优化器脚本",
+          "meaning": "optimizer.py 独立编辑、保存和版本追踪，不是普通回测入口。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "先确认 Premium、数据和 optimizer.py 已保存。留存区间独立于优化；试验被修剪不等于整个任务失败。"
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "group": 2,
+      "title": "策略版本与差异",
+      "intro": "区分自动保存快照和命名版本，让每一次重要研究修改都可以追溯。",
+      "scope": "版本列表、自动快照、命名版本、差异比较、还原与删除确认。",
+      "states": [
+        "自动快照",
+        "命名版本",
+        "查看差异",
+        "还原确认",
+        "删除确认"
+      ],
+      "source": [
+        "VersionPanel.tsx",
+        "EditorPanel.tsx"
+      ],
+      "parts": [
+        {
+          "title": "识别版本记录",
+          "body": "从策略编辑相关入口查看自动快照与命名版本，确认策略和记录时间。",
+          "expected": "你知道每条记录的类型与所属策略。",
+          "caution": "版本历史记录代码变化，回测历史记录运行结果，两者用途不同。",
+          "items": [
+            "自动快照",
+            "命名版本",
+            "时间"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "比较差异",
+          "body": "选择版本并打开差异视图，检查规则或参数改动。",
+          "expected": "变化位置及对比对象明确。",
+          "caution": "只看到代码相同不代表数据和回测条件也相同。",
+          "items": [
+            "版本选择",
+            "差异视图",
+            "变更内容"
+          ],
+          "tasks": [
+            {
+              "event": "version-diff",
+              "selector": "[data-control=\"version-diff\"]",
+              "label": "打开代码差异"
+            },
+            {
+              "event": "dialog-close",
+              "selector": "[data-control=\"dialog-close\"]",
+              "label": "关闭对话框"
+            }
+          ]
+        },
+        {
+          "title": "还原或管理记录",
+          "body": "确认目标后还原；删除前确认是否需要保留该研究节点。",
+          "expected": "操作反馈明确，编辑内容符合所选版本。",
+          "caution": "实际还原和删除在桌面软件完成，教学界面不会改动本地文件。",
+          "items": [
+            "还原",
+            "确认提示",
+            "删除"
+          ],
+          "tasks": [
+            {
+              "event": "version-restore",
+              "selector": "[data-control=\"version-restore\"]",
+              "label": "打开还原确认框"
+            },
+            {
+              "event": "restore-confirm",
+              "selector": "[data-control=\"restore-confirm\"]",
+              "label": "确认还原，检查编辑器内容"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "code",
+        "history"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "识别版本记录",
+          "meaning": "从策略编辑相关入口查看自动快照与命名版本，确认策略和记录时间。"
+        },
+        {
+          "name": "比较差异",
+          "meaning": "选择版本并打开差异视图，检查规则或参数改动。"
+        },
+        {
+          "name": "还原或管理记录",
+          "meaning": "确认目标后还原；删除前确认是否需要保留该研究节点。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "命名版本需要非空说明。还原可能覆盖当前编辑，删除前核对目标；版本历史不等于回测历史。"
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "group": 2,
+      "title": "使用内置终端",
+      "intro": "了解终端所在位置和它与日志面板的区别，在实际桌面环境中执行所需命令。",
+      "scope": "终端入口、平台 Shell、命令输入、输出与错误。",
+      "states": [
+        "已打开",
+        "正在执行",
+        "命令失败",
+        "面板隐藏"
+      ],
+      "source": [
+        "TerminalPanel.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "找到终端",
+          "body": "确认终端面板可见，辨认当前平台的 Shell 与提示符。",
+          "expected": "你能区分命令输入区和回测日志区。",
+          "caution": "终端入口受品牌、版本和授权配置影响。",
+          "items": [
+            "终端面板",
+            "Shell",
+            "提示符"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "理解输入与输出",
+          "body": "在桌面版中输入所需命令，观察执行输出，错误时检查命令与环境。",
+          "expected": "命令输出出现在终端中。",
+          "caution": "网页手册不执行系统命令；操作说明需注明具体平台。",
+          "items": [
+            "命令输入",
+            "输出",
+            "错误"
+          ],
+          "tasks": [
+            {
+              "event": "terminal-command",
+              "selector": "[data-control=\"terminal-command\"]",
+              "label": "输入 help 或 version，然后按 Enter"
+            }
+          ]
+        },
+        {
+          "title": "返回研究流程",
+          "body": "完成环境检查后回到策略编辑和回测，不把终端输出当成回测结果。",
+          "expected": "研究流程与任务状态仍可明确对应。",
+          "caution": "先核对命令用途和当前目录，不执行不了解的修改命令。",
+          "items": [
+            "环境检查",
+            "策略编辑",
+            "回测日志"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "support"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "找到终端",
+          "meaning": "确认终端面板可见，辨认当前平台的 Shell 与提示符。"
+        },
+        {
+          "name": "理解输入与输出",
+          "meaning": "在桌面版中输入所需命令，观察执行输出，错误时检查命令与环境。"
+        },
+        {
+          "name": "返回研究流程",
+          "meaning": "完成环境检查后回到策略编辑和回测，不把终端输出当成回测结果。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "没有入口时先检查 Premium 与品牌模块。命令错误时核对 Shell 和目录；网页仅演示 help 与 version。"
+        }
+      ]
+    },
+    {
+      "id": "ptrade",
+      "group": 2,
+      "title": "PTrade 兼容与策略迁移",
+      "intro": "先核对 API 与行为差异，再用匹配的数据和交易规则验证迁移后的策略。",
+      "scope": "先核对 API 与行为差异，再用匹配的数据和交易规则验证迁移后的策略。",
+      "states": [
+        "已就绪",
+        "示例完成",
+        "示例错误"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "核对支持矩阵",
+          "body": "SimTradeLab 本地实现经过测试的一部分 PTrade 回测 API。支持矩阵区分 full、partial、pending 和 unsupported；函数存在或编辑器能补全，不表示全部行为完整兼容。",
+          "expected": "SimTradeLab 本地实现经过测试的一部分 PTrade 回测 API。支持矩阵区分 full、partial、pending 和 unsupported；函数存在或编辑器能补全，不表示全部行为完整兼容。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "核对支持矩阵"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "检查生命周期和执行口径",
+          "body": "检查初始化、盘前、逐周期、盘后及响应回调的 API 使用时机。当前本地回测采用同步即时成交，不完整复现异步未成交订单；撤单与未成交订单查询不能按真实券商挂单行为理解。",
+          "expected": "检查初始化、盘前、逐周期、盘后及响应回调的 API 使用时机。当前本地回测采用同步即时成交，不完整复现异步未成交订单；撤单与未成交订单查询不能按真实券商挂单行为理解。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "检查生命周期和执行口径"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "分步验证迁移结果",
+          "body": "先运行最小策略，再逐步加入行情、交易和外部依赖。使用相同区间、证券、复权与成本口径核对交易记录。两融和期货等不支持项需要重新设计；不要宣称任意策略零修改迁移。",
+          "expected": "先运行最小策略，再逐步加入行情、交易和外部依赖。使用相同区间、证券、复权与成本口径核对交易记录。两融和期货等不支持项需要重新设计；不要宣称任意策略零修改迁移。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "分步验证迁移结果"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "code",
+        "live"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "核对支持矩阵",
+          "meaning": "SimTradeLab 本地实现经过测试的一部分 PTrade 回测 API。支持矩阵区分 full、partial、pending 和 unsupported；函数存在或编辑器能补全，不表示全部行为完整兼容。"
+        },
+        {
+          "name": "检查生命周期和执行口径",
+          "meaning": "检查初始化、盘前、逐周期、盘后及响应回调的 API 使用时机。当前本地回测采用同步即时成交，不完整复现异步未成交订单；撤单与未成交订单查询不能按真实券商挂单行为理解。"
+        },
+        {
+          "name": "分步验证迁移结果",
+          "meaning": "先运行最小策略，再逐步加入行情、交易和外部依赖。使用相同区间、证券、复权与成本口径核对交易记录。两融和期货等不支持项需要重新设计；不要宣称任意策略零修改迁移。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "核对支持矩阵",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        },
+        {
+          "title": "检查生命周期和执行口径",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        },
+        {
+          "title": "分步验证迁移结果",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "group": 2,
+      "title": "live.py 与执行边界",
+      "intro": "明确文件编辑、创建、运行以及真实券商执行之间的差别。",
+      "scope": "明确文件编辑、创建、运行以及真实券商执行之间的差别。",
+      "states": [
+        "已就绪",
+        "示例完成",
+        "示例错误"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "创建与编辑 live.py",
+          "body": "已有 live.py 可按本地编辑规则编辑。创建不存在的 live.py，包括通过保存或还原生成文件，要求 Premium；编辑器的加号入口会进行权限检查。",
+          "expected": "已有 live.py 可按本地编辑规则编辑。创建不存在的 live.py，包括通过保存或还原生成文件，要求 Premium；编辑器的加号入口会进行权限检查。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "创建与编辑 live.py"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "确认活动入口与权限",
+          "body": "运行前确认编辑器及运行栏的活动文件。执行 live.py 或导出 PTrade 实盘策略要求 Premium；创建成功不表示运行权限已授予，也不表示已连接券商。",
+          "expected": "运行前确认编辑器及运行栏的活动文件。执行 live.py 或导出 PTrade 实盘策略要求 Premium；创建成功不表示运行权限已授予，也不表示已连接券商。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "确认活动入口与权限"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "独立验证目标环境",
+          "body": "根据实际目标平台核对 API、账户、数据和执行规则，先进行可控验证。网页手册不会连接券商、下单或执行 Python，本地模拟回测也不等于真实成交。",
+          "expected": "根据实际目标平台核对 API、账户、数据和执行规则，先进行可控验证。网页手册不会连接券商、下单或执行 Python，本地模拟回测也不等于真实成交。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "独立验证目标环境"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "ptrade"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "创建与编辑 live.py",
+          "meaning": "已有 live.py 可按本地编辑规则编辑。创建不存在的 live.py，包括通过保存或还原生成文件，要求 Premium；编辑器的加号入口会进行权限检查。"
+        },
+        {
+          "name": "确认活动入口与权限",
+          "meaning": "运行前确认编辑器及运行栏的活动文件。执行 live.py 或导出 PTrade 实盘策略要求 Premium；创建成功不表示运行权限已授予，也不表示已连接券商。"
+        },
+        {
+          "name": "独立验证目标环境",
+          "meaning": "根据实际目标平台核对 API、账户、数据和执行规则，先进行可控验证。网页手册不会连接券商、下单或执行 Python，本地模拟回测也不等于真实成交。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "创建与编辑 live.py",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        },
+        {
+          "title": "确认活动入口与权限",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        },
+        {
+          "title": "独立验证目标环境",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "group": 3,
+      "title": "账户、授权与设备",
+      "intro": "确认当前登录身份和权益状态，了解账户操作及设备问题应该在哪里处理。",
+      "scope": "自有品牌登录、订阅状态、设备限制、账户操作、权益异常。",
+      "states": [
+        "未登录",
+        "已登录",
+        "权益加载中",
+        "授权过期",
+        "设备限制"
+      ],
+      "source": [
+        "AuthModal.tsx",
+        "UserDropdown.tsx",
+        "UpgradeModal.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "登录并确认身份",
+          "body": "按自有品牌的实际登录入口完成登录，检查账户显示。",
+          "expected": "软件能够识别当前账户。",
+          "caution": "不同品牌的认证后端与流程可能不同，本章不混用客户品牌登录说明。",
+          "items": [
+            "登录入口",
+            "账户信息",
+            "登录反馈"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "检查授权与设备状态",
+          "body": "查看订阅或授权状态，遇到权益或设备限制时按提示定位。",
+          "expected": "可用功能与实际权益一致。",
+          "caution": "具体价格、试用期和设备数量以实际产品信息为准，不在教学界面中写死。",
+          "items": [
+            "授权状态",
+            "设备状态",
+            "过期提示"
+          ],
+          "tasks": [
+            {
+              "event": "account-state",
+              "selector": "[data-control=\"account-state\"]",
+              "label": "切换一个账户状态示例，阅读反馈"
+            }
+          ]
+        },
+        {
+          "title": "管理账户与售后",
+          "body": "通过账户菜单进入可用的安全、升级或退出操作，保留问题描述供支持处理。",
+          "expected": "身份和权益变化得到正确反馈。",
+          "caution": "教学演示不会发起真实登录、扣款或修改账户资料。",
+          "items": [
+            "账户菜单",
+            "授权处理",
+            "退出登录"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "install",
+        "permissions",
+        "support"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "密码",
+          "meaning": "当前表单至少 6 个字符；不要在教学界面输入真实密码。"
+        },
+        {
+          "name": "服务协议",
+          "meaning": "登录或注册前阅读并同意显示的服务协议与隐私政策。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "登录失败时区分密码错误、邮箱未确认、网络和频率限制。设备或验证异常不应直接判断为订阅过期。"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "group": 3,
+      "title": "主题、语言与路径设置",
+      "intro": "在保持研究内容清晰的同时调整显示与本地目录，理解设置变化的影响。",
+      "scope": "浅色、深色和系统主题，语言，字体大小，市场与交易设置，数据与策略路径。",
+      "states": [
+        "系统主题",
+        "语言切换",
+        "字体调整",
+        "路径修改",
+        "保存反馈"
+      ],
+      "source": [
+        "UserDropdown.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "调整显示与语言",
+          "body": "打开账户设置，选择主题、语言和字体大小。",
+          "expected": "界面显示变化，当前研究内容保持可识别。",
+          "caution": "代码标识符和用户自定义名称不应被自动翻译。",
+          "items": [
+            "浅色 / 深色 / 系统",
+            "中文 / English / Deutsch",
+            "字体大小"
+          ],
+          "tasks": [
+            {
+              "event": "theme-change",
+              "selector": "[data-control=\"theme-change\"]",
+              "label": "切换主题，观察手册与教学界面同步"
+            }
+          ]
+        },
+        {
+          "title": "核对交易设置",
+          "body": "根据目标市场检查市场与交易设置，再回到回测条件确认。",
+          "expected": "市场规则与研究对象一致。",
+          "caution": "配置行为以实际桌面版为准，网页示例不完整实现市场规则。",
+          "items": [
+            "市场",
+            "T+1 等设置",
+            "运行条件"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "管理本地路径",
+          "body": "查看数据目录与策略目录，修改时确认目标位置有效并保存。",
+          "expected": "保存反馈明确，目录用途清楚。",
+          "caution": "目录变更不等于旧文件已搬迁，应按实际软件行为核对。",
+          "items": [
+            "数据目录",
+            "策略目录",
+            "保存"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "data",
+        "run-settings"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "字体",
+          "meaning": "全局 12–24；编辑器独立，范围 10–24。"
+        },
+        {
+          "name": "市场与 T+1",
+          "meaning": "切换 CN 默认开启，US 默认关闭；运行前再次核对。"
+        },
+        {
+          "name": "目录",
+          "meaning": "数据和策略目录分别保存；变更路径不搬迁文件。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "路径保存失败时检查目录有效性和权限。切换市场后重新检查 T+1、数据和基准；编辑器字体独立于全局字体。"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "group": 3,
+      "title": "更新与问题排查",
+      "intro": "从具体症状出发检查版本、数据、输入、连接和账户，再整理可复现的问题信息。",
+      "scope": "检查更新、更新提示、诊断入口、无数据、运行失败、授权与设备问题。",
+      "states": [
+        "无更新",
+        "有更新",
+        "下载失败",
+        "诊断确认",
+        "问题定位"
+      ],
+      "source": [
+        "UpdatePromptModal.tsx",
+        "DiagnosticReportModal.tsx",
+        "UserDropdown.tsx"
+      ],
+      "parts": [
+        {
+          "title": "检查应用版本与更新",
+          "body": "从系统相关入口检查更新，阅读新版本提示并按实际流程更新。",
+          "expected": "当前版本和更新状态可确认。",
+          "caution": "应用更新与行情更新是不同流程；教学界面不会下载安装包。",
+          "items": [
+            "当前版本",
+            "检查更新",
+            "更新提示"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "按症状逐项排查",
+          "body": "先明确问题是无数据、保存失败、任务失败、日志中断还是授权限制，再检查相应章节。",
+          "expected": "你能缩小问题范围并找到下一步检查位置。",
+          "caution": "避免用一套通用命令处理所有问题，先保留错误信息。",
+          "items": [
+            "错误信息",
+            "数据 / 服务",
+            "账户 / 输入"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "整理诊断与反馈",
+          "body": "记录版本、操作步骤、预期与实际结果，按软件提示查看诊断内容后提交反馈。",
+          "expected": "支持人员可以理解并复现问题。",
+          "caution": "涉及诊断上传时应先确认内容与用途，不在教学演示中上传信息。",
+          "items": [
+            "版本与步骤",
+            "相关日志",
+            "诊断入口"
+          ],
+          "tasks": [
+            {
+              "event": "diagnostic-preview",
+              "selector": "[data-control=\"diagnostic-preview\"]",
+              "label": "填写问题描述并生成本地预览"
+            },
+            {
+              "event": "dialog-close",
+              "selector": "[data-control=\"dialog-close\"]",
+              "label": "关闭对话框"
+            }
+          ]
+        }
+      ],
+      "related": [
+        "data",
+        "account",
+        "permissions"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "诊断描述",
+          "meaning": "最多 500 字符；包含版本、复现步骤、预期与实际结果。"
+        },
+        {
+          "name": "支持渠道",
+          "meaning": "邮箱 kayou@duck.com；微信 _kayou；QQ 3185289532。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "操作未完成时检查什么？",
+          "body": "区分应用更新与数据更新。反馈时提供版本、复现步骤和相关错误；诊断描述最多 500 字符。"
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "group": 3,
+      "title": "版本、订阅与功能权限",
+      "intro": "区分品牌模块、订阅等级、账户状态和设备验证，理解为什么入口可能隐藏或不可用。",
+      "scope": "区分品牌模块、订阅等级、账户状态和设备验证，理解为什么入口可能隐藏或不可用。",
+      "states": [
+        "已就绪",
+        "示例完成",
+        "示例错误"
+      ],
+      "source": [],
+      "parts": [
+        {
+          "title": "Basic 与 Premium",
+          "body": "自有品牌 Basic 可使用策略编辑、回测和历史列表。Premium 才可使用受保护的历史详情、对比、交易明细、结果导出、优化器和终端；美股还取决于模块和功能策略。",
+          "expected": "自有品牌 Basic 可使用策略编辑、回测和历史列表。Premium 才可使用受保护的历史详情、对比、交易明细、结果导出、优化器和终端；美股还取决于模块和功能策略。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "Basic 与 Premium"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "模块关闭与权限不足",
+          "body": "当前自有品牌的低代码、策略市场和多策略模块关闭，订阅升级不会开启这些入口。服务端功能策略和品牌配置共同决定可用能力；不能仅凭菜单或订阅名称判断。",
+          "expected": "当前自有品牌的低代码、策略市场和多策略模块关闭，订阅升级不会开启这些入口。服务端功能策略和品牌配置共同决定可用能力；不能仅凭菜单或订阅名称判断。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "模块关闭与权限不足"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "过期、设备与验证异常",
+          "body": "过期自有品牌用户可编辑已有本地策略，但不能执行策略或访问受保护的数据和历史接口。设备未注册、账户被封禁或已退款也可能限制访问。验证失败应视为暂不可用，不能自行断定已过期。",
+          "expected": "过期自有品牌用户可编辑已有本地策略，但不能执行策略或访问受保护的数据和历史接口。设备未注册、账户被封禁或已退款也可能限制访问。验证失败应视为暂不可用，不能自行断定已过期。",
+          "caution": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。",
+          "items": [
+            "过期、设备与验证异常"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "account",
+        "lowcode",
+        "market"
+      ],
+      "availability": "available",
+      "fields": [
+        {
+          "name": "Basic 与 Premium",
+          "meaning": "自有品牌 Basic 可使用策略编辑、回测和历史列表。Premium 才可使用受保护的历史详情、对比、交易明细、结果导出、优化器和终端；美股还取决于模块和功能策略。"
+        },
+        {
+          "name": "模块关闭与权限不足",
+          "meaning": "当前自有品牌的低代码、策略市场和多策略模块关闭，订阅升级不会开启这些入口。服务端功能策略和品牌配置共同决定可用能力；不能仅凭菜单或订阅名称判断。"
+        },
+        {
+          "name": "过期、设备与验证异常",
+          "meaning": "过期自有品牌用户可编辑已有本地策略，但不能执行策略或访问受保护的数据和历史接口。设备未注册、账户被封禁或已退款也可能限制访问。验证失败应视为暂不可用，不能自行断定已过期。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "Basic 与 Premium",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        },
+        {
+          "title": "模块关闭与权限不足",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        },
+        {
+          "title": "过期、设备与验证异常",
+          "body": "本页操作只影响示例状态。实际下载、登录、Python 和系统命令在桌面软件中完成。"
+        }
+      ]
+    },
+    {
+      "id": "lowcode",
+      "group": 4,
+      "title": "低代码：功能与操作说明",
+      "intro": "用可视化规则组织选股、交易与风控研究。本章按配置区域说明用途、保存与验证流程；当前自有品牌未开放此模块。",
+      "scope": "版本与数据前提、股票池、排除、技术和财务筛选、排序、仓位、交易规则、调仓与空仓期、风控、保存、重置、导入导出及回测排查。",
+      "states": [
+        "模块未开放",
+        "配置与字段核对",
+        "已保存",
+        "导入需复查",
+        "回测验证"
+      ],
+      "source": [
+        "App.tsx",
+        "lowcode/LowCodeEditor.tsx"
+      ],
+      "parts": [
+        {
+          "title": "了解低代码用途与版本前提",
+          "body": "低代码将选股、筛选、排序、仓位、交易安排和风控组织为可视化配置，适合把规则明确的研究思路转成可检查的策略。当前 SimTradeDesk 自有品牌关闭此模块，升级 Premium 不会开启入口。以下内容介绍已开放模块的版本：先确认版本与数据就绪，再逐组配置、命名保存，最后用回测和日志验证规则。",
+          "expected": "能够区分“功能介绍”和当前版本实际可用能力。",
+          "caution": "本章是阅读与核对说明，网页不执行低代码选股，也不会生成真实回测结果。",
+          "items": [
+            "选股与排除 → 筛选与排序 → 仓位与交易安排 → 风控 → 保存与验证",
+            "自有品牌当前未开放；订阅等级与模块开关分别核对"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "确定股票池与排除规则",
+          "body": "在选股区域选择实际可用的指数股票池，或填写自定义证券代码；先确认市场、证券代码格式和本地数据覆盖。排除区域提供市场、ST、停牌、退市、名称包含或排除，以及上市天数条件。指数选项依赖实际可用数据，导入后原指数不可用时要重新核对，不能把显示为空当成筛选后没有股票。",
+          "expected": "明确候选股票来自哪里，以及哪些证券在筛选前被排除。",
+          "caution": "排除过多或数据缺失都可能减少候选数量；先分别检查股票池、排除条件和数据状态。",
+          "items": [
+            "指数股票池与自定义股票",
+            "市场、ST、停牌、退市排除",
+            "名称包含 / 排除与上市天数"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "逐项配置技术与财务筛选",
+          "body": "筛选区域包含价格、成交量、换手率、量比、MACD、KDJ 与财务指标条件。每条规则都要核对字段、比较方向、阈值，以及需要时的周期天数；数值单位以字段提示为准，不能把百分数、成交量和价格混用。可选指标来自当前字段目录，目录加载失败或导入字段不再支持时，应先恢复目录并检查配置。",
+          "expected": "每条筛选规则都能用一句明确的条件描述，并能解释阈值单位。",
+          "caution": "先使用少量条件建立基线，再逐条增加；不要通过不断堆叠条件只追求某段历史的高收益。",
+          "items": [
+            "价格 / 成交量 / 换手率 / 量比",
+            "MACD / KDJ / 财务指标",
+            "字段、方向、周期与阈值单位"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "设置排序、选取数量与仓位",
+          "body": "排序决定候选证券的优先级，需要同时检查排序字段与升序或降序，例如市值从小到大与从大到小是不同的研究假设。仓位区域提供按金额或固定数量的模式，以及每股金额、固定数量和最大持仓数等对应参数；只使用当前模式相关的字段。将计划持仓与初始资金、单股及总仓位上限一起核对，候选不足或资金不足时不能假定一定买满。",
+          "expected": "能够说明如何从候选列表确定优先级，以及计划持有多少证券。",
+          "caution": "仓位模式、初始资金与风控上限应相互一致；最大持仓数不是最低持仓保证。",
+          "items": [
+            "排序字段与升序 / 降序",
+            "按金额 / 固定数量",
+            "每股金额与最大持仓数"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "检查交易规则、调仓与空仓期",
+          "body": "交易安排提供每日、每周、每月和每隔若干日调仓，并按所选频率填写对应日期或间隔；空仓期用于指定不持仓的日历区间。交易规则还包含开盘涨停不卖出等选项。自动逆回购与自动打新属于实盘侧配置，不能据此认为本地回测已经模拟这些收益；需要按目标平台、账户和导出说明单独验证。",
+          "expected": "明确何时调整持仓、何时空仓，以及哪些选项只适用于目标实盘环境。",
+          "caution": "空仓期与回测日期重叠可能产生长时间无交易；先核对日历设置再判断策略失效。",
+          "items": [
+            "调仓频率、日期或间隔",
+            "空仓日历区间",
+            "开盘涨停不卖出；实盘专用选项"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "配置仓位上限与个股风控",
+          "body": "风控区域包含单股仓位上限、总仓位上限，以及带参数的个股风险规则。先确认规则名称、参数单位和触发条件，再检查与仓位模式、最大持仓数和调仓频率是否冲突。未填写的上限不要自行解释成零仓位；以当前界面和规则说明为准。风险规则需要结合交易记录验证，不能仅凭勾选项判断实际成交效果。",
+          "expected": "能够解释每个上限或规则约束什么，并在结果中核查对应交易。",
+          "caution": "止损或仓位上限不是损失保证；跳空、停牌、涨跌停和成交口径仍会影响结果。",
+          "items": [
+            "单股仓位上限",
+            "总仓位上限",
+            "个股风险规则与参数"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "命名、保存、重置及导入导出",
+          "body": "编辑器底部集中提供策略名称、保存、重置、运行回测、导入配置和导出策略。名称用于识别研究记录；保存保留当前配置，重置恢复默认配置，操作前应保留需要的研究节点。导入配置后逐组检查股票池、字段和参数，尤其是版本变化导致的不可用项。配置导入用于恢复可视化规则，策略导出用于交付代码，两者不能当作相同文件或相同用途。",
+          "expected": "保存后的策略可识别；导入后配置经过核对；导出文件按目标用途保管。",
+          "caution": "按导出提示确认文件类型与目标平台；网页手册不模拟真实导入、导出或桌面文件保存成功。",
+          "items": [
+            "策略名称与保存",
+            "重置前保留配置",
+            "导入配置与导出代码分别核对"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "用最小基线验证，再逐步增加规则",
+          "body": "在已开放模块的版本中，先选一个数据完整的股票池，保留少量筛选条件，明确排序、仓位及调仓规则，命名保存后运行首次回测。运行前核对日期、资金和基准；运行后检查日志、是否有候选和交易、收益与回撤。第二次只改变一项条件，保存并保持其他设置一致，用历史记录比较变化。零交易时依次检查股票池、排除、阈值、空仓期、资金和数据。",
+          "expected": "能把结果变化关联到一个明确的配置改动，并识别零交易的常见原因。",
+          "caution": "教学流程不构成推荐参数；历史对比、交易详情与导出还要核对实际版本和授权。",
+          "items": [
+            "先建立最小配置基线",
+            "运行前核对日期、资金与基准",
+            "一次只改一项，检查日志与交易"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "data",
+        "run-settings",
+        "logs",
+        "results",
+        "history",
+        "code"
+      ],
+      "availability": "disabled",
+      "fields": [
+        {
+          "name": "股票池",
+          "meaning": "选择可用指数或自定义证券；核对市场与历史数据覆盖。"
+        },
+        {
+          "name": "排除规则",
+          "meaning": "分别核对市场、ST、停牌、退市、名称与上市天数条件，避免误排除。"
+        },
+        {
+          "name": "技术与财务筛选",
+          "meaning": "核对指标、比较方向、周期与阈值单位；以当前可用字段为准。"
+        },
+        {
+          "name": "排序",
+          "meaning": "字段与升降序共同决定候选优先级，不等同于实际成交顺序。"
+        },
+        {
+          "name": "仓位模式与数量",
+          "meaning": "按金额与固定数量使用不同参数；结合初始资金核对每股金额和最大持仓数。"
+        },
+        {
+          "name": "交易规则",
+          "meaning": "核对开盘涨停不卖出等选项；自动逆回购、自动打新为实盘侧配置。"
+        },
+        {
+          "name": "调仓与空仓期",
+          "meaning": "频率对应日期或间隔；空仓区间需与回测日期一起核对。"
+        },
+        {
+          "name": "仓位上限与风险规则",
+          "meaning": "核对单股、总仓位约束和个股规则参数；通过交易记录检查效果。"
+        },
+        {
+          "name": "名称与保存",
+          "meaning": "用可识别名称保留当前配置，便于区分不同研究记录。"
+        },
+        {
+          "name": "重置",
+          "meaning": "恢复默认配置；需要保留当前研究时先保存或备份。"
+        },
+        {
+          "name": "导入配置",
+          "meaning": "恢复可视化配置后逐组检查不可用指数、字段及参数。"
+        },
+        {
+          "name": "导出策略与运行回测",
+          "meaning": "导出代码需核对目标平台；回测需核对日期、资金、基准、日志及结果归属。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "为什么没有低代码入口？",
+          "body": "当前自有品牌关闭模块，升级 Premium 不会打开。先核对品牌与版本，不要按其他版本截图寻找入口。"
+        },
+        {
+          "title": "指数或字段为空、导入后选项变化",
+          "body": "检查数据是否就绪、指数是否可用、字段目录是否加载；版本变化后逐组复查，不要直接把空选项当成零候选。"
+        },
+        {
+          "title": "为什么回测没有交易？",
+          "body": "依次检查股票池、排除项、筛选阈值、空仓期、调仓日期、资金与数据；先用少量条件建立可解释基线。"
+        },
+        {
+          "title": "导入配置与导出策略可以互换吗？",
+          "body": "不可以默认互换：一个恢复可视化规则，一个交付代码。按当前导入提示和导出目标确认格式。"
+        },
+        {
+          "title": "重置后如何找回研究配置？",
+          "body": "先检查是否已有保存记录或配置备份；重置前保留需要的节点，不能假定存在通用撤销。"
+        },
+        {
+          "title": "自动逆回购、自动打新会计入本地回测吗？",
+          "body": "这两项是实盘侧配置，不能从选项存在推断本地回测已模拟收益；按导出指南与目标平台单独核对。"
+        }
+      ],
+      "scene": {
+        "notice": "界面结构预览 · 点击字段或按钮查看对应说明；示例值仅用于展示，不配置或执行真实策略。",
+        "strategyList": "低代码策略",
+        "strategyName": "策略名称",
+        "name": "研究示例 01",
+        "modeTitle": "模式与策略列表",
+        "actionsTitle": "策略名称与操作栏",
+        "import": "导入配置",
+        "export": "导出策略",
+        "reset": "重置",
+        "run": "运行回测",
+        "groups": [
+          {
+            "step": 1,
+            "title": "选股",
+            "sections": [
+              {
+                "title": "选股",
+                "fields": [
+                  {
+                    "label": "指数股票池",
+                    "value": "399101.SZ",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "自定义股票",
+                    "value": "未填写",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "title": "排除规则",
+            "sections": [
+              {
+                "title": "排除规则",
+                "fields": [
+                  {
+                    "label": "排除 ST",
+                    "value": "已勾选",
+                    "kind": "check"
+                  },
+                  {
+                    "label": "排除停牌",
+                    "value": "已勾选",
+                    "kind": "check"
+                  },
+                  {
+                    "label": "排除退市",
+                    "value": "已勾选",
+                    "kind": "check"
+                  },
+                  {
+                    "label": "名称包含 / 排除",
+                    "value": "未填写",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "title": "技术与财务筛选",
+            "sections": [
+              {
+                "title": "技术与财务筛选",
+                "fields": [
+                  {
+                    "label": "价格 / 成交量",
+                    "value": "添加条件…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "换手率 / 量比",
+                    "value": "添加条件…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "MACD / KDJ",
+                    "value": "添加条件…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "财务指标",
+                    "value": "按字段目录选择…",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "title": "排序",
+            "sections": [
+              {
+                "title": "排序",
+                "fields": [
+                  {
+                    "label": "排序字段",
+                    "value": "流通市值",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "排序方向",
+                    "value": "升序",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "title": "仓位管理",
+            "sections": [
+              {
+                "title": "仓位管理",
+                "fields": [
+                  {
+                    "label": "仓位模式",
+                    "value": "按金额",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "每股金额",
+                    "value": "5000",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "最大持仓数",
+                    "value": "10",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "title": "交易规则",
+            "sections": [
+              {
+                "title": "交易规则",
+                "fields": [
+                  {
+                    "label": "开盘涨停不卖出",
+                    "value": "未勾选",
+                    "kind": "check-off"
+                  },
+                  {
+                    "label": "自动逆回购 / 自动打新",
+                    "value": "实盘侧配置",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "title": "交易时间",
+            "sections": [
+              {
+                "title": "交易时间",
+                "fields": [
+                  {
+                    "label": "调仓频率",
+                    "value": "每周",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "调仓日期 / 间隔",
+                    "value": "按频率设置…",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "空仓期",
+                    "value": "日历区间…",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "title": "风险控制",
+            "sections": [
+              {
+                "title": "风险控制",
+                "fields": [
+                  {
+                    "label": "单股仓位上限",
+                    "value": "未设置",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "总仓位上限",
+                    "value": "未设置",
+                    "kind": "value"
+                  },
+                  {
+                    "label": "个股风险规则",
+                    "value": "添加规则…",
+                    "kind": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "market",
+      "group": 4,
+      "title": "策略市场：浏览、详情与交付",
+      "intro": "了解列表筛选、策略特征、历史表现与 PTrade 文件交付，区分浏览权限、下载权限和运行前提。当前自有品牌未开放此模块。",
+      "scope": "版本前提、等级筛选与排序、卡片与详情、持仓特征、回测指标与曲线、登录和交付权限、PTrade 文件与指南、目录保存、下载记录同步及目标环境检查。",
+      "states": [
+        "模块未开放",
+        "列表与详情",
+        "需要登录或权限",
+        "交付不可用",
+        "文件已保存",
+        "记录同步失败"
+      ],
+      "source": [
+        "StrategyMarketView.tsx",
+        "App.tsx"
+      ],
+      "parts": [
+        {
+          "title": "版本前提、入口与列表浏览",
+          "body": "策略市场用于浏览服务提供的策略、阅读历史研究资料，并在满足条件时取得交付文件。当前自有品牌没有市场入口，Premium 升级不会开启模块。已开放版本的列表显示当前等级与下载状态，可按策略等级筛选，并按下载次数、年化收益、最新上架或名称排序；刷新用于重新加载。下载次数仅表示使用记录，不能用作收益或质量保证。",
+          "expected": "确认版本确实开放市场，并理解筛选、排序与刷新各自的作用。",
+          "caution": "本章只提供阅读说明，不模拟真实登录、购买、订阅或交付成功。",
+          "items": [
+            "当前等级与可下载状态",
+            "等级筛选与四种排序",
+            "刷新、空列表和加载失败"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "阅读策略卡片与交易特征",
+          "body": "先看策略名称、供应方、说明和等级要求，再检查持仓数量、平均持仓天数、调仓频率、风格类型与交易品种。卡片的年化收益和最大回撤用于快速定位研究资料，不能代替完整详情。未提供的文字或数值显示“--”，表示资料缺失或无法计算，不表示零风险或零收益。不同交易品种、持仓周期和调仓频率的策略应分别核对适用数据与执行成本。",
+          "expected": "能够概述策略的交易对象、持仓节奏和使用前提。",
+          "caution": "不要仅按排行榜或最高年化选择；先确认研究条件是否适合自己的环境。",
+          "items": [
+            "名称、供应方与等级",
+            "持仓数量、平均持仓天数与调仓频率",
+            "风格、交易品种与缺失值"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "核对历史区间、指标与净值曲线",
+          "body": "打开详情后核对回测起始日期、回测时长、总表现、年化表现和最大回撤，再看净值曲线、基准与最大回撤区间。年化表现是按研究周期折算的指标，短周期可能放大数值；曲线描述整个过程，不能只看终点。缺失基准或曲线时只依据实际提供的资料判断，不补猜数据。保留策略与研究区间的对应关系，再与本地结果比较。",
+          "expected": "能解释收益发生在哪个区间，以及回撤和基准如何帮助理解过程。",
+          "caution": "展示的是历史模拟研究，不代表实盘表现，也不能预测未来收益。",
+          "items": [
+            "回测日期与时长",
+            "总表现、年化表现与最大回撤",
+            "净值、基准与回撤区间"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "检查登录、等级与交付可用性",
+          "body": "列表和交付由实际服务校验身份与权限。出现未登录提示时通过登录入口完成验证，再刷新；浏览策略详情不等于具备下载权限。下载按钮不可用时先阅读页面给出的原因，分别核对账户状态、所需等级与该策略的交付状态。这里介绍的是浏览与取得策略文件的流程，不把“下载策略”描述为已验证的单独购买或付款流程。",
+          "expected": "能够区分未登录、权限不足、模块关闭和策略本身暂不可交付。",
+          "caution": "自有品牌模块关闭时不应反复登录或升级来寻找入口；按版本说明核对。",
+          "items": [
+            "登录状态",
+            "账户等级与策略等级",
+            "下载不可用原因"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "下载 PTrade 交付文件并核对反馈",
+          "body": "当前核对的市场下载流程导出面向 PTrade 的策略文件，并同时保存配套使用指南。选择可写的目标文件夹，完成后核对文件名、指南和提示；取消目录选择不会完成保存。文件保存后服务还会同步下载记录。如果提示“交付成功，下载记录同步失败”，先确认本地文件已存在并保留，不应直接判断文件丢失或反复覆盖。需要帮助时记录策略名称、保存位置和完整错误信息。",
+          "expected": "取得策略文件与指南，并区分本地保存结果和下载记录同步结果。",
+          "caution": "导出的目标是 PTrade；不能直接当作任意 Python 脚本或零修改的本地回测入口。",
+          "items": [
+            "策略文件与配套指南",
+            "可写目录与取消保存",
+            "交付反馈与下载记录同步"
+          ],
+          "tasks": []
+        },
+        {
+          "title": "交付后检查与目标环境验证",
+          "body": "运行前阅读指南，确认策略名称与版本、目标 PTrade 平台、账户与权限、数据范围、依赖和执行条件。不要擅自删除交付文件中的校验或记录信息。需要迁移到 SimTradeLab 本地回测时，逐项核对 PTrade API 支持矩阵，再用最小案例比较日期、证券、复权、费用和交易记录；市场展示指标、网页合成示例和自己的研究结果属于不同记录。任何实盘执行都要在目标平台单独验证。",
+          "expected": "明确文件适用环境，并能解释与展示历史表现不同的研究条件。",
+          "caution": "取得文件、通过登录或看到历史收益都不代表已经连接券商或能够直接实盘交易。",
+          "items": [
+            "阅读指南并核对版本、账户与数据",
+            "保留校验与交付记录信息",
+            "本地迁移查支持矩阵；实盘独立验证"
+          ],
+          "tasks": []
+        }
+      ],
+      "related": [
+        "permissions",
+        "account",
+        "ptrade",
+        "live",
+        "results",
+        "support"
+      ],
+      "availability": "disabled",
+      "fields": [
+        {
+          "name": "等级筛选与排序",
+          "meaning": "按等级筛选；按下载次数、年化、上架时间或名称排序，不代表质量评级。"
+        },
+        {
+          "name": "策略身份与供应方",
+          "meaning": "核对名称、供应方、说明与所需等级，交付后保留版本信息。"
+        },
+        {
+          "name": "持仓与调仓特征",
+          "meaning": "持仓数量、平均持仓天数、调仓频率用于理解交易节奏。"
+        },
+        {
+          "name": "风格与交易品种",
+          "meaning": "用于判断所需数据、市场与执行环境，不能由收益排名替代。"
+        },
+        {
+          "name": "总表现与年化表现",
+          "meaning": "核对回测区间与时长；年化是折算指标，缺失值 -- 不代表零。"
+        },
+        {
+          "name": "最大回撤与曲线",
+          "meaning": "结合净值、基准及回撤区间阅读，避免只看终点收益。"
+        },
+        {
+          "name": "下载状态与原因",
+          "meaning": "页面可浏览不等于可下载；阅读账户、等级和交付状态给出的具体原因。"
+        },
+        {
+          "name": "PTrade 文件与指南",
+          "meaning": "导出同时保存策略和指南；按指南确认目标平台与运行前提。"
+        },
+        {
+          "name": "保存目录",
+          "meaning": "选择可写目录；取消选择不算保存成功。"
+        },
+        {
+          "name": "下载记录同步",
+          "meaning": "本地交付和服务记录同步分别反馈，记录同步失败时先保留已保存文件。"
+        }
+      ],
+      "issues": [
+        {
+          "title": "没有入口与未登录是同一个问题吗？",
+          "body": "不是。自有品牌模块关闭不因登录或升级改变；已开放版本的未登录提示才按账户流程处理。"
+        },
+        {
+          "title": "市场空白、加载失败或策略找不到",
+          "body": "先看错误提示，检查登录与连接，再刷新并清除等级筛选；空列表也可能是当前没有符合筛选的项目。"
+        },
+        {
+          "title": "详情能看但不能下载",
+          "body": "浏览、账户等级与交付权限分别核对，优先阅读按钮旁的不可用原因，不把它简单解释为必须付款。"
+        },
+        {
+          "title": "下载记录同步失败，文件是否丢失？",
+          "body": "不一定。出现交付成功提示时先检查本地策略与指南并保留文件；记录同步与文件保存是不同阶段，反馈支持时带完整错误。"
+        },
+        {
+          "title": "指标显示 -- 或本地收益不同",
+          "body": "-- 表示缺失或无法计算。差异先核对版本、证券、日期、基准、复权、费用和执行口径，不能把展示曲线当作自己的运行记录。"
+        },
+        {
+          "title": "拿到 PTrade 文件可以直接实盘吗？",
+          "body": "先阅读指南并核对目标平台、账户、权限、数据与执行条件；文件交付不等于券商连接完成。本地迁移另查 PTrade API 支持矩阵。"
+        }
+      ]
+    }
+  ]
+}

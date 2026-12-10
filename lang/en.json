@@ -157,7 +157,11 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
     "docs": "Documentation",
-    "contact": "Contact Us"
+    "contact": "Contact Us",
+    "email": "Email",
+    "wechat": "WeChat",
+    "qq": "QQ",
+    "manual": "User handbook"
   },
   "home": {
     "skip": "Skip to content",

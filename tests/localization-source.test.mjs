@@ -13,7 +13,7 @@ test('Chinese text belongs in language resources or fixtures, never source code'
             else if (/\.(?:[cm]?js|jsx|ts|tsx|py|html|css|txt)$/.test(entry.name)) files.push(path);
         }
     };
-    ['js', 'css', 'demo/src', 'scripts', 'tests'].forEach(scan);
+    ['js', 'css', 'demo/src', 'docs', 'scripts', 'tests'].forEach(scan);
     for (const file of files) {
         assert.doesNotMatch(readFileSync(new URL(file, root), 'utf8'), /\p{Script=Han}/u, file);
     }

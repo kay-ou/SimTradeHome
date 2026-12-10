@@ -1,10 +1,12 @@
 import { resolveLanguage } from './language.mjs';
+import { styleBrandNames } from './brand-names.mjs';
 import { initDeskDemo } from './desk-demo.mjs?v=analytics-ci-v12';
 import { initDeferredFonts } from './fonts.mjs?v=analytics-ci-v12';
 import { initAnalytics } from './analytics.mjs';
 
 initDeferredFonts();
 initAnalytics();
+styleBrandNames(document.body);
 
 const menuToggle = document.getElementById('menu-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
@@ -87,6 +89,8 @@ async function changeLanguage(lang, savePreference = false) {
             if (typeof value === 'string') element.textContent = value;
         });
         languageSelector.value = lang;
+        const manualLink = document.querySelector('[data-lang="footer.manual"]');
+        if (manualLink) manualLink.href = `docs/?lang=${lang}`;
         document.querySelector('meta[name="description"]').content = getTranslation('home.heroDescription');
         copyButton.setAttribute('aria-label', getTranslation('home.copyCommand'));
         renderDeskDemo();
@@ -95,6 +99,7 @@ async function changeLanguage(lang, savePreference = false) {
             copyButton.textContent = getTranslation('home.copied');
             document.getElementById('copy-status').textContent = getTranslation('home.copySuccess');
         }
+        styleBrandNames(document.body);
         if (savePreference) {
             try { localStorage.setItem('preferredLanguage', lang); } catch { /* Preferences are optional. */ }
         }
