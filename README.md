@@ -37,11 +37,15 @@ CSV 导出保留日期和资产曲线，并附上该次运行的策略、参数�
 | 工具 | 适合解决的问题 |
 | --- | --- |
 | [SimTradeData](https://github.com/kay-ou/SimTradeData) | 获取、整理与管理历史金融数据，为研究准备数据基础。 |
-| [SimTradeLab](https://github.com/kay-ou/SimTradeLab) | 编写交易规则、运行回测，检查策略的收益、风险与执行过程。 |
+| [SimTradeLab](https://github.com/kay-ou/SimTradeLab) | 轻量级量化回测框架，提供 PTrade API 本地实现，内置 A 股与美股市场配置。 |
 | [SimTradeML](https://github.com/kay-ou/SimTradeML) | 训练和评估预测模型，把机器学习信号加入策略研究。 |
 | [SimTradeDesk](https://github.com/kay-ou/SimTradeDesk) | 在桌面工作台中完成策略开发、回测和结果分析。 |
 
 这些工具可以独立使用，也可以组合成从数据准备到策略验证的研究流程。
+
+SimTradeLab 的核心定位是 **PTrade API 本地实现**：在本地复用下单、历史行情与策略生命周期等研究流程，模拟 7 个生命周期阶段及 API 调用限制。其[项目主页](https://github.com/kay-ou/SimTradeLab#readme)报告本地回测比 PTrade 平台快 100–160 倍，并通过数据常驻内存、多级缓存和策略代码分析按需加载数据，帮助用户反复回测与调参；实际速度取决于策略、数据规模与硬件环境。
+
+兼容范围以经过测试的 [PTrade 回测 API 支持矩阵](https://github.com/kay-ou/SimTradeLab/blob/main/docs/PTrade_Backtest_API_Support_Matrix.md)为准，区分完整、部分、待确认和不支持的行为。策略迁移取决于所用 API 与券商行为。首页浏览器实验不执行 PTrade 策略。
 
 ## 选择你的起点
 
