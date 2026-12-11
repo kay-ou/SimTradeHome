@@ -302,6 +302,11 @@ test('a direct result tutorial link requires a run and reading steps explain the
 for (const width of [1440, 390]) test(`handbook typography and tutorial controls fit at ${width}px in both themes`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/docs/?lang=zh#overview/1/reference');
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => [...document.fonts].some(face => face.family.includes('HarmonyOS Sans SC') && face.status === 'loaded'))).toBe(true);
+    for (const selector of ['body', '.reference-item p', '#manual-language']) {
+        expect(await page.locator(selector).first().evaluate(node => getComputedStyle(node).fontFamily)).toMatch(/^"HarmonyOS Sans SC"/);
+    }
     for (const theme of ['light', 'dark']) {
         await page.locator('#manual-theme').selectOption(theme);
         await expect(page.locator('.explanation')).toBeHidden();
@@ -311,6 +316,7 @@ for (const width of [1440, 390]) test(`handbook typography and tutorial controls
         await page.screenshot({ path: `/tmp/simtrade-manual-reference-${width}-${theme}.png`, fullPage: true });
     }
     await page.locator('[data-mode="tutorial"]').click();
+    expect(await page.locator('textarea.teaching-code').evaluate(node => getComputedStyle(node).fontFamily)).toContain('Consolas');
     await expect(page.locator('#tutorial-task')).toBeVisible();
     expect(await page.locator('#step-detail h2').evaluate(n => getComputedStyle(n).fontSize)).toBe('16px');
     await page.locator('#locate-task').click();
