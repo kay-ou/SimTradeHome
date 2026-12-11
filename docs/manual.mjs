@@ -1,6 +1,9 @@
 import { resolveLanguage } from '../js/language.mjs';
 import { styleBrandNames } from '../js/brand-names.mjs';
+import { initDeferredFonts } from '../js/fonts.mjs';
 import { createExampleState, mountScene } from './manual-scenes.mjs';
+
+initDeferredFonts();
 
 const $ = selector => document.querySelector(selector);
 const element = (tag, className, text) => {

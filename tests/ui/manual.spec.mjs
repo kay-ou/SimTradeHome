@@ -301,7 +301,9 @@ test('a direct result tutorial link requires a run and reading steps explain the
 
 for (const width of [1440, 390]) test(`handbook typography and tutorial controls fit at ${width}px in both themes`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
+    await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: false, effectiveType: '4g', downlink: 10 }, configurable: true }));
     await page.goto('/docs/?lang=zh#overview/1/reference');
+    await expect(page.locator('html')).toHaveClass(/fonts-ready/, { timeout: 15000 });
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => [...document.fonts].some(face => face.family.includes('HarmonyOS Sans SC') && face.status === 'loaded'))).toBe(true);
     for (const selector of ['body', '.reference-item p', '#manual-language']) {
@@ -433,5 +435,39 @@ for (const width of [1440, 390]) test(`low-code exploration shows its interface 
     await page.locator('[data-mode="reference"]').click();
     await expect(page.locator('.preview')).toBeHidden();
     await expect(page.locator('#reference-content article')).toHaveCount(8);
+    expect(errors).toEqual([]);
+});
+
+for (const connection of [
+    { name: 'data saver', saveData: true, effectiveType: '4g', downlink: 10 },
+    { name: '3G', saveData: false, effectiveType: '3g', downlink: 2 },
+    { name: 'low bandwidth', saveData: false, effectiveType: '4g', downlink: .5 }
+]) test(`handbook skips optional font downloads on ${connection.name} and remains interactive`, async ({ page }) => {
+    await page.addInitScript(connection => Object.defineProperty(navigator, 'connection', { value: connection, configurable: true }), connection);
+    const fonts = [];
+    page.on('request', request => { if (request.url().endsWith('.ttf')) fonts.push(request.url()); });
+    await page.goto('/docs/?lang=zh#data/1/explore');
+    await page.getByRole('button', { name: ui.update, exact: true }).click();
+    await expect(page.locator('progress')).toHaveAttribute('value', '100');
+    await page.locator('#manual-theme').selectOption('dark');
+    await page.locator('#manual-language').selectOption('de');
+    await expect(page.locator('#chapter-title')).toHaveText(load('de').chapters.find(chapter => chapter.id === 'data').title);
+    await expect(page.locator('html')).not.toHaveClass(/fonts-ready/);
+    expect(await page.locator('body').evaluate(node => getComputedStyle(node).fontFamily)).not.toContain('HarmonyOS');
+    expect(fonts).toEqual([]);
+});
+
+test('handbook font download failure retains readable system text and working controls', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: false, effectiveType: '4g', downlink: 10 }, configurable: true }));
+    const errors = []; page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/fonts/*.ttf', route => route.fulfill({ status: 503, body: '' }));
+    const requested = page.waitForRequest('**/fonts/*.ttf');
+    await page.goto('/docs/?lang=zh#data/1/explore');
+    await requested;
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('html')).not.toHaveClass(/fonts-ready/);
+    expect(await page.locator('body').evaluate(node => getComputedStyle(node).fontFamily)).not.toContain('HarmonyOS');
+    await page.getByRole('button', { name: ui.update, exact: true }).click();
+    await expect(page.locator('progress')).toHaveAttribute('value', '100');
     expect(errors).toEqual([]);
 });

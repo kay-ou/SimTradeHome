@@ -1,4 +1,5 @@
-:root { color-scheme: light; --accent: #f63b83; --accent-soft: #fff0f5; --ink: #24262c; --muted: #737781; --line: #e9eaee; --surface: #f7f8fa; font-family: "HarmonyOS Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: #fff; }
+:root { color-scheme: light; --accent: #f63b83; --accent-soft: #fff0f5; --ink: #24262c; --muted: #737781; --line: #e9eaee; --surface: #f7f8fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: #fff; }
+:root.fonts-ready { font-family: "HarmonyOS Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; font-size: 14px; line-height: 1.65; }
 button, input, select, textarea { font: inherit; }
