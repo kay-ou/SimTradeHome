@@ -18,13 +18,28 @@ export function initManualShell(version, locales) {
         heading.textContent = part.title; body.textContent = part.body; article.append(heading, body); return article;
     }));
     styleBrandNames(document.body);
-    const retryURL = () => {
+    let nextVersion;
+    const updateURL = () => {
         const next = new URL(location.href);
+        if (nextVersion) next.searchParams.set('v', nextVersion);
+        return next;
+    };
+    const retryURL = () => {
+        const next = updateURL();
         next.searchParams.set('refresh', String(Date.now()));
         return next.href;
     };
     $('#manual-retry').href = retryURL();
     $('#manual-retry').addEventListener('click', event => { event.preventDefault(); location.assign(retryURL()); });
+    const updateCopy = language => {
+        $('#update-state').textContent = locales[language].updateAvailable;
+        $('#manual-update-link').textContent = locales[language].updateManual;
+        $('#manual-update-link').href = updateURL().href;
+    };
+    updateCopy(language);
+    addEventListener('manual-language-ready', event => updateCopy(event.detail.language));
+    addEventListener('hashchange', () => { $('#manual-update-link').href = updateURL().href; });
+    $('#manual-update-link').addEventListener('click', event => { event.preventDefault(); location.assign(updateURL().href); });
     const slowTimer = setTimeout(() => { $('#loading-state').textContent = copy.slow; }, 12000);
     addEventListener('manual-ready', () => {
         clearTimeout(slowTimer);
@@ -40,8 +55,9 @@ export function initManualShell(version, locales) {
         if (!response.ok) return;
         const current = await response.json();
         if (!/^[a-f0-9]{12}$/.test(current.version) || current.version === version || url.searchParams.get('v') === current.version) return;
-        const next = new URL(location.href);
-        next.searchParams.set('v', current.version);
-        location.replace(next.href);
+        nextVersion = current.version;
+        $('#manual-update-link').href = updateURL().href;
+        $('#manual-retry').href = retryURL();
+        $('#manual-update').hidden = false;
     }).catch(() => {}).finally(() => clearTimeout(timeout));
 }

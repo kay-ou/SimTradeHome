@@ -170,7 +170,9 @@
     "loadingManual": "Interaktives Handbuch wird geladen…",
     "loadingManualHint": "Während die Bedienelemente laden, können Sie die Einführung lesen.",
     "loadingManualSlow": "Das Laden dauert länger. Lesen Sie weiter oder laden Sie das Handbuch erneut.",
-    "retryManual": "Handbuch erneut laden"
+    "retryManual": "Handbuch erneut laden",
+    "updateAvailable": "Eine neue Handbuchversion ist verfügbar. Sie können die aktuelle Version weiter lesen.",
+    "updateManual": "Neue Version laden"
   },
   "chapters": [
     {

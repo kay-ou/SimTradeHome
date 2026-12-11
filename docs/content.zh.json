@@ -170,7 +170,9 @@
     "loadingManual": "交互手册正在加载…",
     "loadingManualHint": "加载期间可以先阅读下面的工作台介绍。",
     "loadingManualSlow": "加载时间较长，你可以继续阅读下方介绍，或重新加载手册。",
-    "retryManual": "重新加载手册"
+    "retryManual": "重新加载手册",
+    "updateAvailable": "手册有新版本，当前内容仍可继续阅读。",
+    "updateManual": "加载新版本"
   },
   "chapters": [
     {

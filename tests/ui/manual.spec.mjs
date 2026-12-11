@@ -74,18 +74,63 @@ test('missing module keeps the introduction and retry usable on mobile', async (
     await expect(page).toHaveURL(/lang=zh&refresh=\d+#data\/1\/explore$/);
 });
 
-test('stale HTML refreshes once for a new release and preserves the lesson', async ({ page }) => {
+test('new release keeps the current lesson and edits until the reader chooses to update', async ({ page }) => {
     let checks = 0;
-    await page.route('**/docs/version.json?*', route => {
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route('**/docs/version.json?*', async route => {
         checks++;
+        await pending;
         return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: '0123456789ab' }) });
     });
     await page.goto('/docs/?lang=en#code/2/tutorial');
-    await expect(page).toHaveURL(/lang=en&v=0123456789ab#code\/2\/tutorial$/);
     await expect(page.locator('.manual-layout')).toBeVisible();
+    const edited = sample.replace('short_window = 5', 'short_window = 9');
+    try { await page.locator('.teaching-code').first().fill(edited); } finally { release(); }
+    await expect(page.locator('#manual-update')).toBeVisible();
+    await expect(page.locator('#update-state')).toHaveText(load('en').ui.updateAvailable);
+    await expect(page).toHaveURL(/lang=en#code\/2\/tutorial$/);
+    await expect(page.locator('.teaching-code').first()).toHaveValue(edited);
+    await expect(page.locator('#manual-loading')).toBeHidden();
+    expect(checks).toBe(1);
+    await page.locator('#manual-language').selectOption('de');
+    await expect(page.locator('#update-state')).toHaveText(load('de').ui.updateAvailable);
+    await page.evaluate(() => { location.hash = '#code/3/tutorial'; });
+    await expect(page.locator('#manual-update-link')).toHaveAttribute('href', /lang=de&v=0123456789ab#code\/3\/tutorial$/);
+    await page.locator('#manual-update-link').click();
+    await expect(page).toHaveURL(/lang=de&v=0123456789ab#code\/3\/tutorial$/);
+    await expect(page.locator('.manual-layout')).toBeVisible();
+    await expect(page.locator('#manual-update')).toBeHidden();
     expect(checks).toBe(2);
-    await expect(page.locator('#step-detail h2')).toHaveText(load('en').chapters.find(chapter => chapter.id === 'code').parts[1].title);
+    await expect(page.locator('#step-detail h2')).toHaveText(load('de').chapters.find(chapter => chapter.id === 'code').parts[2].title);
 });
+
+for (const failure of [false, true]) {
+    test(`language loading retains the current lesson and edits through ${failure ? 'failure' : 'success'}`, async ({ page }) => {
+        let release;
+        const pending = new Promise(resolve => { release = resolve; });
+        await page.route('**/docs/content.en-*.json', async route => {
+            await pending;
+            if (failure) await route.fulfill({ status: 503, body: 'Unavailable' });
+            else await route.continue();
+        });
+        await page.goto('/docs/?lang=zh#code/2/tutorial');
+        const edited = sample.replace('short_window = 5', 'short_window = 9');
+        await page.locator('.teaching-code').first().fill(edited);
+        try {
+            await page.locator('#manual-language').selectOption('en');
+            await expect(page.locator('#chapter-title')).toHaveText(chapters.find(chapter => chapter.id === 'code').title);
+            await expect(page.locator('.teaching-code').first()).toHaveValue(edited);
+            await expect(page.locator('.manual-layout')).toBeVisible();
+            await expect(page.locator('#manual-loading')).toBeHidden();
+        } finally { release(); }
+        await expect(page.locator('#manual-language')).toHaveValue(failure ? 'zh' : 'en');
+        if (failure) await expect(page.locator('#notice')).toHaveText(ui.loadFailure);
+        else await expect(page.locator('#chapter-title')).toHaveText(load('en').chapters.find(chapter => chapter.id === 'code').title);
+        await expect(page.locator('.teaching-code').first()).toHaveValue(failure ? edited : localizeStrategy(edited, 'en'));
+        await expect(page).toHaveURL(new RegExp(`lang=${failure ? 'zh' : 'en'}#code/2/tutorial$`));
+    });
+}
 
 test('unavailable version check does not prevent the handbook from loading', async ({ page }) => {
     await page.route('**/docs/version.json?*', route => route.abort());

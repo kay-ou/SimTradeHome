@@ -47,6 +47,7 @@ const shellLocales = Object.fromEntries(manualLocales.map(({ language, data }) =
     return [language, {
         title: `SimTradeDesk — ${data.ui.manual}`, intro: `${data.ui.loadingManualHint} ${chapter.intro}`,
         loading: data.ui.loadingManual, slow: data.ui.loadingManualSlow, failure: data.ui.loadFailure, retry: data.ui.retryManual,
+        updateAvailable: data.ui.updateAvailable, updateManual: data.ui.updateManual,
         parts: chapter.parts.slice(0, 2).map(({ title, body }) => ({ title, body }))
     }];
 }));

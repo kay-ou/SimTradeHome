@@ -170,7 +170,9 @@
     "loadingManual": "Loading the interactive handbook…",
     "loadingManualHint": "You can read the workspace introduction while the controls load.",
     "loadingManualSlow": "Loading is taking longer. Keep reading below or reload the handbook.",
-    "retryManual": "Reload handbook"
+    "retryManual": "Reload handbook",
+    "updateAvailable": "A new handbook version is available. You can keep reading the current version.",
+    "updateManual": "Load new version"
   },
   "chapters": [
     {

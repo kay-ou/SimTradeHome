@@ -187,6 +187,7 @@ async function start() {
         const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url);
         try { localStorage.setItem('simtrade.manual.language', lang); } catch {}
         mountedKey = null; readRoute(); configureDemo();
+        dispatchEvent(new CustomEvent('manual-language-ready', { detail: { language: lang } }));
     };
     const download = () => {
         const paragraph = s => `<p>${brandHTML(s)}</p>`;
