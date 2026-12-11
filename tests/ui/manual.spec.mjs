@@ -7,6 +7,119 @@ const { ui, chapters } = load('zh');
 const overview = chapters.find(c => c.id === 'overview');
 const sample = readFileSync(new URL('../../demo/src/sample-strategy.txt', import.meta.url), 'utf8');
 
+test('handbook requests fingerprinted assets and reuses loaded translations', async ({ page }) => {
+    const requests = [];
+    page.on('request', request => requests.push(new URL(request.url()).pathname));
+    await page.goto('/docs/?lang=zh');
+    await expect(page.locator('.manual-layout')).toBeVisible();
+    for (const lang of ['en', 'zh', 'de', 'en']) {
+        await page.locator('#manual-language').selectOption(lang);
+        await expect(page.locator('#chapter-title')).toHaveText(load(lang).chapters.find(chapter => chapter.id === 'overview').title);
+    }
+    expect(requests.some(path => /\/manual-[A-Z0-9]+\.mjs$/.test(path))).toBe(true);
+    expect(requests.some(path => /\/manual-[a-f0-9]{12}\.css$/.test(path))).toBe(true);
+    for (const lang of ['zh', 'en', 'de']) {
+        expect(requests.filter(path => new RegExp(`/content\\.${lang}-[a-f0-9]{12}\\.json$`).test(path))).toHaveLength(1);
+    }
+    expect(requests).toContain('/docs/version.json');
+    await expect(page.locator('#manual-loading')).toBeHidden();
+});
+
+for (const lang of ['zh', 'en', 'de']) {
+    test(`delayed module keeps a readable ${lang} introduction until the interface is ready`, async ({ page }) => {
+        let release;
+        const pending = new Promise(resolve => { release = resolve; });
+        await page.route('**/docs/manual-*.mjs', async route => { await pending; await route.continue(); });
+        await page.goto(`/docs/?lang=${lang}#code/2/tutorial`, { waitUntil: 'commit' });
+        try {
+            await expect(page.locator('#fallback-title')).toHaveText(`SimTradeDesk — ${load(lang).ui.manual}`);
+            await expect(page.locator('#fallback-title .brand-suffix')).toHaveText('Desk');
+            await expect(page.locator('#fallback-content')).toContainText(load(lang).chapters.find(chapter => chapter.id === 'overview').parts[0].body);
+            await expect(page.locator('#loading-state')).toHaveText(load(lang).ui.loadingManual);
+            await expect(page.locator('#manual-language')).toBeDisabled();
+            await expect(page.locator('.manual-layout')).toBeHidden();
+            if (lang === 'zh') await page.screenshot({ path: '/tmp/simtrade-manual-loading.png', fullPage: true });
+        } finally { release(); }
+        await expect(page.locator('.manual-layout')).toBeVisible();
+        await expect(page.locator('#chapter-title')).toHaveText(load(lang).chapters.find(chapter => chapter.id === 'code').title);
+    });
+}
+
+test('failed content offers a localized retry and preserves language and lesson', async ({ page }) => {
+    await page.route('**/docs/content.de-*.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
+    await page.goto('/docs/?lang=de#code/2/tutorial');
+    await expect(page.locator('#loading-state')).toHaveText(load('de').ui.loadFailure);
+    await expect(page.locator('#fallback-content article')).toHaveCount(2);
+    await expect(page.locator('#manual-retry')).toHaveText(load('de').ui.retryManual);
+    await page.unroute('**/docs/content.de-*.json');
+    await page.locator('#manual-retry').click();
+    await expect(page.locator('.manual-layout')).toBeVisible();
+    await expect(page).toHaveURL(/lang=de&refresh=\d+#code\/2\/tutorial$/);
+    await expect(page.locator('#step-detail h2')).toHaveText(load('de').chapters.find(chapter => chapter.id === 'code').parts[1].title);
+});
+
+test('missing module keeps the introduction and retry usable on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.clock.install();
+    await page.route('**/docs/manual-*.mjs', route => route.fulfill({ status: 404, body: 'Missing' }));
+    await page.goto('/docs/?lang=zh#data/1/explore');
+    await expect(page.locator('#fallback-content')).toContainText(overview.parts[0].body);
+    await page.clock.runFor(13000);
+    await expect(page.locator('#loading-state')).toHaveText(ui.loadingManualSlow);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: '/tmp/simtrade-manual-loading-mobile.png', fullPage: true });
+    await page.unroute('**/docs/manual-*.mjs');
+    await page.locator('#manual-retry').click();
+    await expect(page.locator('.manual-layout')).toBeVisible();
+    await expect(page).toHaveURL(/lang=zh&refresh=\d+#data\/1\/explore$/);
+});
+
+test('stale HTML refreshes once for a new release and preserves the lesson', async ({ page }) => {
+    let checks = 0;
+    await page.route('**/docs/version.json?*', route => {
+        checks++;
+        return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: '0123456789ab' }) });
+    });
+    await page.goto('/docs/?lang=en#code/2/tutorial');
+    await expect(page).toHaveURL(/lang=en&v=0123456789ab#code\/2\/tutorial$/);
+    await expect(page.locator('.manual-layout')).toBeVisible();
+    expect(checks).toBe(2);
+    await expect(page.locator('#step-detail h2')).toHaveText(load('en').chapters.find(chapter => chapter.id === 'code').parts[1].title);
+});
+
+test('unavailable version check does not prevent the handbook from loading', async ({ page }) => {
+    await page.route('**/docs/version.json?*', route => route.abort());
+    await page.goto('/docs/?lang=zh');
+    await expect(page.locator('.manual-layout')).toBeVisible();
+    await expect(page.locator('#chapter-title')).toHaveText(overview.title);
+});
+
+test('built HTML contains a readable introduction before any JavaScript runs', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    try {
+        await page.goto('http://127.0.0.1:8782/docs/');
+        await expect(page.locator('#fallback-content')).toContainText(overview.parts[0].body);
+        await expect(page.locator('#manual-retry')).toBeVisible();
+        await expect(page.locator('.manual-layout')).toBeHidden();
+    } finally { await context.close(); }
+});
+
+test('stalled content times out with a readable introduction and retry', async ({ page }) => {
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.clock.install();
+    await page.route('**/docs/content.en-*.json', async route => { await pending; await route.abort().catch(() => {}); });
+    await page.goto('/docs/?lang=en');
+    try {
+        await expect(page.locator('#loading-state')).toHaveText(load('en').ui.loadingManual);
+        await page.clock.runFor(13000);
+        await expect(page.locator('#loading-state')).toHaveText(load('en').ui.loadFailure);
+        await expect(page.locator('#fallback-content article')).toHaveCount(2);
+        await expect(page.locator('#manual-retry')).toBeVisible();
+    } finally { release(); }
+});
+
 test('handbook navigation, hotspots, references and deep links', async ({ page }) => {
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });

@@ -20,6 +20,12 @@ button, a, input, summary { -webkit-tap-highlight-color: transparent; }
 .draft-label { color: var(--muted); font-size: 12px; }
 .home-link { margin-left: auto; color: var(--muted); font-size: 13px; }
 .manual-layout { display: grid; grid-template-columns: 228px minmax(0, 1fr) 320px; max-width: 1680px; margin: auto; min-height: calc(100vh - 68px); }
+.manual-loading { max-width: 900px; margin: 32px auto; padding: 24px; }
+.manual-loading > p { font-size: 13px; color: var(--muted); }
+#fallback-content article { border-top: 1px solid var(--line); padding: 14px 0; }
+#fallback-content h2 { font-size: 14px; margin: 0 0 8px; }
+#fallback-content p { font-size: 13px; line-height: 1.75; }
+#manual-retry { display: inline-block; margin-top: 12px; }
 .navigation { padding: 24px 18px; border-right: 1px solid var(--line); background: #fafbfc; }
 .navigation details { position: sticky; top: 24px; }
 .navigation summary { font-weight: 650; list-style: none; margin-bottom: 18px; }

@@ -166,7 +166,11 @@
     "continueTutorial": "Tutorial fortsetzen",
     "saveFirst": "Änderungen vor der Ausführung speichern.",
     "noResult": "Beispiel zuerst ausführen, dann Ergebnis prüfen.",
-    "resultDetails": "Ergebnisdetails anzeigen"
+    "resultDetails": "Ergebnisdetails anzeigen",
+    "loadingManual": "Interaktives Handbuch wird geladen…",
+    "loadingManualHint": "Während die Bedienelemente laden, können Sie die Einführung lesen.",
+    "loadingManualSlow": "Das Laden dauert länger. Lesen Sie weiter oder laden Sie das Handbuch erneut.",
+    "retryManual": "Handbuch erneut laden"
   },
   "chapters": [
     {

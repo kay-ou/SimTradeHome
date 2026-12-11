@@ -5,6 +5,9 @@ import { createExampleState, mountScene } from './manual-scenes.mjs';
 
 initDeferredFonts();
 
+const contentPaths = typeof __MANUAL_CONTENT_PATHS__ === 'undefined'
+    ? { zh: 'content.zh.json', en: 'content.en.json', de: 'content.de.json' }
+    : __MANUAL_CONTENT_PATHS__;
 const $ = selector => document.querySelector(selector);
 const element = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -19,6 +22,7 @@ async function start() {
     let ui, chapters, chapter, language, request = 0, step = 0, mode = 'explore', noticeTimer, mountedKey, scene;
     const example = createExampleState();
     const completedTasks = new Map();
+    const languageCache = new Map();
     example.theme = document.documentElement.dataset.theme || 'light';
     example.themePreference = document.documentElement.dataset.themePreference || 'system';
     const changeTheme = preference => {
@@ -161,9 +165,16 @@ async function start() {
     };
     const loadLanguage = async lang => {
         const ticket = ++request;
-        const response = await fetch(new URL(`content.${lang}.json`, import.meta.url));
-        if (!response.ok) throw new Error('Unable to load handbook content');
-        const data = await response.json(); if (ticket !== request) return;
+        let data = languageCache.get(lang);
+        if (!data) {
+            const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 12000);
+            try {
+                const response = await fetch(new URL(contentPaths[lang], import.meta.url), { signal: controller.signal });
+                if (!response.ok) throw new Error('Unable to load handbook content');
+                data = await response.json(); languageCache.set(lang, data);
+            } finally { clearTimeout(timeout); }
+        }
+        if (ticket !== request) return;
         ui = data.ui; chapters = data.chapters; language = lang;
         document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
         for (const node of document.querySelectorAll('[data-copy]')) node.textContent = ui[node.dataset.copy];
@@ -220,5 +231,6 @@ async function start() {
     let saved; try { saved = localStorage.getItem('simtrade.manual.language') || localStorage.getItem('preferredLanguage'); } catch {}
     const query = new URL(location.href).searchParams.get('lang');
     await loadLanguage(resolveLanguage(['zh', 'en', 'de'].includes(query) ? query : saved, navigator.languages || [navigator.language]));
+    dispatchEvent(new Event('manual-ready'));
 }
-start().catch(error => { console.error(error); $('#notice').textContent = 'Unable to load the handbook. Please refresh and retry.'; $('#notice').hidden = false; });
+start().catch(error => { console.error(error); dispatchEvent(new Event('manual-load-error')); $('#notice').textContent = 'Unable to load the handbook. Please refresh and retry.'; $('#notice').hidden = false; });

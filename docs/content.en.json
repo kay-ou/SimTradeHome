@@ -166,7 +166,11 @@
     "continueTutorial": "Continue tutorial",
     "saveFirst": "Save your changes before running the example.",
     "noResult": "Run the example before inspecting its result.",
-    "resultDetails": "View result details"
+    "resultDetails": "View result details",
+    "loadingManual": "Loading the interactive handbook…",
+    "loadingManualHint": "You can read the workspace introduction while the controls load.",
+    "loadingManualSlow": "Loading is taking longer. Keep reading below or reload the handbook.",
+    "retryManual": "Reload handbook"
   },
   "chapters": [
     {

@@ -19,11 +19,18 @@
         <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke-width="2"/><polygon points="16,9 22,12.5 22,19.5 16,23 10,19.5 10,12.5" stroke-width="1.6"/></svg>SimTradeDesk</a>
         <span class="header-label" data-copy="manual"></span>
         <span class="draft-label" data-copy="draft"></span>
-        <select id="manual-language" aria-label="Handbook language"><option value="zh">Chinese</option><option value="en">English</option><option value="de">Deutsch</option></select>
+        <select id="manual-language" aria-label="Handbook language" disabled><option value="zh">Chinese</option><option value="en">English</option><option value="de">Deutsch</option></select>
         <select id="manual-theme" aria-label="Theme" data-theme-selector><option value="system" data-copy="system">System</option><option value="light" data-copy="light">Light</option><option value="dark" data-copy="dark">Dark</option></select>
         <a class="home-link" href="../" data-copy="home"></a>
     </header>
-    <div class="manual-layout">
+    <section id="manual-loading" class="manual-loading" aria-labelledby="fallback-title">
+        <p id="loading-state" role="status">Loading the interactive handbook…</p>
+        <h1 id="fallback-title">SimTradeDesk — User handbook</h1>
+        <p id="fallback-intro">Read the handbook introduction while the interactive controls load.</p>
+        <div id="fallback-content"></div>
+        <a id="manual-retry" class="secondary" href="./?refresh=1">Reload handbook</a>
+    </section>
+    <div class="manual-layout" hidden>
         <aside class="navigation">
             <details open id="chapter-menu">
                 <summary data-copy="contents"></summary>
@@ -91,5 +98,6 @@
         <iframe id="demo-frame" title="SimTradeDesk example workspace"></iframe>
     </dialog>
     <noscript>JavaScript is required for the interactive handbook.</noscript>
+    <!-- MANUAL_BOOTSTRAP -->
 </body>
 </html>

@@ -27,7 +27,51 @@ await mkdir('_site/demo', { recursive: true });
 await Promise.all(['css', 'js', 'lang', 'fonts', 'img'].map(path => cp(path, `_site/${path}`, { recursive: true })));
 await mkdir('_site/docs', { recursive: true });
 await Promise.all(['index.html', 'manual.css', 'content.zh.json', 'content.en.json', 'content.de.json'].map(path => cp(`docs/${path}`, `_site/docs/${path}`)));
-await build({ entryPoints: ['docs/manual.mjs'], bundle: true, minify: true, format: 'esm', outfile: '_site/docs/manual.mjs', loader: { '.txt': 'text' } });
+const manualHash = value => createHash('sha256').update(value).digest('hex').slice(0, 12);
+const [manualHTML, manualCSS, fontsCSS, brandCSS, themeJS] = await Promise.all(['docs/index.html', 'docs/manual.css', 'css/fonts.css', 'css/brand-names.css', 'js/theme.js'].map(path => readFile(path, 'utf8')));
+const manualLocales = await Promise.all(['zh', 'en', 'de'].map(async language => {
+    const body = await readFile(`docs/content.${language}.json`, 'utf8');
+    return { language, body, data: JSON.parse(body), filename: `content.${language}-${manualHash(body)}.json` };
+}));
+const contentPaths = Object.fromEntries(manualLocales.map(locale => [locale.language, locale.filename]));
+await Promise.all(manualLocales.map(locale => writeFile(`_site/docs/${locale.filename}`, locale.body)));
+const manualBuild = await build({ entryPoints: ['docs/manual.mjs'], bundle: true, minify: true, format: 'esm', outdir: '_site/docs', entryNames: 'manual-[hash]', outExtension: { '.js': '.mjs' }, loader: { '.txt': 'text' }, define: { __MANUAL_CONTENT_PATHS__: JSON.stringify(contentPaths) }, metafile: true });
+const manualEntry = Object.entries(manualBuild.metafile.outputs).find(([, output]) => output.entryPoint === 'docs/manual.mjs')[0];
+const manualCode = await readFile(manualEntry, 'utf8');
+const shellSource = await readFile('docs/manual-shell.mjs', 'utf8');
+const languageSource = await readFile('js/language.mjs', 'utf8');
+const brandSource = await readFile('js/brand-names.mjs', 'utf8');
+const manualVersion = manualHash(manualHTML + manualCSS + manualCode + fontsCSS + brandCSS + themeJS + shellSource + languageSource + brandSource);
+const shellLocales = Object.fromEntries(manualLocales.map(({ language, data }) => {
+    const chapter = data.chapters.find(chapter => chapter.id === 'overview');
+    return [language, {
+        title: `SimTradeDesk — ${data.ui.manual}`, intro: `${data.ui.loadingManualHint} ${chapter.intro}`,
+        loading: data.ui.loadingManual, slow: data.ui.loadingManualSlow, failure: data.ui.loadFailure, retry: data.ui.retryManual,
+        parts: chapter.parts.slice(0, 2).map(({ title, body }) => ({ title, body }))
+    }];
+}));
+const shell = await build({ stdin: { contents: `import { initManualShell } from './docs/manual-shell.mjs'; initManualShell(${JSON.stringify(manualVersion)}, ${JSON.stringify(shellLocales)});`, resolveDir: process.cwd() }, bundle: true, minify: true, format: 'iife', write: false });
+const escapeManual = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const fallback = shellLocales.zh;
+const fallbackHTML = fallback.parts.map(part => `<article><h2>${escapeManual(part.title)}</h2><p>${escapeManual(part.body)}</p></article>`).join('');
+const generatedManualHTML = manualHTML
+    .replace('href="manual.css"', `href="manual-${manualHash(manualCSS)}.css"`)
+    .replace('src="manual.mjs"', `src="${manualEntry.replace('_site/docs/', '')}"`)
+    .replace('href="../css/fonts.css"', `href="../css/fonts.css?v=${manualHash(fontsCSS)}"`)
+    .replace('href="../css/brand-names.css"', `href="../css/brand-names.css?v=${manualHash(brandCSS)}"`)
+    .replace('src="../js/theme.js"', `src="../js/theme.js?v=${manualHash(themeJS)}"`)
+    .replace('<h1 id="fallback-title">SimTradeDesk — User handbook</h1>', () => `<h1 id="fallback-title">${escapeManual(fallback.title)}</h1>`)
+    .replace('<p id="fallback-intro">Read the handbook introduction while the interactive controls load.</p>', () => `<p id="fallback-intro">${escapeManual(fallback.intro)}</p>`)
+    .replace('<p id="loading-state" role="status">Loading the interactive handbook…</p>', () => `<p id="loading-state" role="status">${escapeManual(fallback.loading)}</p>`)
+    .replace('<div id="fallback-content"></div>', () => `<div id="fallback-content">${fallbackHTML}</div>`)
+    .replace('>Reload handbook</a>', () => `>${escapeManual(fallback.retry)}</a>`)
+    .replace('<!-- MANUAL_BOOTSTRAP -->', () => `<script>${shell.outputFiles[0].text.replaceAll('</script', '<\\/script')}</script>`);
+await Promise.all([
+    writeFile('_site/docs/index.html', generatedManualHTML),
+    writeFile(`_site/docs/manual-${manualHash(manualCSS)}.css`, manualCSS),
+    writeFile('_site/docs/version.json', JSON.stringify({ version: manualVersion }) + '\n'),
+    cp(manualEntry, '_site/docs/manual.mjs')
+]);
 await Promise.all([
     cp('index.html', '_site/index.html'),
     cp('CNAME', '_site/CNAME'),

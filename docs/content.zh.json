@@ -166,7 +166,11 @@
     "continueTutorial": "继续教程",
     "saveFirst": "请先保存当前修改，再运行示例。",
     "noResult": "请先运行示例，再查看本次结果。",
-    "resultDetails": "查看结果详情"
+    "resultDetails": "查看结果详情",
+    "loadingManual": "交互手册正在加载…",
+    "loadingManualHint": "加载期间可以先阅读下面的工作台介绍。",
+    "loadingManualSlow": "加载时间较长，你可以继续阅读下方介绍，或重新加载手册。",
+    "retryManual": "重新加载手册"
   },
   "chapters": [
     {
